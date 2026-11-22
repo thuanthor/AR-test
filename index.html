@@ -765,13 +765,148 @@ body.scan:not(.noShot) #shotWrap{display:flex}
 @media(prefers-reduced-motion:reduce){#flash.on{animation-duration:.15s;opacity:.3}}
 </style>
 
+<style id="home-ui">
+/* ===== Màn hình chính — kính mờ xanh navy (bảng màu: Rich Black / Navy / Royal Blue / trắng xanh nhạt) ===== */
+html[data-theme] #start{
+ --h0:#021024;--h1:#052659;--h2:#1b4a86;--h3:#7da0ca;--hw:#c1e8ff;--ha:#5483b3;--ha2:#3f6a9c;--hg:#7da0ca;
+ --ht:#eef8ff;--hm:#a9c8e6;--hcard:rgba(193,232,255,.07);--hbd:rgba(193,232,255,.2);
+ background:radial-gradient(120% 80% at 85% 0%,rgba(193,232,255,.28),transparent 55%),linear-gradient(165deg,var(--h3) -20%,#5483b3 8%,var(--h2) 38%,var(--h1) 68%,var(--h0) 108%);
+ color:var(--ht);display:block;overflow-y:auto;overflow-x:hidden;padding:0;text-align:left;
+ padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+ -webkit-overflow-scrolling:touch}
+html[data-theme="light"] #start{--h0:#c1e8ff;--h1:#d2eeff;--h2:#e6f5ff;--h3:#a6c6e6;--ht:#021024;--hm:#021024;--hcard:rgba(255,255,255,.65);--hbd:rgba(26,67,120,.22);--hg:#7da0ca}
+#start .hm-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#start .hm-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(193,232,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(193,232,255,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%)}
+#start .hm-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:hmDrift 18s ease-in-out infinite alternate}
+#start .hm-bg .o1{width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;background:#c1e8ff;opacity:.35}
+#start .hm-bg .o2{width:38vmax;height:38vmax;right:-12vmax;top:18%;background:#7da0ca;opacity:.55;animation-delay:-6s}
+#start .hm-bg .o3{width:30vmax;height:30vmax;left:20%;bottom:-18vmax;background:#5483b3;opacity:.6;animation-delay:-11s}
+@keyframes hmDrift{to{transform:translate(4vmax,3vmax) scale(1.08)}}
+#start .hm-wrap{position:relative;z-index:1;width:min(1120px,100%);min-height:calc(100dvh - 48px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:center}
+#start .hm-hero{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0}
+#start .hm-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--hw);background:var(--hcard);border:1px solid var(--hbd);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme="light"] #start .hm-badge{color:#3f6a9c}
+#start .hm-badge b{width:8px;height:8px;border-radius:50%;background:var(--hg);box-shadow:0 0 10px var(--hg)}
+html[data-theme] #start h1{margin:0;font-size:clamp(32px,5.2vw,56px);line-height:1.08;text-wrap:balance;font-weight:800;letter-spacing:-.02em;background:linear-gradient(100deg,#fff 10%,#c1e8ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-align:left}
+html[data-theme="light"] #start h1{background:linear-gradient(100deg,#3f6a9c 5%,#5483b3 55%,#7da0ca 100%);-webkit-background-clip:text;background-clip:text}
+#start .hm-lead{max-width:560px;font-size:clamp(14.5px,1.7vw,16.5px);line-height:1.7;font-weight:400;color:var(--hm)}
+#start .hm-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:4px;width:100%}
+html[data-theme] #start #bAR{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto;max-width:none;min-height:56px;margin:0;padding:0 30px;font-size:17px;font-weight:800;letter-spacing:.01em;color:#021024;text-shadow:none;border:1px solid rgba(255,255,255,.6);border-radius:18px;background:linear-gradient(135deg,#c1e8ff 0%,#7da0ca 100%);box-shadow:0 10px 30px rgba(84,131,179,.5),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s,filter .2s}
+html[data-theme] #start #bAR::after{content:"→";font-size:20px;transition:transform .2s}
+html[data-theme] #start #bAR:not(:disabled):hover{filter:brightness(1.1);box-shadow:0 14px 38px rgba(125,160,202,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+html[data-theme] #start #bAR:not(:disabled):hover::after{transform:translateX(4px)}
+html[data-theme] #start #bAR:not(:disabled){animation:hmPulse 2.4s ease-in-out infinite}
+html[data-theme] #start #bAR:disabled{opacity:.55;filter:saturate(.6);cursor:progress}
+@keyframes hmPulse{50%{box-shadow:0 10px 30px rgba(84,131,179,.5),0 0 0 8px rgba(125,160,202,.22)}}
+html[data-theme] #start #stt{display:inline-flex;align-items:center;gap:8px;margin:0;padding:7px 14px;max-width:100%;border-radius:999px;font-size:13px;font-weight:600;color:var(--ht);background:var(--hcard);border:1px solid var(--hbd)}
+#start .hm-feats{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+#start .hm-feats li{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--hcard);border:1px solid var(--hbd);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px rgba(5,38,89,.3);transition:transform .2s,border-color .2s}
+#start .hm-feats li:hover{transform:translateY(-3px);border-color:rgba(125,160,202,.6)}
+#start .hm-feats .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;font-size:21px;background:linear-gradient(145deg,rgba(125,160,202,.5),rgba(84,131,179,.55));border:1px solid rgba(193,232,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+#start .hm-feats h3{margin:0 0 3px;font-size:15px;font-weight:800;color:var(--ht)}
+#start .hm-feats small{display:block;font-size:12.5px;line-height:1.5;font-weight:400;color:var(--hm)}
+#start .hm-tip{width:100%;max-width:560px;border-radius:16px;background:var(--hcard);border:1px solid var(--hbd);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#start .hm-tip summary{cursor:pointer;padding:13px 16px;font-size:14px;font-weight:700;color:var(--ht);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+#start .hm-tip summary::-webkit-details-marker{display:none}
+#start .hm-tip summary::after{content:"＋";opacity:.7;font-size:16px}
+#start .hm-tip[open] summary::after{content:"－"}
+#start .hm-tip>div{padding:0 16px 14px;font-size:13.5px;line-height:1.65;font-weight:400;color:var(--hm)}
+#start .hm-tip>div p{margin:0 0 9px;max-width:none}#start .hm-tip>div p:last-child{margin-bottom:0}
+#start .hm-tip>div b{color:var(--ht)}
+#start .hm-art{min-width:0;display:flex;justify-content:center}
+#start .hm-card{position:relative;width:min(460px,100%);aspect-ratio:360/330;padding:18px;border-radius:32px;background:linear-gradient(150deg,rgba(193,232,255,.16),rgba(193,232,255,.04) 55%,rgba(125,160,202,.14));border:1px solid rgba(193,232,255,.3);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 30px 80px rgba(5,38,89,.6),inset 0 1px 0 rgba(255,255,255,.35);transform:perspective(1100px) rotateY(-8deg) rotateX(4deg);animation:hmCard 7s ease-in-out infinite}
+html[data-theme="light"] #start .hm-card{background:linear-gradient(150deg,#5483b3,#3f6a9c 75%);box-shadow:0 30px 70px rgba(26,67,120,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+@keyframes hmCard{50%{transform:perspective(1100px) rotateY(-4deg) rotateX(2deg) translateY(-8px)}}
+#start .hm-card::before{content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(125,160,202,.55),transparent 72%);filter:blur(18px)}
+#start .hm-tree{display:block;width:100%;height:100%;overflow:visible}
+#start .hm-f{animation:hmFloat 5s ease-in-out infinite}
+#start .hm-f.f2,#start .hm-f.f5{animation-delay:-1.2s}#start .hm-f.f3,#start .hm-f.f6{animation-delay:-2.4s}#start .hm-f.f4,#start .hm-f.f7{animation-delay:-3.4s}#start .hm-f.f8{animation-delay:-.6s}
+@keyframes hmFloat{50%{transform:translateY(-5px)}}
+#start .hm-chip{position:absolute;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#fff;background:rgba(26,67,120,.82);border:1px solid rgba(193,232,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 20px rgba(5,38,89,.4)}
+#start .hm-chip.c1{left:-14px;top:22%}#start .hm-chip.c2{right:-12px;top:46%}#start .hm-chip.c3{left:18%;bottom:-14px;background:linear-gradient(135deg,#7da0ca,#5483b3)}
+@media(max-width:1000px){
+ #start .hm-wrap{grid-template-columns:1fr;min-height:0;gap:22px;padding-top:6px}
+ #start .hm-art{order:-1}
+ #start .hm-card{width:min(300px,78vw);border-radius:26px;padding:12px;transform:none;animation:none}
+ #start .hm-hero{align-items:center;text-align:center}
+ html[data-theme] #start h1{text-align:center}
+ #start .hm-lead{text-align:center}
+ #start .hm-cta{justify-content:center;flex-direction:column;gap:12px}
+ html[data-theme] #start #bAR{width:100%;max-width:420px}
+ #start .hm-feats{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+ #start .hm-feats li{flex-direction:row;align-items:center;gap:14px;padding:13px 14px;text-align:left}
+ #start .hm-feats .ic{flex:none}
+ #start .hm-tip{max-width:520px;text-align:left}
+ #start .hm-chip.c1{left:-8px}#start .hm-chip.c2{right:-8px}
+ html[data-theme="dark"] #start{background:radial-gradient(120% 40% at 85% 0%,rgba(193,232,255,.3),transparent 70%),linear-gradient(175deg,#5483b3 -8%,#1b4a86 20%,#052659 52%,#021024 100%)}
+ html[data-theme="dark"] #start h1{background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:0 2px 16px rgba(2,16,36,.45)}
+ #start .hm-card::before{opacity:.6}
+}
+@media(max-width:380px){#start .hm-badge{font-size:11.5px;padding:5px 11px}html[data-theme] #start #bAR{font-size:16px;padding:0 20px}}
+@media(max-height:520px) and (orientation:landscape){
+ #start .hm-wrap{grid-template-columns:1fr 1fr;min-height:0;gap:20px}
+ #start .hm-card{width:min(240px,100%);transform:none;animation:none}#start .hm-art{order:0}
+ #start .hm-feats,#start .hm-tip{display:none}
+ #start .hm-hero{align-items:flex-start;text-align:left}html[data-theme] #start h1{font-size:28px;text-align:left}
+}
+
+/* ===== Tông màu giao diện chức năng: C0E6FD · 80AAD3 · 5B86B6 · 3F6593 · 1B3554 · 000F22 ===== */
+html[data-theme]{--u-or:#80aad3;--u-or2:#5b86b6;--u-ort:#c0e6fd;--u-bl:#5b86b6;--u-gr:#2fb36a;--u-gr2:#238a52}
+html[data-theme="dark"]{--u-panel:rgba(27,53,84,.86);--u-solid:#1b3554;--u-text:#eaf6ff;--u-mut:#a9c8e6;--u-bd:rgba(192,230,253,.18);--u-btn:rgba(192,230,253,.09);--u-btn-h:rgba(192,230,253,.18);--u-in:rgba(0,15,34,.45);--u-chip:rgba(192,230,253,.12)}
+html[data-theme="light"]{--u-panel:rgba(255,255,255,.88);--u-solid:#ffffff;--u-text:#000f22;--u-mut:#1b3554;--u-ort:#3f6593;--u-bd:rgba(27,53,84,.18);--u-btn:rgba(63,101,147,.08);--u-btn-h:rgba(63,101,147,.16);--u-in:rgba(255,255,255,.95);--u-chip:rgba(63,101,147,.1)}
+html[data-theme] :is(#top,#modes,#tools,#trav,#mo,#coach,#gm,#code) button.or,html[data-theme] :is(#top,#modes,#tools,#trav,#mo,#coach,#gm,#code) button.or:hover,html[data-theme] #modes button.or,html[data-theme] #trav #bPlay,html[data-theme] #out span.cu{color:#000f22;text-shadow:none}
+html[data-theme] :is(#top,#modes,#tools,#trav,#mo,#coach,#gm,#code) button.or,html[data-theme] #modes button.or,html[data-theme] #trav #bPlay{background:linear-gradient(180deg,#c0e6fd,#80aad3);border-color:transparent}
+html[data-theme] #out span.cu{border-color:#80aad3;background:rgba(128,170,211,.25);color:var(--u-text)}
+html[data-theme] #out span{background:rgba(0,15,34,.25);border-color:var(--u-bd)}
+html[data-theme="light"] #out span{background:rgba(63,101,147,.08)}
+#code .ln.on,#code .tb .on{background:#80aad3!important;color:#000f22!important}
+#nt{color:#c0e6fd}[data-theme="light"] #nt{color:#3f6593}
+#top #st{color:#c0e6fd!important}[data-theme="light"] #top #st{color:#3f6593!important}
+html[data-theme] :is(#mo,#top,#tools,#trav,#code,#info,#gm,#coach) :is(input,select,textarea){background:var(--u-in);border-color:var(--u-bd);color:var(--u-text)}
+html[data-theme="dark"] #ar{background:radial-gradient(circle at 30% 15%,#3f6593,#1b3554 55%,#000f22 100%)}
+html[data-theme="light"] #ar{background:radial-gradient(circle at 30% 15%,#ffffff,#c0e6fd 70%)}
+html[data-theme="dark"] body{background:#1b3554}
+html[data-theme] #sweep{background:linear-gradient(90deg,transparent,#c0e6fd,#80aad3,transparent);box-shadow:0 0 14px #80aad3}
+</style>
 </head>
 <body>
 <div id="rotLock"><div><b>📱↻</b>Vui lòng xoay dọc điện thoại<br><small style="font-weight:400;opacity:.75">Trang chỉ hỗ trợ chiều dọc</small></div></div>
 <div id="ar"></div>
-<div id="start"><h1>AR Cây nhị phân 3D</h1>
-<p>Đưa camera vào hình cây nhị phân (in hoặc vẽ tay). Web tự nhận diện nút và đường nối, dựng cây 3D để bạn khám phá, chỉnh sửa, tìm kiếm và luyện tập qua các trò chơi. Nếu trùng hình trong sách, web sẽ gợi ý mẫu chuẩn.</p>
-<p style="font-size:13px">💡 <b>Mẹo quét:</b> Đủ sáng, cách giấy 30–40 cm và giữ máy yên 1–2 giây. Vẽ nét đậm, khép kín các nút và đặt hình trong <b>khung vàng</b>. Ảnh mờ? Hãy chụp lại. Mỏi tay? Bấm <b>nút chụp tròn</b> ở đáy màn hình để quét từ ảnh vừa chụp, không cần giữ máy yên. Không có camera? Dùng nút <b>🌳 Cây có sẵn</b> trên thanh công cụ.</p><p id="stt">⏳ Đang khởi động...</p><button id="bAR" disabled>Bắt đầu</button></div>
+<div id="start">
+<div class="hm-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
+<div class="hm-wrap">
+<section class="hm-hero">
+<h1>AR Cây nhị phân 3D</h1>
+<div class="hm-cta"><button id="bAR" disabled>Bắt đầu quét cây</button><p id="stt">⏳ Đang khởi động...</p></div>
+<ul class="hm-feats">
+<li><span class="ic">📷</span><div><h3>Quét bằng camera</h3><small>Nhận diện cây từ giấy, ảnh chụp hoặc ảnh có sẵn</small></div></li>
+<li><span class="ic">🔍</span><div><h3>Khám phá &amp; duyệt cây</h3><small>Thêm, xóa, sửa nút; tìm kiếm; duyệt từng bước kèm mã</small></div></li>
+<li><span class="ic">🎮</span><div><h3>Trò chơi &amp; trắc nghiệm</h3><small>Luyện duyệt đúng thứ tự, săn nút, ôn tập</small></div></li>
+</ul>
+<details class="hm-tip"><summary>💡 Mẹo quét để nhận diện chính xác</summary><div><p>Đưa camera vào hình cây nhị phân (in hoặc vẽ tay). Web tự nhận diện nút và đường nối, dựng cây 3D để bạn khám phá, chỉnh sửa, tìm kiếm và luyện tập qua các trò chơi. Nếu trùng hình trong sách, web sẽ gợi ý mẫu chuẩn.</p><p>Đủ sáng, cách giấy 30–40 cm và giữ máy yên 1–2 giây. Vẽ nét đậm, khép kín các nút và đặt hình trong <b>khung vàng</b>. Ảnh mờ? Hãy chụp lại. Mỏi tay? Bấm <b>nút chụp tròn</b> ở đáy màn hình để quét từ ảnh vừa chụp, không cần giữ máy yên. Không có camera? Dùng nút <b>🌳 Cây có sẵn</b> trên thanh công cụ.</p></div></details>
+</section>
+<aside class="hm-art" aria-hidden="false"><div class="hm-card"><svg class="hm-tree" viewBox="0 0 360 330" role="img" aria-label="Minh họa cây nhị phân 3D gồm các nút thủy tinh phát sáng">
+<defs>
+<linearGradient id="hmE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c1e8ff"/></linearGradient>
+<radialGradient id="hmN" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#c1e8ff" stop-opacity=".95"/><stop offset=".5" stop-color="#5483b3" stop-opacity=".9"/><stop offset="1" stop-color="#3f6a9c" stop-opacity=".95"/></radialGradient>
+<radialGradient id="hmR" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c1e8ff"/><stop offset="1" stop-color="#7da0ca"/></radialGradient>
+<filter id="hmG" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g class="hm-edges" stroke="url(#hmE)" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#hmG)" opacity=".85">
+<path d="M180 62 L100 140"/><path d="M180 62 L262 140"/><path d="M100 140 L58 222"/><path d="M100 140 L146 222"/><path d="M262 140 L304 222"/><path d="M146 222 L112 298"/><path d="M146 222 L184 298"/>
+</g>
+<g class="hm-nodes" font-weight="800" text-anchor="middle" fill="#fff" font-size="19">
+<g class="hm-f f1"><circle cx="180" cy="62" r="30" fill="url(#hmR)" filter="url(#hmG)"/><text x="180" y="69" fill="#021024">8</text></g>
+<g class="hm-f f2"><circle cx="100" cy="140" r="26" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".7"/><text x="100" y="147">3</text></g>
+<g class="hm-f f3"><circle cx="262" cy="140" r="26" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".7"/><text x="262" y="147">10</text></g>
+<g class="hm-f f4"><circle cx="58" cy="222" r="23" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".6"/><text x="58" y="229">1</text></g>
+<g class="hm-f f5"><circle cx="146" cy="222" r="23" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".6"/><text x="146" y="229">6</text></g>
+<g class="hm-f f6"><circle cx="304" cy="222" r="23" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".6"/><text x="304" y="229">14</text></g>
+<g class="hm-f f7"><circle cx="112" cy="298" r="20" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".5"/><text x="112" y="304" font-size="16">4</text></g>
+<g class="hm-f f8"><circle cx="184" cy="298" r="20" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".5"/><text x="184" y="304" font-size="16">7</text></g>
+</g></svg><span class="hm-chip c1">BST</span><span class="hm-chip c2">AVL</span><span class="hm-chip c3">3D · AR</span></div></aside>
+</div>
+</div>
 <div id="top" class="gl"><button id="bHome" title="Quay lại màn hình chính">🏠<span class="tx"> Màn hình chính</span></button><span>TRẠNG THÁI AR: <b id="st"></b></span><span class="sp"></span>
 <select id="vw" title="Cách hiển thị: cây 3D hoặc mảng 1 chiều T[]"><option value="tree">Cây 3D AR</option><option value="arr">Mảng 1 chiều T[]</option></select>
 <button id="bAna" title="Xem chiều cao, số lá, số mức… của cây">📐</button><button id="bMv" title="Đổi cách kéo 1 ngón: Xoay cây ⟷ Kéo nút"></button><button id="bLock" class="or" hidden></button><button id="bMan" title="Không quét được? nhập cây bằng tay">⌨<span class="tx"> Nhập tay</span></button><button id="bTorch" title="Bật / tắt đèn flash hỗ trợ quét nơi thiếu sáng" hidden>🔦<span class="tx"> Đèn</span></button><button id="bSnap" title="Chụp 1 ảnh nét để nhận diện">📸<span class="tx"> Chụp ảnh</span></button><button id="bPre" title="Cây có sẵn: nhập chuỗi số, sửa giá trị nút, tạo cây mẫu">🌳<span class="tx"> Cây có sẵn</span></button><button id="bImg" title="Lưu ảnh cây thành tệp PNG để đưa vào bài tập, báo cáo">💾<span class="tx"> Lưu ảnh cây</span></button><button id="bSet" title="Cài đặt và trợ giúp: giao diện, độ sáng, âm thanh, cách dùng">⚙<span class="tx"> Cài đặt</span></button><button id="bMore" title="Thêm: đo thông số, cài đặt">⋯</button></div>
@@ -793,7 +928,7 @@ let THREE,lockFn=null,rescanFn=null,isLocked=false,sync=()=>{},scanId=0;
 const $=s=>document.querySelector(s);
 // ---- Giao diện sáng / tối (mặc định tối, lưu lại lựa chọn) ----
 const TH={m:'dark'};try{TH.m=localStorage.getItem('arbt_theme')=='light'?'light':'dark'}catch(e){}
-function applyTheme(){document.documentElement.dataset.theme=TH.m;const a=$('#ar');if(a&&!a.querySelector('video'))a.style.background=TH.m=='dark'?'radial-gradient(circle at 30% 20%,#1b3550,#0b1118 75%)':'radial-gradient(circle at 30% 20%,#ffffff,#d6e6ff 75%)'}
+function applyTheme(){document.documentElement.dataset.theme=TH.m;const a=$('#ar');if(a&&!a.querySelector('video'))a.style.background=TH.m=='dark'?'radial-gradient(circle at 30% 20%,#3f6593,#1b3554 60%,#000f22 100%)':'radial-gradient(circle at 30% 20%,#ffffff,#c0e6fd 75%)'}
 applyTheme();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2800)};
