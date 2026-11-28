@@ -875,7 +875,21 @@ html[data-theme="light"] #ar{background:radial-gradient(circle at 30% 15%,#fffff
 html[data-theme="dark"] body{background:#1b3554}
 html[data-theme] #sweep{background:linear-gradient(90deg,transparent,#c0e6fd,#80aad3,transparent);box-shadow:0 0 14px #80aad3}
 </style>
-</head>
+<style>
+.lessonGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+html[data-theme] #mbd .lessonGrid button.bt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:9px 6px;margin:0;line-height:1.35;min-height:54px;white-space:normal;font-weight:600}
+.lessonNumber{font-variant-numeric:tabular-nums;font-size:.94em}
+#mbd .lessonTable{width:100%;border-collapse:collapse;margin:.85em 0;font:inherit;font-size:clamp(14px,1em,17px);line-height:1.6;color:#f3f7ff;background:#24364e}
+html[data-theme] #mbd .lessonTable :is(th,td){border:1px solid #647b95;padding:8px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+html[data-theme] #mbd .lessonTable td:last-child{color:inherit;font-weight:450}
+#mbd .lessonTable td{font-weight:450}
+#mbd .lessonTable thead th{background:#c9ddf2;color:#142a41}
+#mbd .lessonTable tbody th{width:29%;color:#d4ebff;font-weight:650}
+#mbd .lessonTable tbody tr:nth-child(even){background:#30465f}
+.lessonSteps{padding-left:1.6em}.lessonSteps li{padding:.3em 0}
+.lessonExample svg{display:block;width:100%;max-width:340px;margin:auto}
+.lessonExample li{margin:.35em 0}
+</style></head>
 <body>
 <div id="rotLock"><div><b>📱↻</b>Vui lòng xoay dọc điện thoại<br><small style="font-weight:400;opacity:.75">Trang chỉ hỗ trợ chiều dọc</small></div></div>
 <div id="ar"></div>
@@ -917,7 +931,7 @@ html[data-theme] #sweep{background:linear-gradient(90deg,transparent,#c0e6fd,#80
 <div id="top" class="gl"><button id="bHome" title="Quay lại màn hình chính">🏠<span class="tx"> Màn hình chính</span></button><span>TRẠNG THÁI AR: <b id="st"></b></span><span class="sp"></span>
 <select id="vw" title="Cách hiển thị: cây 3D hoặc mảng 1 chiều T[]"><option value="tree">Cây 3D AR</option><option value="arr">Mảng 1 chiều T[]</option></select>
 <button id="bAna" title="Xem chiều cao, số lá, số mức… của cây">📐</button><button id="bMv" title="Đổi cách kéo 1 ngón: Xoay cây ⟷ Kéo nút"></button><button id="bLock" class="or" hidden></button><button id="bMan" title="Không quét được? nhập cây bằng tay">⌨<span class="tx"> Nhập tay</span></button><button id="bTorch" title="Bật / tắt đèn flash hỗ trợ quét nơi thiếu sáng" hidden>🔦<span class="tx"> Đèn</span></button><button id="bSnap" title="Chụp 1 ảnh nét để nhận diện">📸<span class="tx"> Chụp ảnh</span></button><button id="bPre" title="Cây có sẵn: nhập chuỗi số, sửa giá trị nút, tạo cây mẫu">🌳<span class="tx"> Cây có sẵn</span></button><button id="bImg" title="Lưu ảnh cây thành tệp PNG để đưa vào bài tập, báo cáo">💾<span class="tx"> Lưu ảnh cây</span></button><button id="bSet" title="Cài đặt và trợ giúp: giao diện, độ sáng, âm thanh, cách dùng">⚙<span class="tx"> Cài đặt</span></button><button id="bMore" title="Thêm: đo thông số, cài đặt">⋯</button></div>
-<div id="modes" class="gl" role="tablist"><button data-mode="kham" title="Khám phá: xem thông số, thêm / xóa / sửa nút, duyệt, tìm kiếm, cân bằng AVL, sắp xếp — xem từng bước kèm mã"><span>Khám phá</span></button><button data-mode="choi" title="Trò chơi: duyệt đúng thứ tự, săn nút, trắc nghiệm"><span>Trò chơi</span></button><small id="mdesc"></small></div>
+<div id="modes" class="gl" role="tablist"><button type="button" id="theoryOpen" aria-haspopup="dialog"><span>Lý thuyết</span></button><button data-mode="kham" title="Khám phá: xem thông số, thêm / xóa / sửa nút, duyệt, tìm kiếm, cân bằng AVL, sắp xếp — xem từng bước kèm mã"><span>Khám phá</span></button><button data-mode="choi" title="Trò chơi: duyệt đúng thứ tự, săn nút, trắc nghiệm"><span>Trò chơi</span></button><small id="mdesc"></small></div>
 <div id="info" class="gl"></div><div id="code" class="gl"></div><div id="gm" class="gl"></div>
 <div id="tools" class="gl">
 <button id="tg" class="cx tgl" title="Thu gọn / mở rộng thanh công cụ"></button><div id="nsel" hidden><div id="nselT"></div><div class="nrow"><button data-n="add">＋ Thêm con</button><button data-n="upd">✎ Sửa</button><button data-n="del">－ Xóa</button></div></div><div id="tbar"><button id="bMenu">☰ Chức năng</button><button data-op="undo" title="Hoàn tác thao tác trước (Ctrl+Z)">↶</button><button data-op="redo" title="Làm lại thao tác vừa hoàn tác (Ctrl+Y)">↷</button><button data-op="lay" title="Đưa các nút và góc nhìn về vị trí ban đầu">↺</button></div><button data-op="search" title="Tìm một giá trị trên cây và xem đường đi">🔍 Tìm kiếm</button><div class="tgrp" data-g="edit"></div><button data-grp="edit" data-op="ad" title="Thêm nút mới hoặc xóa nút đang chọn (cùng một hộp)">＋/－ Thêm / Xóa</button><button data-grp="edit" data-op="upd" title="Đổi giá trị của nút đang chọn">✎ Cập nhật</button><button data-grp="edit" data-op="inp" title="Tạo cây mới, chỉnh sửa giá trị các nút, tạo cây mẫu, khôi phục cây ban đầu">⌨ Tạo / sửa cây</button><div class="tgrp" data-g="bst"></div><button data-grp="bst" data-op="avl" title="Kiểm tra cây có phải AVL không, rồi cân bằng bằng quay đơn / quay kép — xem từng bước">⚖ Cân bằng AVL</button><button data-grp="bst" data-op="avlcmp" title="So sánh cấu trúc cây trước và sau khi cân bằng AVL">↔ So sánh AVL</button><button data-grp="bst" data-op="algo" title="Sắp xếp các nút của cây bằng Insertion, Selection, Bubble, Merge — xem từng bước ngay trên cây">↕ Sắp xếp</button><div class="tgrp" data-g="view"></div><button data-op="game" title="Chơi game và làm trắc nghiệm trên chính cây này">Chọn trò chơi</button></div>
@@ -1214,7 +1228,7 @@ X.rand=RB('rand','cây ngẫu nhiên');X.rndL=RB('let','cây chữ / từ ngẫu
 X.orig=()=>sure('Khôi phục cây ban đầu','Mọi thay đổi (thêm / xóa / sửa nút, vị trí đã kéo) sẽ mất, cây trở về lúc vừa quét.',()=>{if(!S.orig)return;root=clone(S.orig);S.grow=1;S.sel=null;clear();close();refresh()},'Khôi phục');
 $('#bSet').onclick=()=>modal('Cài đặt',`<label>Giao diện</label><select id="sth"><option value="dark" ${TH.m=='dark'?'selected':''}>Tối (mặc định)</option><option value="light" ${TH.m=='light'?'selected':''}>Sáng</option></select><label>Độ sáng hiệu ứng</label><input id="sb" type="range" min=".4" max="2" step=".1" value="${S.bright}"><label><input id="sn" type="checkbox" style="width:auto" ${S.snd?'checked':''}> Âm thanh tương tác</label><label><input id="sg" type="checkbox" style="width:auto" ${S.notes?'checked':''}> Hiện ghi chú hướng dẫn (bong bóng gợi ý)</label><button class="bt" data-x="help" style="margin-top:12px">? Trợ giúp: cách dùng và ý nghĩa màu nút</button>`);
 $('#bImg').onclick=()=>OP.img();
-const showHelp=()=>modal('Trợ giúp',`<button class="bt or" data-x="tour">↺ Xem lại hướng dẫn 3 bước</button><p><span class="hand">👆</span> Chạm một nút để xem thông tin. Thanh trên có 2 chế độ: <b>Khám phá</b> (xem, sửa cây và xem thuật toán từng bước kèm code), <b>Trò chơi</b>. Nút trên thanh trên đổi cách kéo 1 ngón: <b>⟳ Xoay cây</b> (kéo để xoay 3D) hoặc <b>✋ Kéo nút</b> (kéo từng nút; kéo chỗ trống để dời cả cây).<br>Hai ngón: chụm để thu/phóng, vặn để xoay cây.<br>📌 Cây tự cố định ngay khi bạn xác nhận quét đúng. Muốn đổi cây: bấm 🔍 Quét lại. Giữ lâu một nút bất kỳ để xem ghi chú tác dụng.</p><p><b style="color:#fab005">●</b> Nút gốc &nbsp;<b style="color:#4dabf7">●</b> Nút trong (nhánh) &nbsp;<b style="color:#40c057">●</b> Nút lá<br><b style="color:#ff6b35">●</b> Đang duyệt &nbsp;<b style="color:#ffd43b">●</b> Đã duyệt &nbsp;<b style="color:#fa5252">●</b> Không tìm thấy</p><p class="tm"><b>Thuật ngữ:</b> <b>Gốc</b> – nút trên cùng, không có cha · <b>Cha / con</b> – nút nối ngay phía trên / ngay phía dưới · <b>Lá</b> – nút không có con · <b>Độ sâu</b> của nút = số cạnh từ gốc xuống nút (gốc = 0) · <b>Chiều cao</b> của nút = số cạnh trên đường dài nhất từ nút xuống lá (lá = 0); chiều cao cây = chiều cao của gốc · <b>Cây cân bằng</b> – với mọi nút, chiều cao hai cây con chênh nhau không quá 1 (xem 📐 Đo thông số).</p><p class="tm"><b>Giá trị nút:</b> là số nguyên, <b>chữ cái hoặc từ</b> như táo, chuối (chữ luôn được đổi thành chữ thường; số nhỏ hơn chữ, chữ / từ so theo thứ tự bảng chữ cái). <b>BST không cho phép hai nút cùng giá trị</b>: thêm, sửa, nhập chuỗi hay quét ra giá trị trùng đều bị báo lỗi.</p><p class="tm"><b>Giới hạn:</b> tối đa 5 mức, 31 nút.</p>`);
+const showHelp=()=>modal('Trợ giúp',`<button class="bt or" data-x="tour">↺ Xem lại hướng dẫn 3 bước</button><p><span class="hand">👆</span> Chạm một nút để xem thông tin. Thanh trên có <b>Lý thuyết</b> (9 mục có minh họa), <b>Khám phá</b> (xem, sửa cây và xem thuật toán từng bước kèm code), <b>Trò chơi</b>. Nút trên thanh trên đổi cách kéo 1 ngón: <b>⟳ Xoay cây</b> (kéo để xoay 3D) hoặc <b>✋ Kéo nút</b> (kéo từng nút; kéo chỗ trống để dời cả cây).<br>Hai ngón: chụm để thu/phóng, vặn để xoay cây.<br>📌 Cây tự cố định ngay khi bạn xác nhận quét đúng. Muốn đổi cây: bấm 🔍 Quét lại. Giữ lâu một nút bất kỳ để xem ghi chú tác dụng.</p><p><b style="color:#fab005">●</b> Nút gốc &nbsp;<b style="color:#4dabf7">●</b> Nút trong (nhánh) &nbsp;<b style="color:#40c057">●</b> Nút lá<br><b style="color:#ff6b35">●</b> Đang duyệt &nbsp;<b style="color:#ffd43b">●</b> Đã duyệt &nbsp;<b style="color:#fa5252">●</b> Không tìm thấy</p><p class="tm"><b>Thuật ngữ:</b> <b>Gốc</b> – nút trên cùng, không có cha · <b>Cha / con</b> – nút nối ngay phía trên / ngay phía dưới · <b>Lá</b> – nút không có con · <b>Độ sâu</b> của nút = số cạnh từ gốc xuống nút (gốc = 0) · <b>Chiều cao</b> của nút = số cạnh trên đường dài nhất từ nút xuống lá (lá = 0); chiều cao cây = chiều cao của gốc · <b>Cây cân bằng</b> – với mọi nút, chiều cao hai cây con chênh nhau không quá 1 (xem 📐 Đo thông số).</p><p class="tm"><b>Giá trị nút:</b> là số nguyên, <b>chữ cái hoặc từ</b> như táo, chuối (chữ luôn được đổi thành chữ thường; số nhỏ hơn chữ, chữ / từ so theo thứ tự bảng chữ cái). <b>BST không cho phép hai nút cùng giá trị</b>: thêm, sửa, nhập chuỗi hay quét ra giá trị trùng đều bị báo lỗi.</p><p class="tm"><b>Giới hạn:</b> tối đa 5 mức, 31 nút.</p>`);
 X.help=()=>{close();showHelp()};
 // nút ⋯ trên màn hình hẹp: gom Cài đặt / Đo thông số
 $('#bMore').onclick=()=>{const nf=q=>$(q).classList.contains('nf');modal('Thêm',(nf('#bPre')&&!$('#bPre').hidden?'<button class="bt" data-x="mPre">🌳 Cây có sẵn</button>':'')+(nf('#bImg')&&!$('#bImg').hidden?'<button class="bt" data-x="mImg">💾 Lưu ảnh cây</button>':'')+(nf('#bSet')?'<button class="bt" data-x="mSet">⚙ Cài đặt</button>':'')+(nf('#bAna')&&S.mode=='kham'&&root?'<button class="bt" data-x="mAna">📐 Đo thông số</button>':''))};
@@ -1229,6 +1243,272 @@ const setMode=m=>{if(m==S.mode&&!GM.on)return;
   S.mode=m;if(m=='choi'){S.dm='rot';S.mv='orbit'}                                  // chế độ chơi chỉ chạm nút, không kéo nút
   $('#tools').classList.remove('cl');                                               // mặc định mở thanh công cụ của chế độ vừa chọn
   clear();refresh();if(m=='choi')OP.game()};
+const theoryLessons = [
+  [
+    "Cấu trúc cây",
+    "Cây tổ chức các nút theo quan hệ cha – con.",
+    [
+      [
+        "Gốc",
+        "Nút duy nhất không có cha. Mỗi nút khác có đúng một cha."
+      ],
+      [
+        "Lá và nút trong",
+        "Lá không có con. Nút trong có ít nhất một con. Hai nút cùng cha là anh em."
+      ],
+      [
+        "Cây con",
+        "Một nút cùng toàn bộ các nút bên dưới nó trên cùng nhánh."
+      ],
+      [
+        "Mức và chiều cao",
+        "Đếm số cạnh từ gốc đến nút để biết mức. Mức lớn nhất là chiều cao cây."
+      ],
+      [
+        "Bậc",
+        "Bậc của nút là số con của nó. Bậc của cây là bậc lớn nhất trong các nút."
+      ]
+    ],
+    [
+      "Bắt đầu từ gốc 8 ở mức 0. Hai nút 4 và 12 cùng cha nên là anh em ở mức 1.",
+      "Đi xuống thêm một cạnh sẽ gặp các lá 2, 6, 10, 14 ở mức 2. Cây cao 2 và có bậc 2."
+    ]
+  ],
+  [
+    "Dạng cây",
+    "Mỗi nút có tối đa hai con, phân biệt con trái và con phải.",
+    [
+      [
+        "Đầy đủ",
+        "Mỗi nút có đúng 0 hoặc 2 con."
+      ],
+      [
+        "Hoàn chỉnh",
+        "Các mức trước mức cuối đều đầy. Mức cuối điền liền nhau từ trái sang phải."
+      ],
+      [
+        "Hoàn hảo",
+        "Mọi nút trong có hai con và mọi lá cùng mức."
+      ],
+      [
+        "Đếm nút cây hoàn hảo",
+        "Mức k có 2ᵏ nút. Cây cao h có tổng cộng 2<sup>h+1</sup> − 1 nút."
+      ]
+    ],
+    [
+      "Cả ba mức lần lượt có 1, 2 và 4 nút. Mọi lá cùng mức nên cây này hoàn hảo.",
+      "Nếu bỏ lá 14, mức cuối vẫn được điền từ trái qua phải nên cây còn hoàn chỉnh. Nếu chỉ bỏ lá 2, vị trí đầu tiên bị khuyết nên cây không còn hoàn chỉnh."
+    ]
+  ],
+  [
+    "Biểu diễn",
+    "Có hai cách lưu quan hệ cha – con.",
+    [
+      [
+        "Nút liên kết",
+        "Cây giữ liên kết đến gốc. Mỗi nút lưu khóa và liên kết đến hai con, có thể lưu thêm liên kết đến cha."
+      ],
+      [
+        "Mảng một chiều",
+        "Gốc ở chỉ số 0. Ghi từng mức từ trái sang phải. Dùng None cho vị trí khuyết và [] cho cây rỗng."
+      ],
+      [
+        "Từ cha đến con",
+        "Với cha ở chỉ số k, con trái ở 2k + 1, con phải ở 2k + 2 nếu các con này tồn tại."
+      ],
+      [
+        "Từ con đến cha",
+        "Với k > 0, chỉ số cha bằng phần nguyên của (k − 1)/2."
+      ]
+    ],
+    [
+      "Đọc theo từng mức được mảng [8, 4, 12, 2, 6, 10, 14]. Giá trị 12 nằm ở chỉ số 2.",
+      "Hai con của 12 nằm ở chỉ số 5 và 6, mang giá trị 10 và 14. Nếu bỏ nút 10, giữ None ở chỉ số 5 để nút 14 vẫn là con phải."
+    ]
+  ],
+  [
+    "Cách duyệt",
+    "Thăm mỗi nút đúng một lần. Với từng cây con, lặp lại thứ tự đã chọn. Gặp nhánh rỗng thì quay về.",
+    [
+      [
+        "Duyệt trước",
+        "Gốc → trái → phải. Trong hình được 8, 4, 2, 6, 12, 10, 14."
+      ],
+      [
+        "Duyệt giữa",
+        "Trái → gốc → phải. Trong hình được 2, 4, 6, 8, 10, 12, 14."
+      ],
+      [
+        "Duyệt sau",
+        "Trái → phải → gốc. Trong hình được 2, 6, 4, 10, 14, 12, 8."
+      ],
+      [
+        "Duyệt ngược",
+        "Phải → gốc → trái. Trong hình được 14, 12, 10, 8, 6, 4, 2."
+      ]
+    ],
+    [
+      "Thử duyệt giữa từ gốc 8. Duyệt hết cây con trái theo thứ tự 2 → 4 → 6 rồi mới thăm 8.",
+      "Tiếp tục với cây con phải theo thứ tự 10 → 12 → 14. Ghép hai phần với gốc sẽ được dãy ở hàng “Duyệt giữa”."
+    ]
+  ],
+  [
+    "Cây BST",
+    "BST là cây tìm kiếm nhị phân. Tại mỗi nút, khóa của nút xác định các giá trị được phép nằm ở hai phía.",
+    [
+      [
+        "Cây con trái",
+        "Mọi khóa đều nhỏ hơn khóa của nút đang xét."
+      ],
+      [
+        "Cây con phải",
+        "Mọi khóa đều lớn hơn khóa của nút đang xét."
+      ],
+      [
+        "Phạm vi",
+        "Quy tắc đúng tại mọi nút và áp dụng cho tất cả hậu duệ. Các khóa trong BST của chuyên đề là duy nhất."
+      ]
+    ],
+    [
+      "Ở gốc 8, cả ba khóa 2, 4, 6 đều nhỏ hơn 8. Ba khóa 10, 12, 14 đều lớn hơn 8.",
+      "Xét riêng nút 4 cũng có 2 < 4 < 6. Nếu thay 6 bằng 9, tuy 9 lớn hơn 4 nhưng lại nằm sai phía của gốc 8."
+    ]
+  ],
+  [
+    "Chèn khóa",
+    "Bắt đầu với cây rỗng. Khóa đầu tiên trở thành gốc. Chèn lần lượt các khóa còn lại.",
+    [
+      [
+        "1 · So sánh",
+        "Bắt đầu ở gốc. Khóa mới nhỏ hơn thì đi trái, lớn hơn thì đi phải."
+      ],
+      [
+        "2 · Lặp lại",
+        "Tại mỗi nút tiếp theo, so sánh lại. Gặp khóa bằng khóa mới thì dừng."
+      ],
+      [
+        "3 · Chèn",
+        "Khi gặp vị trí rỗng, đặt khóa mới tại đó. Thứ tự chèn có thể thay đổi hình dạng cây."
+      ]
+    ],
+    [
+      "Chèn 5 vào cây trong hình. So với 8, đi trái đến 4. So với 4, đi phải đến 6.",
+      "Vì 5 nhỏ hơn 6 và nhánh trái của 6 đang trống, đặt 5 làm con trái của 6. Nếu chèn lại 5, dừng ở nút vừa tạo."
+    ]
+  ],
+  [
+    "Tìm kiếm",
+    "Mỗi lần so sánh chỉ cần chọn một nhánh để đi tiếp.",
+    [
+      [
+        "Bắt đầu từ gốc",
+        "So sánh khóa cần tìm với khóa của nút hiện tại."
+      ],
+      [
+        "Chọn nhánh",
+        "Nhỏ hơn → đi trái. Lớn hơn → đi phải."
+      ],
+      [
+        "Dừng",
+        "Bằng nhau → tìm thấy. Gặp vị trí rỗng → không tìm thấy."
+      ],
+      [
+        "Thời gian",
+        "Vòng lặp và đệ quy đều mất O(h) với chiều cao h. Cây cân bằng mất O(log n), cây suy biến có thể mất O(n)."
+      ]
+    ],
+    [
+      "Tìm 10 theo đường 8 → 12 → 10. Lần đầu đi phải vì 10 > 8, lần sau đi trái vì 10 < 12.",
+      "Tìm 11 cũng đi đến 10, nhưng 11 lớn hơn 10. Nhánh phải của 10 rỗng nên kết luận cây chưa chứa 11."
+    ]
+  ],
+  [
+    "Sắp xếp",
+    "Tạo BST từ dãy cần sắp xếp rồi đọc các khóa theo thứ tự duyệt.",
+    [
+      [
+        "Tăng dần",
+        "Duyệt giữa theo thứ tự trái → gốc → phải."
+      ],
+      [
+        "Giảm dần",
+        "Duyệt ngược theo thứ tự phải → gốc → trái."
+      ],
+      [
+        "Nhỏ nhất và lớn nhất",
+        "Từ gốc, đi hết nhánh trái để gặp khóa nhỏ nhất. Đi hết nhánh phải để gặp khóa lớn nhất."
+      ],
+      [
+        "Giữ giá trị lặp",
+        "Lưu số lần xuất hiện ở mỗi nút rồi xuất đủ số lần. Hoặc dùng biến thể BST cho phép khóa bằng nhau đi sang phải."
+      ]
+    ],
+    [
+      "Chèn dãy 8, 4, 12, 2, 6, 10, 14 vào cây rỗng để tạo cây trong hình.",
+      "Duyệt giữa thu được 2, 4, 6, 8, 10, 12, 14. Duyệt ngược thu được 14, 12, 10, 8, 6, 4, 2."
+    ]
+  ],
+  [
+    "Cây cân bằng",
+    "Tại mọi nút, chiều cao hai cây con chênh nhau nhiều nhất 1.",
+    [
+      [
+        "Cách kiểm tra",
+        "So chiều cao nhánh trái và nhánh phải tại từng nút. Chỉ cần một nút lệch từ 2 mức trở lên thì cây mất cân bằng."
+      ],
+      [
+        "Tác dụng",
+        "BST cân bằng giữ đường tìm kiếm ngắn, kể cả khi số nút tăng."
+      ]
+    ],
+    [
+      "Tại gốc 8, hai cây con đều cao 1. Tại 4 và 12, các con đều là lá. Cây cân bằng ở mọi nút.",
+      "Giả sử bỏ cả hai lá 10 và 14. Hai phía của gốc lúc này lệch 1 mức nên cây vẫn cân bằng. Nếu bỏ tiếp 12, chúng lệch 2 mức và cây mất cân bằng."
+    ]
+  ]
+];
+function theoryDiagram() {
+  const levels = [[8,160,23],[4,82,75],[12,238,75],[2,42,131],[6,122,131],[10,198,131],[14,278,131]];
+  const edges = levels.slice(1).map(([,x,y], i) => {
+    const [,px,py] = levels[Math.floor(i/2)];
+    return '<line x1="'+px+'" y1="'+py+'" x2="'+x+'" y2="'+y+'" stroke="currentColor" stroke-width="2"/>';
+  });
+  const nodes = levels.map(([value,x,y],i) => '<g transform="translate('+x+' '+y+')"><circle r="17" fill="'+(i===0?'#ffe29b':'#b9dcff')+'"/><text y="5" text-anchor="middle" font-size="15" fill="#15283d">'+value+'</text></g>');
+  return '<svg viewBox="0 0 320 154" role="img" aria-label="Gốc 8. Nút 4 có hai con 2 và 6. Nút 12 có hai con 10 và 14.">'+edges.join('')+nodes.join('')+'</svg>';
+}
+function theoryDetails(index, rows) {
+  if (index === 5) {
+    return '<ol class="lessonSteps">' + rows.map(([term, detail]) =>
+      '<li><strong>' + term.replace(/^\d+ · /, '') + '</strong><br>' + detail + '</li>'
+    ).join('') + '</ol>';
+  }
+  const headings = [
+    ['Thuật ngữ','Ý nghĩa'], ['Dạng cây / tính chất','Cách nhận biết hoặc tính'],
+    ['Cách lưu / vị trí','Quy tắc'], ['Cách duyệt','Thứ tự','Kết quả trên hình'],
+    ['Vị trí','Điều kiện về khóa'], [], ['Khi tìm khóa','Cách xử lí'],
+    ['Mục tiêu','Cách thực hiện'], ['Nội dung','Giải thích']
+  ][index];
+  const body = rows.map(([term, detail]) => {
+    const cells = index === 3 ? detail.replace(/\.$/, '').split('. Trong hình được ') : [detail];
+    return '<tr><th scope="row">'+term+'</th>'+cells.map(value=>'<td>'+value+'</td>').join('')+'</tr>';
+  }).join('');
+  return '<table class="lessonTable"><thead><tr>'+headings.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+}
+function openTheory() {
+  const cards = theoryLessons.map(([title], index) =>
+    '<button class="bt" data-lesson="'+index+'"><span class="lessonNumber">'+(index+1)+'</span><span>'+title+'</span></button>'
+  );
+  modal('Lý thuyết cây nhị phân', '<div class="lessonGrid">'+cards.join('')+'</div>');
+
+  document.querySelectorAll('[data-lesson]').forEach(button => {
+    button.onclick = () => {
+      const [title, intro, rule, example] = theoryLessons[Number(button.dataset.lesson)];
+      modal(title, '<p><strong>'+intro+'</strong></p>'+theoryDetails(Number(button.dataset.lesson),rule)+'<hr><figure class="lessonExample" style="margin:0">'+theoryDiagram()+'<figcaption><ol>'+example.map(step=>'<li>'+step+'</li>').join('')+'</ol></figcaption></figure><p><button class="bt" id="theoryBack">← Danh sách lý thuyết</button></p>');
+      $('#theoryBack').onclick = openTheory;
+    };
+  });
+}
+$('#theoryOpen').onclick = openTheory;
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 $('#vw').onchange=e=>{S.view=e.target.value;sync.w=0;refresh()};
 $('#tk').onchange=e=>{S.kind=e.target.value;clear();refresh()};
