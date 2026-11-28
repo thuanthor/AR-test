@@ -1211,7 +1211,7 @@ const OP={
    full=a.every(x=>!x.l==!x.r),comp=Math.max(...wk().list.map(e=>e.k))==n-1,perf=n==2**(h+1)-1,
    kinds=perf?['hoàn hảo (cũng đầy đủ và hoàn chỉnh)']:[full&&'đầy đủ',comp&&'hoàn chỉnh'].filter(Boolean),
     bl=a.find(x=>Math.abs(ht(x.l)-ht(x.r))>1),dupN=dupCount(root),isB=!bad(root);
-   modal('Thông số cây',`<table><tr><td>Số nút n</td><td>${n}</td></tr><tr><td>Số cạnh (n − 1)</td><td>${n-1}</td></tr><tr><td>Chiều cao cây h</td><td>${h}</td></tr><tr><td>Số mức</td><td>${h+1} (mức 0…${h})</td></tr><tr><td>Số lá</td><td>${lv}</td></tr><tr><td>Số nút nhánh</td><td>${n-lv}</td></tr><tr><td>Nút có đủ 2 con</td><td>${two}</td></tr><tr><td>Giá trị nhỏ nhất</td><td>${esc(ks[0]??'—')}</td></tr><tr><td>Giá trị lớn nhất</td><td>${esc(ks[ks.length-1]??'—')}</td></tr><tr><td>Cân bằng chiều cao</td><td>${bl?'Không — nút '+esc(bl.v)+' lệch '+Math.abs(ht(bl.l)-ht(bl.r)):'Có'}</td></tr><tr><td>Là BST</td><td>${isB?'Có':'Không'}</td></tr><tr><td>Giới hạn cây</td><td>${n}/${NMAX} nút · ${h+1}/${MAXLV} mức</td></tr></table><p>Loại: ${kinds.length?kinds.join(', '):'thường'}</p><details><summary>⚖ Cây cân bằng là gì?</summary>${BALX}</details><small>Quy ước: độ sâu của gốc = 0 · chiều cao của lá = 0 · chiều cao cây = số cạnh trên đường dài nhất từ gốc xuống lá (= độ sâu lớn nhất).</small>`)}};
+   modal('Thông số cây',`<table><tr><td>Số nút n</td><td>${n}</td></tr><tr><td>Số cạnh (n − 1)</td><td>${n-1}</td></tr><tr><td>Chiều cao cây h</td><td>${h}</td></tr><tr><td>Số mức</td><td>${h+1} (mức 0…${h})</td></tr><tr><td>Số lá</td><td>${lv}</td></tr><tr><td>Số nút nhánh</td><td>${n-lv}</td></tr><tr><td>Nút có đủ 2 con</td><td>${two}</td></tr><tr><td>Giá trị nhỏ nhất</td><td>${esc(ks[0]??'—')}</td></tr><tr><td>Giá trị lớn nhất</td><td>${esc(ks[ks.length-1]??'—')}</td></tr><tr><td>Cân bằng chiều cao</td><td>${bl?'Không — nút '+esc(bl.v)+' lệch '+Math.abs(ht(bl.l)-ht(bl.r)):'Có'}</td></tr><tr><td>Là BST</td><td>${isB?'Có':'Không'}</td></tr><tr><td>Giới hạn cây</td><td>${n}/${NMAX} nút · ${h+1}/${MAXLV} mức</td></tr></table><p>Loại: ${kinds.length?kinds.join(', '):'thường'}</p>`)}};
 X.build=k=>{const N={rand:8+(Math.random()*5|0),deg:MAXLV,bal:rn([7,11,15]),let:8+(Math.random()*5|0)}[k],
   V=(k=='let'?sh(['táo','chuối','cam','xoài','nho','dưa hấu','ổi','mận','lê','bưởi','dừa','mít','vải','nhãn','na','khế']):sh(Array.from({length:99},(_,i)=>i+1))).slice(0,N);let t=null;                       // N số ngẫu nhiên khác nhau, KHÔNG lấy từ cây hiện tại
   if(k=='bal'){V.sort(cmp);const b=(l,h)=>{if(l>h)return null;const m=(l+h+1)>>1,n=mk(V[m]);n.l=b(l,m-1);n.r=b(m+1,h);return n};t=b(0,V.length-1)}
@@ -1457,8 +1457,20 @@ const theoryLessons = [
         "So chiều cao nhánh trái và nhánh phải tại từng nút. Chỉ cần một nút lệch từ 2 mức trở lên thì cây mất cân bằng."
       ],
       [
-        "Tác dụng",
-        "BST cân bằng giữ đường tìm kiếm ngắn, kể cả khi số nút tăng."
+        "Hệ số cân bằng",
+        "Lấy chiều cao cây con trái trừ chiều cao cây con phải. Kết quả phải là −1, 0 hoặc 1 tại mọi nút."
+      ],
+      [
+        "BST cân bằng",
+        "Với n nút, chiều cao tăng theo log₂ n. Tìm kiếm, chèn và xóa trên BST được duy trì cân bằng có độ phức tạp O(log n)."
+      ],
+      [
+        "BST suy biến",
+        "Các nút nối thành một chuỗi. Với n nút, cây cao n − 1 nên tìm kiếm, chèn và xóa có thể mất O(n) trong trường hợp xấu nhất."
+      ],
+      [
+        "Quy ước đo",
+        "Gốc có độ sâu 0. Lá có chiều cao 0. Chiều cao cây bằng số cạnh trên đường dài nhất từ gốc đến lá, cũng là độ sâu lớn nhất."
       ]
     ],
     [
