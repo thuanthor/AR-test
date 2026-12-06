@@ -3399,8 +3399,8 @@ async function startAR(useCam,initialFile){
     $('#ar').append(renderer.domElement,ovl);
     // camera phối cảnh: mặt phẳng z=0 khớp 1:1 với pixel màn hình → cây có chiều sâu thật
     const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,10,50000);let SW=1,SH=1;const ROI={x:0,y:0,w:0,h:0};
-    let rafId=0,dirty=2;
-    const wake=()=>{if(!running)return;dirty=Math.max(dirty,3);if(!rafId)rafId=requestAnimationFrame(loop)};
+    let rafId=0,dirty=2,loop=null;
+    const wake=()=>{if(!running||!loop)return;dirty=Math.max(dirty,3);if(!rafId)rafId=requestAnimationFrame(loop)};
     const fit=()=>{SW=innerWidth;SH=innerHeight;renderer.setSize(SW,SH);ovl.width=SW;ovl.height=SH;cam.aspect=SW/SH;cam.position.set(SW/2,-SH/2,SH/2/Math.tan(cam.fov*Math.PI/360));cam.updateProjectionMatrix();if(!ROI.w){ROI.w=SW*.88;ROI.h=Math.min(ROI.w*.62,SH*.45);ROI.x=(SW-ROI.w)/2;ROI.y=SH*.22}ui();wake()};fit();addEventListener('resize',fit);
     const disposeO=o=>{[o.m1,o.m2,o.mr,o.lab.material,o.pl.material,o.pr.material,o.ring.material,o.hit.material].forEach(m=>m&&m.dispose())};
     const disposeSortG=()=>{while(sortG.children.length){const c=sortG.children[0];sortG.remove(c);c.traverse(x=>{if(x.material)x.material.dispose()})}for(const k in SC)delete SC[k];IX.length=0};
@@ -3525,7 +3525,7 @@ async function startAR(useCam,initialFile){
         e.cyl.scale.set(.006,L,.006)}
       if(sortG.visible)for(const id in SC){const c=SC[id];if(c.g.position.distanceToSquared(c.t)>1e-7)mv=true;c.g.position.lerp(c.t,.2)}
       displayedCam=playCamera();renderer.render(scene,displayedCam);return mv};
-    const loop=()=>{rafId=0;if(!running)return;const mv=frame();if(mv||--dirty>0)rafId=requestAnimationFrame(loop)};
+    loop=()=>{rafId=0;if(!running)return;const mv=frame();if(mv||--dirty>0)rafId=requestAnimationFrame(loop)};
     sync();
     let pend=false,fail=0,mode='scan',locked=false,stable=0,missS=0,bestSnap=null,bestSh=-1,lastSig='',M=null,qr=1,qi=0,tx=0,ty=0,lost=0,busy=false,G={a:1,ox:0,oy:0};
     const hud=$('#hud'),say=(m,ms)=>{clearTimeout(say.h);hud.style.display=m?'block':'none';hud.innerHTML=m;if(m&&ms)say.h=setTimeout(()=>{hud.style.display='none'},ms)};hud.onclick=()=>{hud.style.display='none'};
