@@ -889,13 +889,7 @@ html[data-theme] #mbd .lessonTable td:last-child{color:inherit;font-weight:450}
 .lessonSteps{padding-left:1.6em}.lessonSteps li{padding:.3em 0}
 .lessonExample svg{display:block;width:100%;max-width:340px;margin:auto}
 .lessonExample li{margin:.35em 0}
-</style><style>.fileScan #shotWrap .shot-col:not(:first-child),.fileScan #bSnap,.fileScan #bLock{display:none!important}</style><style>
-body:not(.scan) #bPre,body:not(.scan) #bTorch,body.fileScan #bTorch,#bTorch[hidden]{display:none!important}
-html[data-theme] body.game #gm{top:auto;bottom:max(6px,env(safe-area-inset-bottom));max-height:38dvh;overflow:auto;width:min(580px,94vw);box-sizing:border-box}
-html[data-theme] #mo.q:not(.c)>.gl{max-height:42dvh;overflow:auto}
-html[data-theme] #mo.reviewing>.gl{max-height:85dvh;overflow:auto}
-#reviewImage{height:auto;width:auto;max-width:100%;max-height:24dvh;display:block;margin:auto}
-</style></head>
+</style><style>.fileScan #shotWrap .shot-col:not(:first-child),.fileScan #bSnap,.fileScan #bLock{display:none!important}</style></head>
 <body>
 <div id="rotLock"><div><b>📱↻</b>Vui lòng xoay dọc điện thoại<br><small style="font-weight:400;opacity:.75">Trang chỉ hỗ trợ chiều dọc</small></div></div>
 <div id="ar"></div>
@@ -1195,7 +1189,7 @@ const OP={
  search(){modal('Tìm kiếm',F('f1','Giá trị cần tìm (số, chữ cái hoặc từ)','','text'),()=>{const r=parseVal($('#f1').value);if(r.err){toast(r.err);return false}if(!root){toast(EM);return false}setSteps(sSteps(r.v))},'Tìm')},
  upd(){const n=byId(S.sel);if(!n)return hint('👆 Chưa chọn nút: hãy chạm vào nút cần cập nhật trên cây (các nút đang nhấp nháy), rồi bấm ✎ Sửa ở khung Đang chọn nút',1);
    modal('Cập nhật nút',fields(n),()=>{const r=recFrom(n);if(!r)return false;n.v=r.v;S.spin=n.id;clear()},'Lưu')},
- inp(){modal('Tạo / chỉnh sửa cây','<div class="tcg"><button class="bt or" data-x="i1"><span class="ti">⌨</span>Nhập chuỗi số</button><button class="bt or" data-x="i2"><span class="ti">☰</span>Sửa giá trị nút</button></div><button class="bt" data-x="scanAgain">🔍 Quét lại</button><hr><h4 class="tcs">Tạo cây mẫu</h4><div class="tcg tcg3" style="grid-template-columns:1fr 1fr"><button class="bt" data-x="rand"><span class="ti">🎲</span>Ngẫu nhiên</button><button class="bt" data-x="deg"><span class="ti">📏</span>Suy biến</button><button class="bt" data-x="bal"><span class="ti">⚖</span>Cân bằng</button><button class="bt" data-x="rndL"><span class="ti">🔤</span>Cây chữ / từ</button></div>');
+ inp(){modal('Tạo / chỉnh sửa cây','<div class="tcg"><button class="bt or" data-x="i1"><span class="ti">⌨</span>Nhập chuỗi số</button><button class="bt or" data-x="i2"><span class="ti">☰</span>Sửa giá trị nút</button></div><hr><h4 class="tcs">Tạo cây mẫu</h4><div class="tcg tcg3" style="grid-template-columns:1fr 1fr"><button class="bt" data-x="rand"><span class="ti">🎲</span>Ngẫu nhiên</button><button class="bt" data-x="deg"><span class="ti">📏</span>Suy biến</button><button class="bt" data-x="bal"><span class="ti">⚖</span>Cân bằng</button><button class="bt" data-x="rndL"><span class="ti">🔤</span>Cây chữ / từ</button></div>');
   const r=document.createElement('button');r.id='mxd';r.className='lnk';r.textContent='↶ Khôi phục cây ban đầu';r.disabled=!S.orig;r.title=S.orig?'Đưa cây về lúc vừa quét / nhập':'Chưa có cây ban đầu để khôi phục';r.onclick=()=>X.orig();$('#mx').parentNode.insertBefore(r,$('#mx'))},
  str(){modal('Nhập cây bằng chuỗi số','<p class="tm">Nhập các <b>số nguyên</b>, <b>chữ cái</b> hoặc <b>từ</b> như táo, chuối (mỗi giá trị là 1 số, 1 chữ hoặc 1 từ tối đa 20 ký tự; tối đa '+NMAX+' giá trị, cây cao tối đa '+MAXLV+' mức), cách nhau bằng dấu cách hoặc dấu phẩy (từ có nhiều tiếng như <i>xoài cát</i> thì dùng dấu phẩy để ngăn cách các giá trị). Giá trị <b>đầu tiên là gốc</b>; các giá trị sau lần lượt được thêm vào: <b>nhỏ hơn → sang trái</b>, <b>lớn hơn → sang phải</b>. Chữ / từ so theo thứ tự bảng chữ cái, số nhỏ hơn chữ. <b>BST không cho phép hai nút cùng giá trị.</b></p><label>Dãy giá trị</label><input id="f1" type="text" placeholder="ví dụ: 8 3 10 1 6  hoặc  táo chuối cam nho" autocomplete="off">'+(root?'<small>⚠ Cây đang hiển thị sẽ bị thay bằng cây mới (có thể khôi phục cây quét ở Tạo / chỉnh sửa cây).</small>':''),()=>{
    const r=bstFromList($('#f1').value);if(!r){toast('Chưa có số hợp lệ, ví dụ: 8 3 10 1 6');return false}
@@ -1234,7 +1228,7 @@ X.rand=RB('rand','cây ngẫu nhiên');X.rndL=RB('let','cây chữ / từ ngẫu
 X.orig=()=>sure('Khôi phục cây ban đầu','Mọi thay đổi (thêm / xóa / sửa nút, vị trí đã kéo) sẽ mất, cây trở về lúc vừa quét.',()=>{if(!S.orig)return;root=clone(S.orig);S.grow=1;S.sel=null;clear();close();refresh()},'Khôi phục');
 $('#bSet').onclick=()=>modal('Cài đặt',`<label>Giao diện</label><select id="sth"><option value="dark" ${TH.m=='dark'?'selected':''}>Tối (mặc định)</option><option value="light" ${TH.m=='light'?'selected':''}>Sáng</option></select><label>Độ sáng hiệu ứng</label><input id="sb" type="range" min=".4" max="2" step=".1" value="${S.bright}"><label><input id="sn" type="checkbox" style="width:auto" ${S.snd?'checked':''}> Âm thanh tương tác</label><label><input id="sg" type="checkbox" style="width:auto" ${S.notes?'checked':''}> Hiện ghi chú hướng dẫn (bong bóng gợi ý)</label><button class="bt" data-x="help" style="margin-top:12px">? Trợ giúp: cách dùng và ý nghĩa màu nút</button>`);
 $('#bImg').onclick=()=>OP.img();
-const showHelp=()=>modal('Trợ giúp',`<button class="bt or" data-x="tour">↺ Xem lại hướng dẫn 3 bước</button><p><span class="hand">👆</span> Chạm một nút để xem thông tin. Thanh trên có <b>Lý thuyết</b> (9 mục có minh họa), <b>Khám phá</b> (xem, sửa cây và xem thuật toán từng bước kèm code), <b>Trò chơi</b>. Nút trên thanh trên đổi cách kéo 1 ngón: <b>⟳ Xoay cây</b> (kéo để xoay 3D) hoặc <b>✋ Kéo nút</b> (kéo từng nút; kéo chỗ trống để dời cả cây).<br>Hai ngón: chụm để thu/phóng, vặn để xoay cây.<br>📌 Cây tự cố định ngay khi bạn xác nhận quét đúng. Muốn quét cây khác, mở ✎ Sửa cây rồi chọn 🔍 Quét lại. Giữ lâu một nút bất kỳ để xem ghi chú tác dụng.</p><p><b style="color:#fab005">●</b> Nút gốc &nbsp;<b style="color:#4dabf7">●</b> Nút trong (nhánh) &nbsp;<b style="color:#40c057">●</b> Nút lá<br><b style="color:#ff6b35">●</b> Đang duyệt &nbsp;<b style="color:#ffd43b">●</b> Đã duyệt &nbsp;<b style="color:#fa5252">●</b> Không tìm thấy</p><p class="tm"><b>Thuật ngữ:</b> <b>Gốc</b> – nút trên cùng, không có cha · <b>Cha / con</b> – nút nối ngay phía trên / ngay phía dưới · <b>Lá</b> – nút không có con · <b>Độ sâu</b> của nút = số cạnh từ gốc xuống nút (gốc = 0) · <b>Chiều cao</b> của nút = số cạnh trên đường dài nhất từ nút xuống lá (lá = 0); chiều cao cây = chiều cao của gốc · <b>Cây cân bằng</b> – với mọi nút, chiều cao hai cây con chênh nhau không quá 1 (xem 📐 Đo thông số).</p><p class="tm"><b>Giá trị nút:</b> là số nguyên, <b>chữ cái hoặc từ</b> như táo, chuối (chữ luôn được đổi thành chữ thường; số nhỏ hơn chữ, chữ / từ so theo thứ tự bảng chữ cái). <b>BST không cho phép hai nút cùng giá trị</b>: thêm, sửa, nhập chuỗi hay quét ra giá trị trùng đều bị báo lỗi.</p><p class="tm"><b>Giới hạn:</b> tối đa 5 mức, 31 nút.</p>`);
+const showHelp=()=>modal('Trợ giúp',`<button class="bt or" data-x="tour">↺ Xem lại hướng dẫn 3 bước</button><p><span class="hand">👆</span> Chạm một nút để xem thông tin. Thanh trên có <b>Lý thuyết</b> (9 mục có minh họa), <b>Khám phá</b> (xem, sửa cây và xem thuật toán từng bước kèm code), <b>Trò chơi</b>. Nút trên thanh trên đổi cách kéo 1 ngón: <b>⟳ Xoay cây</b> (kéo để xoay 3D) hoặc <b>✋ Kéo nút</b> (kéo từng nút; kéo chỗ trống để dời cả cây).<br>Hai ngón: chụm để thu/phóng, vặn để xoay cây.<br>📌 Cây tự cố định ngay khi bạn xác nhận quét đúng. Muốn đổi cây: bấm 🔍 Quét lại. Giữ lâu một nút bất kỳ để xem ghi chú tác dụng.</p><p><b style="color:#fab005">●</b> Nút gốc &nbsp;<b style="color:#4dabf7">●</b> Nút trong (nhánh) &nbsp;<b style="color:#40c057">●</b> Nút lá<br><b style="color:#ff6b35">●</b> Đang duyệt &nbsp;<b style="color:#ffd43b">●</b> Đã duyệt &nbsp;<b style="color:#fa5252">●</b> Không tìm thấy</p><p class="tm"><b>Thuật ngữ:</b> <b>Gốc</b> – nút trên cùng, không có cha · <b>Cha / con</b> – nút nối ngay phía trên / ngay phía dưới · <b>Lá</b> – nút không có con · <b>Độ sâu</b> của nút = số cạnh từ gốc xuống nút (gốc = 0) · <b>Chiều cao</b> của nút = số cạnh trên đường dài nhất từ nút xuống lá (lá = 0); chiều cao cây = chiều cao của gốc · <b>Cây cân bằng</b> – với mọi nút, chiều cao hai cây con chênh nhau không quá 1 (xem 📐 Đo thông số).</p><p class="tm"><b>Giá trị nút:</b> là số nguyên, <b>chữ cái hoặc từ</b> như táo, chuối (chữ luôn được đổi thành chữ thường; số nhỏ hơn chữ, chữ / từ so theo thứ tự bảng chữ cái). <b>BST không cho phép hai nút cùng giá trị</b>: thêm, sửa, nhập chuỗi hay quét ra giá trị trùng đều bị báo lỗi.</p><p class="tm"><b>Giới hạn:</b> tối đa 5 mức, 31 nút.</p>`);
 X.help=()=>{close();showHelp()};
 // nút ⋯ trên màn hình hẹp: gom Cài đặt / Đo thông số
 $('#bMore').onclick=()=>{const nf=q=>$(q).classList.contains('nf');modal('Thêm',(nf('#bPre')&&!$('#bPre').hidden?'<button class="bt" data-x="mPre">🌳 Cây có sẵn</button>':'')+(nf('#bImg')&&!$('#bImg').hidden?'<button class="bt" data-x="mImg">💾 Lưu ảnh cây</button>':'')+(nf('#bSet')?'<button class="bt" data-x="mSet">⚙ Cài đặt</button>':'')+(nf('#bAna')&&S.mode=='kham'&&root?'<button class="bt" data-x="mAna">📐 Đo thông số</button>':''))};
@@ -3122,12 +3116,6 @@ function scanDrawings(photo){
     }
     const crop={x:left,y:Math.max(top,box.y-box.h*.2),w:right-left,h:0};
     crop.h=Math.min(bottom,box.y+box.h*1.2)-crop.y;
-    // Keep the crop aligned with source pixels on portrait and landscape images.
-    const sampling=Math.max(crop.w,crop.h)>960?900/Math.max(crop.w,crop.h):1;
-    crop.x=Math.round(crop.x*sampling)/sampling;crop.y=Math.round(crop.y*sampling)/sampling;
-    crop.w=Math.min(photo.width-crop.x,Math.round(crop.w*sampling)/sampling);
-    crop.h=Math.min(photo.height-crop.y,Math.round(crop.h*sampling)/sampling);
-    crop.sampling=sampling;
     const result=scanSrc(photo,photo.width,photo.height,1280,[1,2,4,8],[0,1],crop);
     if(!result.tr.ok||result.C.length<2)continue;
     // A node detected in two overlapping crops cannot identify two separate trees.
@@ -3136,7 +3124,7 @@ function scanDrawings(photo){
   }
   return drawings;
 }
-function scanSrc(src,sw,sh,max=640,ds,los,crop,fs){const s0=max/Math.max(sw,sh);let s=s0,cx=0,cy=0,cw=sw,ch=sh;if(crop){cx=crop.x;cy=crop.y;cw=crop.w;ch=crop.h;s=crop.sampling||Math.min(1,900/Math.max(cw,ch))}   // crop = KHUNG VÀNG (toạ độ ảnh gốc)
+function scanSrc(src,sw,sh,max=640,ds,los,crop,fs){const s0=max/Math.max(sw,sh);let s=s0,cx=0,cy=0,cw=sw,ch=sh;if(crop){cx=crop.x;cy=crop.y;cw=crop.w;ch=crop.h;s=Math.min(1,900/Math.max(cw,ch))}   // crop = KHUNG VÀNG (toạ độ ảnh gốc)
   AC.width=Math.round(cw*s);AC.height=Math.round(ch*s);AC.getContext('2d',{willReadFrequently:true}).drawImage(src,cx,cy,cw,ch,0,0,AC.width,AC.height);const r=analyze(grayOf(AC),AC.width,AC.height,ds,los,!!crop,AC.getContext('2d',{willReadFrequently:true}).getImageData(0,0,AC.width,AC.height).data,fs);let shp=0;{const g=grayOf(AC),W=AC.width,H=AC.height;let t=0,c=0;for(let y=1;y<H;y+=2)for(let x=1;x<W;x+=2){t+=Math.abs(g[y*W+x]-g[y*W+x-1])+Math.abs(g[y*W+x]-g[(y-1)*W+x]);c++}shp=t/c}
   if(crop){const f=s0/s;r.C.forEach(c=>{c.x=(c.x/s+cx)*s0;c.y=(c.y/s+cy)*s0;c.r=c.r/s*s0});r.dd=Math.max(1,Math.round((r.dd||2)*f))}
   r.sh=shp;r.s=crop?s0:s;return r}
@@ -3286,9 +3274,7 @@ async function readNodeValues(src,C,f,on,alive){const n=C.length,tess={},crops={
     const m=consistent?{t:b.t,c:b.c,src:'viet',flag:1}:VOCR.merge(a,b);if(!m){on(i,{t:a?a.t:'',flag:1,c:a?a.c:0,src:'tess'});return}
     let flag=m.flag?1:0;if(a&&a.alt)flag=1;if(a&&b&&a.t!=b.t)flag=1;if(m.c<75||split)flag=1;
     const uncertain=m.c<65||(!consistent&&a&&b&&a.t!==b.t&&b.c<50&&a.c<88);
-    const disagreement=a&&b&&a.t!==b.t;
-    const alternate=(uncertain||disagreement)&&crops[i]?HDR.retryDigits(crops[i]):null;
-    const retry=alternate&&(uncertain||alternate.t===a?.t||alternate.t===b?.t)?alternate:null;
+    const retry=uncertain&&crops[i]?HDR.retryDigits(crops[i]):null;
     on(i,retry||{t:uncertain?'':m.t,flag:uncertain?1:flag,c:m.c,src:m.src})})}
 async function readDigits(src,C,f,map){         // đọc số trong từng nút bằng bộ đọc mới (cắt riêng ô số, bỏ vòng tròn / ô li, đọc nhiều mức tách nét, đối chiếu Tesseract)
   const my=scanId,n=C.length,v={},unsure=new Set();let got=0,nViet=0,k=0;
@@ -3339,7 +3325,7 @@ document.getElementById('homePhoto').onclick=()=>{
   input.onchange=()=>{if(input.files[0])startAR(false,input.files[0])};input.click()
 };
 async function startAR(useCam,initialFile){
-  $('#err').style.display='none';rescanBtn.hidden=false;rescanBtn.innerHTML='✎<span class="tx"> Sửa cây</span>';rescanBtn.title='Chỉnh sửa cây hoặc quét lại';let stream,vid,renderer,ovl,torchObserver,running=true;
+  $('#err').style.display='none';rescanBtn.hidden=false;rescanBtn.innerHTML=useCam?'🔍<span class="tx"> Quét lại</span>':'🔍<span class="tx"> Quét</span>';rescanBtn.title=useCam?'Bỏ cây hiện tại và quét lại giấy từ đầu':'Bật camera để quét hình cây trên giấy';let stream,vid,renderer,ovl,running=true;
   try{
     if(useCam){
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Trình duyệt đang chặn camera. Hãy mở bằng https:// hoặc http://localhost, dùng Chrome hoặc Safari, không dùng trình duyệt trong Zalo/Facebook. (Bạn vẫn dùng được nút Cây có sẵn)');
@@ -3353,18 +3339,7 @@ async function startAR(useCam,initialFile){
       const torchBtn=$('#bTorch');if(torchBtn){torchBtn.hidden=true;torchBtn.classList.remove('or');torchBtn.onclick=null}
       if(vTrack&&vTrack.getCapabilities){try{const caps=vTrack.getCapabilities();
         if(caps.focusMode&&caps.focusMode.includes('continuous'))vTrack.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{});
-        if(caps.torch&&torchBtn){
-          let desired=false,applied=false,pending=false;torchBtn.hidden=false;
-          const update=async()=>{
-            if(pending)return;pending=true;
-            try{while(applied!==desired){const next=desired;await vTrack.applyConstraints({advanced:[{torch:next}]});applied=next}}
-            catch(e){desired=applied;toast('Thiết bị không đổi được trạng thái đèn pin')}
-            finally{pending=false;torchBtn.classList.toggle('or',applied);torchBtn.setAttribute('aria-pressed',String(applied))}
-          };
-          torchBtn.onclick=()=>{desired=!desired;update()};
-          torchObserver=new MutationObserver(()=>{if(!document.body.classList.contains('scan')){desired=false;update()}});
-          torchObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
-        }
+        if(caps.torch&&torchBtn){let torchOn=false;torchBtn.hidden=false;torchBtn.onclick=async()=>{torchOn=!torchOn;try{await vTrack.applyConstraints({advanced:[{torch:torchOn}]});torchBtn.classList.toggle('or',torchOn)}catch(e){torchOn=false;torchBtn.classList.remove('or');toast('Thiết bị không bật được đèn flash')}}}
       }catch(e){}}
       vid=document.createElement('video');vid.playsInline=true;vid.muted=true;vid.srcObject=stream;await vid.play();load('');
       vid.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';$('#ar').append(vid);
@@ -3376,7 +3351,7 @@ async function startAR(useCam,initialFile){
     // camera phối cảnh: mặt phẳng z=0 khớp 1:1 với pixel màn hình → cây có chiều sâu thật
     const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,10,50000);let SW=1,SH=1;const ROI={x:0,y:0,w:0,h:0};
     const fit=()=>{SW=innerWidth;SH=innerHeight;renderer.setSize(SW,SH);ovl.width=SW;ovl.height=SH;cam.aspect=SW/SH;cam.position.set(SW/2,-SH/2,SH/2/Math.tan(cam.fov*Math.PI/360));cam.updateProjectionMatrix();if(!ROI.w){ROI.w=SW*.88;ROI.h=Math.min(ROI.w*.62,SH*.45);ROI.x=(SW-ROI.w)/2;ROI.y=SH*.22}ui()};fit();addEventListener('resize',fit);
-    stopARFn=()=>{running=false;torchObserver?.disconnect();try{renderer.setAnimationLoop(null)}catch(e){}removeEventListener('resize',fit);const tb=$('#bTorch');if(tb){tb.hidden=true;tb.classList.remove('or');tb.onclick=null}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{renderer.dispose()}catch(e){}};
+    stopARFn=()=>{running=false;try{renderer.setAnimationLoop(null)}catch(e){}removeEventListener('resize',fit);const tb=$('#bTorch');if(tb){tb.hidden=true;tb.classList.remove('or');tb.onclick=null}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{renderer.dispose()}catch(e){}};
     scene.add(new THREE.AmbientLight(0xffffff,.85));const sun=new THREE.DirectionalLight(0xffffff,1.2);sun.position.set(.4,.9,1.5);scene.add(sun);
     const rig=new THREE.Group(),tilt=new THREE.Group(),spin=new THREE.Group(),content=new THREE.Group(),slots=new THREE.Group();
     rig.add(tilt);tilt.add(spin);spin.add(content,slots);scene.add(rig);rig.visible=false;
@@ -3449,28 +3424,6 @@ async function startAR(useCam,initialFile){
       o.lab.scale.set(o.a.lab*2.6,o.a.lab*1.3,1);o.lab.position.z=S.view=='ptr'?o.a.rec*.4:o.a.sph*1.05;
       o.sph.visible=o.a.sph>.002;o.rec.visible=o.a.rec>.002;o.lab.visible=o.a.lab>.002};
     const A=new THREE.Vector3(),B=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0);
-    const gameCam=new THREE.OrthographicCamera(),gamePoint=new THREE.Vector3();
-    let displayedCam=cam;
-    function playCamera(){
-      if(!GM.on&&!QX.on)return cam;
-      const panel=GM.on?$('#gm'):$('#mo>.gl'),rect=panel.getBoundingClientRect();
-      const top=Math.max(0,$('#top').getBoundingClientRect().bottom,$('#modes').getBoundingClientRect().bottom)+10;
-      const bottom=(rect.height?rect.top:SH)-10;
-      if(bottom<=top)return cam;
-      let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity;
-      rig.updateMatrixWorld(true);
-      for(const node of Object.values(O)){
-        if(node.hide)continue;
-        node.g.getWorldPosition(gamePoint);const pad=node.rad*rig.scale.x*1.6;
-        l=Math.min(l,gamePoint.x-pad);r=Math.max(r,gamePoint.x+pad);
-        b=Math.min(b,gamePoint.y-pad);t=Math.max(t,gamePoint.y+pad);
-      }
-      if(!Number.isFinite(l))return cam;
-      const u=Math.max((r-l)/Math.max(1,SW-24),(t-b)/(bottom-top),.01);
-      gameCam.left=-SW*u/2;gameCam.right=-gameCam.left;gameCam.top=SH*u/2;gameCam.bottom=-gameCam.top;
-      gameCam.near=.1;gameCam.far=50000;gameCam.position.set((l+r)/2,(t+b)/2+((top+bottom)/2-SH/2)*u,10000);
-      gameCam.updateProjectionMatrix();gameCam.updateMatrixWorld();return gameCam;
-    }
     const frame=()=>{
       if(M){const X0=(qr*M.cx-qi*M.cy+tx)*G.a+G.ox,Y0=(qi*M.cx+qr*M.cy+ty)*G.a+G.oy;rig.position.set(X0,-Y0,0);rig.rotation.z=-Math.atan2(qi,qr)+S.roll;rig.scale.setScalar(M.pxS*Math.hypot(qr,qi)*G.a*S.size*S.zoom)}
       else{rig.position.set(SW/2,-SH/2,0);rig.rotation.z=S.roll;rig.scale.setScalar(Math.min(SW,SH)*.95*S.size*S.zoom)}
@@ -3492,7 +3445,7 @@ async function startAR(useCam,initialFile){
         B.sub(A);const L=B.length();if(L<1e-4){e.g.visible=false;continue}e.g.visible=true;e.g.position.copy(A);e.g.quaternion.setFromUnitVectors(Y,B.normalize());
         e.cyl.scale.set(.006,L,.006)}
       if(sortG.visible)for(const id in SC){const c=SC[id];c.g.position.lerp(c.t,.2)}
-      displayedCam=playCamera();renderer.render(scene,displayedCam)};
+      renderer.render(scene,cam)};
     sync();
     let pend=false,fail=0,mode='scan',locked=false,stable=0,missS=0,bestSnap=null,bestSh=-1,lastSig='',M=null,qr=1,qi=0,tx=0,ty=0,lost=0,busy=false,G={a:1,ox:0,oy:0};
     const hud=$('#hud'),say=(m,ms)=>{clearTimeout(say.h);hud.style.display=m?'block':'none';hud.innerHTML=m;if(m&&ms)say.h=setTimeout(()=>{hud.style.display='none'},ms)};hud.onclick=()=>{hud.style.display='none'};
@@ -3568,27 +3521,11 @@ async function startAR(useCam,initialFile){
       const ctx=preview.getContext('2d');ctx.drawImage(snap,0,0,preview.width,preview.height);ctx.font='bold 15px sans-serif';ctx.textAlign='center';
       r.C.forEach((c,i)=>{const x=c.x/r.s*scale,y=c.y/r.s*scale,rad=c.r/r.s*scale;ctx.strokeStyle='#ff356d';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffed30';ctx.strokeStyle='#111';ctx.lineWidth=3;const label='#'+(i+1);ctx.strokeText(label,x,y-rad-3);ctx.fillText(label,x,y-rad-3)});
       const saveEdits=()=>{r.C.forEach((_,i)=>{const v=$('#rv'+i),p=$('#rp'+i);sides[i]=$('#side'+i).value;if(v)values[i]=v.value;if(p)parents[i]=Number(p.value)})};
-      let placing=false;
       const renderEditor=()=>{
         ctx.clearRect(0,0,preview.width,preview.height);ctx.drawImage(snap,0,0,preview.width,preview.height);ctx.font='bold 15px sans-serif';ctx.textAlign='center';
         r.C.forEach((c,i)=>{const x=c.x/r.s*scale,y=c.y/r.s*scale,rad=c.r/r.s*scale;ctx.strokeStyle='#ff356d';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffed30';ctx.strokeStyle='#111';ctx.lineWidth=3;ctx.strokeText('#'+(i+1),x,y-rad-3);ctx.fillText('#'+(i+1),x,y-rad-3)});
         const rows=r.C.map((c,i)=>`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0"><b>#${i+1}</b><input id="rv${i}" type="text" inputmode="text" value="${esc(values[i])}" placeholder="Số/chữ" style="width:78px"><select id="rp${i}" style="flex:1"><option value="-1" ${parents[i]<0?'selected':''}>Gốc / chưa chọn</option>${r.C.map((_,j)=>j===i?'':`<option value="${j}" ${parents[i]===j?'selected':''}>Cha #${j+1}</option>`).join('')}</select><select aria-label="Vị trí so với cha" id="side${i}"><option value="l" ${sides[i]==='l'?'selected':''}>Trái</option><option value="r" ${sides[i]==='r'?'selected':''}>Phải</option></select><button data-del="${i}" type="button">Xóa</button>${!results[i]||!results[i].t||results[i].flag?'⚠':''}</div>`).join('');
-        bar(`<p><b>Kiểm tra trước khi tạo cây</b> · Sửa giá trị và chọn nút cha. ⚠ cần kiểm tra.</p><button type="button" id="reviewAdd" aria-pressed="${placing}">${placing?"Hủy thêm nút":"＋ Thêm nút"}</button> ${placing?"Chạm vào tâm nút bị sót trên ảnh.":""}<img id="reviewImage" alt="Ảnh nhận diện" src="${preview.toDataURL('image/jpeg',.8)}" ><div style="max-height:35vh;overflow:auto">${rows}</div><p style="font-size:12px">Chọn cha và vị trí con trái hoặc con phải. Bỏ qua vị trí của nút gốc.</p><button class="or" data-x="rvok">✔ Tạo cây 3D</button> <button data-x="rvcancel">Hủy</button>`);
-        $('#mo').classList.add('reviewing');
-        $('#reviewAdd').onclick=()=>{
-          if(!placing&&r.C.length>=NMAX)return toast('Đã đạt giới hạn '+NMAX+' nút');
-          saveEdits();placing=!placing;renderEditor();
-        };
-        $('#reviewImage').onclick=e=>{
-          if(!placing)return;
-          saveEdits();const box=e.currentTarget.getBoundingClientRect();
-          const x=(e.clientX-box.left)/box.width*snap.width*r.s;
-          const y=(e.clientY-box.top)/box.height*snap.height*r.s;
-          const radii=r.C.map(c=>c.r).sort((a,b)=>a-b);
-          if(r.C.some(c=>Math.hypot(c.x-x,c.y-y)<c.r*.65))return toast('Vị trí này đã có nút');
-          r.C.push({x,y,r:radii[radii.length>>1]||10});values.push('');parents.push(-1);sides.push('l');results.push(null);
-          placing=false;renderEditor();$('#rv'+(values.length-1)).focus();
-        };
+        bar(`<p><b>Kiểm tra trước khi tạo cây</b> · Sửa giá trị và chọn nút cha. ⚠ cần kiểm tra.</p><img id="reviewImage" alt="Ảnh nhận diện" src="${preview.toDataURL('image/jpeg',.8)}" style="display:block;max-width:100%;max-height:220px;object-fit:contain"><div style="max-height:35vh;overflow:auto">${rows}</div><p style="font-size:12px">Chọn cha và vị trí con trái hoặc con phải. Bỏ qua vị trí của nút gốc.</p><button class="or" data-x="rvok">✔ Tạo cây 3D</button> <button data-x="rvcancel">Hủy</button>`);
         document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{saveEdits();const i=Number(b.dataset.del);r.C.splice(i,1);values.splice(i,1);results.splice(i,1);parents.splice(i,1);sides.splice(i,1);parents.forEach((p,j)=>{if(p===i)parents[j]=-1;else if(p>i)parents[j]=p-1});renderEditor()});
       };renderEditor();
       X.rvcancel=()=>{++scanId;close();pend=false};
@@ -3701,8 +3638,7 @@ async function startAR(useCam,initialFile){
             });
             bar('<p>Chọn cây muốn dựng 3D</p>'+buttons.join(''));shooting=false;say('');return;
           }
-          if(drawings.length===1){const {crop:bounds,result}=drawings[0];r=fromStill(c,c.width,c.height,c,bounds,true,false,result)}
-          if(!r)r=fromStill(c,c.width,c.height,c,null,true,true);
+          r=preferFull?fromStill(c,c.width,c.height,c,null,true,true):null;
           if(!r)r=fromStill(c,c.width,c.height,c,crop,true,false);
         }else{
           r=fromStill(c,c.width,c.height,c,crop,true,false);
@@ -3795,7 +3731,7 @@ async function startAR(useCam,initialFile){
     // ---- chạm chọn nút · kéo NÚT để đặt vị trí · kéo chỗ trống để dời/xoay · chụm để thu phóng, vặn để xoay · kéo KHUNG VÀNG khi đang quét ----
     const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),dom=renderer.domElement,pts=new Map(),pl=new THREE.Plane(),pt=new THREE.Vector3(),nw=new THREE.Vector3();
     let moved=0,pd=0,pa=0,dragId=null,dragging=false,dnNode=false,hintD=false,roiD=null;
-    const ndc=e=>{const rc=dom.getBoundingClientRect();v2.set((e.clientX-rc.left)/rc.width*2-1,-((e.clientY-rc.top)/rc.height)*2+1);ray.setFromCamera(v2,displayedCam)};
+    const ndc=e=>{const rc=dom.getBoundingClientRect();v2.set((e.clientX-rc.left)/rc.width*2-1,-((e.clientY-rc.top)/rc.height)*2+1);ray.setFromCamera(v2,cam)};
     const pick=e=>{ndc(e);const h=ray.intersectObjects(hits,false)[0];return h?h.object.userData.id:null};
     const dragTo=(e,id)=>{const o=O[id],n=byId(id);if(!o||!n)return;ndc(e);o.g.getWorldPosition(nw);pl.set(new THREE.Vector3(0,0,1),-nw.z);
       if(ray.ray.intersectPlane(pl,pt)){content.worldToLocal(pt);o.t.copy(pt);o.g.position.copy(pt);n.P=[pt.x,pt.y,pt.z]}};
@@ -3816,7 +3752,7 @@ async function startAR(useCam,initialFile){
         if(pd)S.zoom=Math.max(.4,Math.min(3,S.zoom*d/pd));S.roll-=da;pd=d;pa=a;S.px+=dx/2;S.py+=dy/2;moved=99}});
     const up=e=>{if(pts.size==1&&e.type=='pointerup'&&rig.visible){
         if(dragging){dragging=false;refresh()}
-        else if(moved<8){const id=pick(e);if(GM.on){if(id!=null)gTap(id)}else{S.sel=id;if(id!=null){$('#info').classList.remove('cl');beep(660)}refresh()}}}
+        else if(moved<8){const id=pick(e);if(GM.on){if(id!=null)gTap(id)}else{S.sel=id;if(id!=null)beep(660);refresh()}}}
       pts.delete(e.pointerId);dragId=null;roiD=null};
     dom.addEventListener('pointerup',up);dom.addEventListener('pointercancel',up);
     renderer.setAnimationLoop(frame);
@@ -3828,7 +3764,7 @@ async function startAR(useCam,initialFile){
     if(useCam)startAR(false).then(()=>showErr(em)).catch(()=>{});   // không bật được camera: vẫn dùng được app với Cây có sẵn
   }
 }
-const rescanBtn=document.createElement('button');rescanBtn.id='bRe';rescanBtn.className='or';rescanBtn.innerHTML='🔍<span class="tx"> Quét lại</span>';rescanBtn.title='Bỏ cây hiện tại và quét lại giấy từ đầu';rescanBtn.onclick=()=>OP.inp();X.scanAgain=()=>{close();if(!rescanFn)return;if(root&&!document.body.classList.contains('scan'))sure('Quét lại?','Cây đang hiển thị (cùng các thay đổi bạn đã làm) sẽ bị bỏ để quét giấy lại từ đầu.',()=>rescanFn(),'Quét lại');else rescanFn()};$('#top').insertBefore(rescanBtn,$('#bSet'));
+const rescanBtn=document.createElement('button');rescanBtn.id='bRe';rescanBtn.className='or';rescanBtn.innerHTML='🔍<span class="tx"> Quét lại</span>';rescanBtn.title='Bỏ cây hiện tại và quét lại giấy từ đầu';rescanBtn.onclick=()=>{if(!rescanFn)return;if(root&&!document.body.classList.contains('scan'))sure('Quét lại?','Cây đang hiển thị (cùng các thay đổi bạn đã làm) sẽ bị bỏ để quét giấy lại từ đầu.',()=>rescanFn(),'Quét lại');else rescanFn()};$('#top').insertBefore(rescanBtn,$('#bSet'));
 applyTheme();ui();
 </script>
 <script>
