@@ -7,7 +7,9 @@
 <meta name="x5-orientation" content="portrait">
 <style>
 /* Khóa chiều dọc trên điện thoại: nếu bị xoay ngang thì phủ lớp nhắc xoay lại */
-#rotLock{display:none!important}
+#rotLock{position:fixed;inset:0;z-index:99999;background:#0b1118;color:#eaf6ff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;font:700 16px/1.4 system-ui,sans-serif;touch-action:none}
+#rotLock b{font-size:44px;display:block}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rotLock{display:flex}}
 </style>
 <title>AR Cây nhị phân 3D</title>
 <style>
@@ -38,13 +40,7 @@ button.gr{background:#1d8c52;border-color:#5be39a;font-weight:800}
 #trav .ctl{display:flex;align-items:center;gap:6px;flex:none}
 #tbar{align-self:stretch}#bMenu{flex:1}
 @media(min-width:761px){#trav{left:290px!important}}   /* chừa chỗ cho thanh công cụ rộng hơn trước */
-@media (max-width:760px){#tools>button[data-op],#tools .tgrp,#tools>.cx{display:none!important}}
-#mbd details.hlp{margin:7px 0;border:1px solid var(--u-bd,rgba(192,230,253,.2));border-radius:10px;background:var(--u-chip,rgba(192,230,253,.08))}
-#mbd details.hlp summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:13.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
-#mbd details.hlp summary::-webkit-details-marker{display:none}
-#mbd details.hlp summary::after{content:"▸";opacity:.7}#mbd details.hlp[open] summary::after{content:"▾"}
-#mbd details.hlp>div{padding:0 12px 10px;font-size:13px;line-height:1.55;font-weight:400}
-#mbd details.hlp>div p{margin:6px 0}
+#tools>button[data-op],#tools .tgrp,#tools>.cx{display:none!important}
 #tbar{display:flex;gap:6px;flex:none}
 #tbar button[data-op]{min-width:42px;padding:4px 8px}
 @media(max-width:760px){
@@ -883,24 +879,17 @@ html[data-theme] #sweep{background:linear-gradient(90deg,transparent,#c0e6fd,#80
 .lessonGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
 html[data-theme] #mbd .lessonGrid button.bt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:9px 6px;margin:0;line-height:1.35;min-height:54px;white-space:normal;font-weight:600}
 .lessonNumber{font-variant-numeric:tabular-nums;font-size:.94em}
-#mbd .lessonTable{width:100%;border-collapse:collapse;margin:.85em 0;font:inherit;font-size:clamp(14px,1em,17px);line-height:1.6;color:var(--u-text,#f3f7ff);background:var(--u-solid,#24364e)}
-html[data-theme] #mbd .lessonTable :is(th,td){border:1px solid var(--u-bd,#647b95);padding:8px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+#mbd .lessonTable{width:100%;border-collapse:collapse;margin:.85em 0;font:inherit;font-size:clamp(14px,1em,17px);line-height:1.6;color:#f3f7ff;background:#24364e}
+html[data-theme] #mbd .lessonTable :is(th,td){border:1px solid #647b95;padding:8px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
 html[data-theme] #mbd .lessonTable td:last-child{color:inherit;font-weight:450}
 #mbd .lessonTable td{font-weight:450}
-#mbd .lessonTable thead th{background:var(--u-or,#80aad3);color:#000f22}
-html[data-theme="light"] #mbd .lessonTable thead th{background:#c9ddf2;color:#142a41}
-#mbd .lessonTable tbody th{width:29%;color:var(--u-ort,#d4ebff);font-weight:650}
-#mbd .lessonTable tbody tr:nth-child(even){background:var(--u-chip,rgba(192,230,253,.09))}
+#mbd .lessonTable thead th{background:#c9ddf2;color:#142a41}
+#mbd .lessonTable tbody th{width:29%;color:#d4ebff;font-weight:650}
+#mbd .lessonTable tbody tr:nth-child(even){background:#30465f}
 .lessonSteps{padding-left:1.6em}.lessonSteps li{padding:.3em 0}
 .lessonExample svg{display:block;width:100%;max-width:340px;margin:auto}
 .lessonExample li{margin:.35em 0}
-</style><style>.fileScan #shotWrap .shot-col:not(:first-child),.fileScan #bSnap,.fileScan #bLock{display:none!important}</style><style>
-body:not(.scan) #bPre,body:not(.scan) #bTorch,body.fileScan #bTorch,#bTorch[hidden]{display:none!important}
-html[data-theme] body.game #gm{top:auto;bottom:max(6px,env(safe-area-inset-bottom));max-height:38dvh;overflow:auto;width:min(580px,94vw);box-sizing:border-box}
-html[data-theme] #mo.q:not(.c)>.gl{max-height:42dvh;overflow:auto}
-html[data-theme] #mo.reviewing>.gl{max-height:85dvh;overflow:auto}
-#reviewImage{height:auto;width:auto;max-width:100%;max-height:24dvh;display:block;margin:auto}
-</style></head>
+</style><style>.fileScan #shotWrap .shot-col:not(:first-child),.fileScan #bSnap,.fileScan #bLock{display:none!important}</style></head>
 <body>
 <div id="rotLock"><div><b>📱↻</b>Vui lòng xoay dọc điện thoại<br><small style="font-weight:400;opacity:.75">Trang chỉ hỗ trợ chiều dọc</small></div></div>
 <div id="ar"></div>
@@ -909,7 +898,7 @@ html[data-theme] #mo.reviewing>.gl{max-height:85dvh;overflow:auto}
 <div class="hm-wrap">
 <section class="hm-hero">
 <h1>AR Cây nhị phân 3D</h1>
-<div class="hm-cta"><button id="bAR" disabled>Bắt đầu quét cây</button><p id="stt">⏳ Đang khởi động...</p></div>
+<div class="hm-cta"><button id="bAR" disabled>Bắt đầu quét cây</button> <button id="homePhoto" disabled type="button">🖼 Chọn ảnh từ máy</button><p id="stt">⏳ Đang khởi động...</p></div>
 <ul class="hm-feats">
 <li><span class="ic">📷</span><div><h3>Quét bằng camera</h3><small>Nhận diện cây từ giấy, ảnh chụp hoặc ảnh có sẵn</small></div></li>
 <li><span class="ic">🔍</span><div><h3>Khám phá &amp; duyệt cây</h3><small>Thêm, xóa, sửa nút; tìm kiếm; duyệt từng bước kèm mã</small></div></li>
@@ -940,7 +929,7 @@ html[data-theme] #mo.reviewing>.gl{max-height:85dvh;overflow:auto}
 </div>
 </div>
 <div id="top" class="gl"><button id="bHome" title="Quay lại màn hình chính">🏠<span class="tx"> Màn hình chính</span></button><span>TRẠNG THÁI AR: <b id="st"></b></span><span class="sp"></span>
-<select id="vw" title="Cách hiển thị: cây 3D, mảng 1 chiều T[] hoặc nút liên kết"><option value="tree">Cây 3D AR</option><option value="arr">Mảng 1 chiều T[]</option><option value="ptr">Nút liên kết (Con trỏ)</option></select>
+<select id="vw" title="Cách hiển thị: cây 3D hoặc mảng 1 chiều T[]"><option value="tree">Cây 3D AR</option><option value="arr">Mảng 1 chiều T[]</option></select>
 <button id="bAna" title="Xem chiều cao, số lá, số mức… của cây">📐</button><button id="bMv" title="Đổi cách kéo 1 ngón: Xoay cây ⟷ Kéo nút"></button><button id="bLock" class="or" hidden></button><button id="bMan" title="Không quét được? nhập cây bằng tay">⌨<span class="tx"> Nhập tay</span></button><button id="bTorch" title="Bật / tắt đèn flash hỗ trợ quét nơi thiếu sáng" hidden>🔦<span class="tx"> Đèn</span></button><button id="bSnap" title="Chụp 1 ảnh nét để nhận diện">📸<span class="tx"> Chụp ảnh</span></button><button id="bPre" title="Cây có sẵn: nhập chuỗi số, sửa giá trị nút, tạo cây mẫu">🌳<span class="tx"> Cây có sẵn</span></button><button id="bImg" title="Lưu ảnh cây thành tệp PNG để đưa vào bài tập, báo cáo">💾<span class="tx"> Lưu ảnh cây</span></button><button id="bSet" title="Cài đặt và trợ giúp: giao diện, độ sáng, âm thanh, cách dùng">⚙<span class="tx"> Cài đặt</span></button><button id="bMore" title="Thêm: đo thông số, cài đặt">⋯</button></div>
 <div id="modes" class="gl" role="tablist"><button type="button" id="theoryOpen" aria-haspopup="dialog"><span>Lý thuyết</span></button><button data-mode="kham" title="Khám phá: xem thông số, thêm / xóa / sửa nút, duyệt, tìm kiếm, cân bằng AVL, sắp xếp — xem từng bước kèm mã"><span>Khám phá</span></button><button data-mode="choi" title="Trò chơi: duyệt đúng thứ tự, săn nút, trắc nghiệm"><span>Trò chơi</span></button><small id="mdesc"></small></div>
 <div id="info" class="gl"></div><div id="code" class="gl"></div><div id="gm" class="gl"></div>
@@ -960,7 +949,6 @@ let THREE,lockFn=null,rescanFn=null,isLocked=false,sync=()=>{},scanId=0;
 const $=s=>document.querySelector(s);
 // ---- Giao diện sáng / tối (mặc định tối, lưu lại lựa chọn) ----
 const TH={m:'dark'};try{TH.m=localStorage.getItem('arbt_theme')=='light'?'light':'dark'}catch(e){}
-const LVL={m:'uni'};try{if(localStorage.getItem('arbt_lvl')=='12')LVL.m='12'}catch(e){}
 function applyTheme(){document.documentElement.dataset.theme=TH.m;const a=$('#ar');if(a&&!a.querySelector('video'))a.style.background=TH.m=='dark'?'radial-gradient(circle at 30% 20%,#3f6593,#1b3554 60%,#000f22 100%)':'radial-gradient(circle at 30% 20%,#ffffff,#c0e6fd 75%)'}
 applyTheme();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -974,10 +962,10 @@ const rn=a=>a[Math.random()*a.length|0],sh=a=>[...a].sort(()=>Math.random()-.5);
 // ================= DỮ LIỆU CÂY (chính là cây vừa quét) =================
 let nid=1,root=null;
 const mk=(v,o)=>Object.assign({v},o,{id:nid++,l:null,r:null});
-const MODES={kham:{n:'Khám phá',ops:'ad undo redo search algo avl avlcmp img lay ana'},choi:{n:'Trò chơi',ops:'game'}};
+const MODES={kham:{n:'Khám phá',ops:'ad undo redo search algo avl img lay ana'},choi:{n:'Trò chơi',ops:'game'}};
 let TR={off:0,i:0};try{TR.off=localStorage.getItem('arbt_tour')=='1'?1:0}catch(e){}
 const S={mode:'kham',notes:true,view:'tree',sel:null,kind:'pre',steps:[],i:-1,run:0,tm:0,speed:.5,bright:1,size:1,snd:true,orig:null,yaw:0,pitch:0,zoom:1,grow:0,spin:null,px:0,py:0,roll:0,mv:'orbit',dm:'rot',showCode:true,lang:'gia',ck:null};
-const AL={on:false,vals:null,V:{},gen:0,MAX:15,K:[['bsts','BSTSort (Sắp xếp bằng BST · SGK 12)'],['ins','Insertion Sort (sắp xếp chèn)'],['sel','Selection Sort (sắp xếp chọn)'],['bub','Bubble Sort (sắp xếp nổi bọt)'],['mer','Merge Sort (sắp xếp trộn)']],
+const AL={on:false,vals:null,V:{},gen:0,MAX:15,K:[['ins','Insertion Sort (sắp xếp chèn)'],['sel','Selection Sort (sắp xếp chọn)'],['bub','Bubble Sort (sắp xếp nổi bọt)'],['mer','Merge Sort (sắp xếp trộn)']],
  init(){return{a:AL.vals.map((_,i)=>i),tmp:null,role:{},done:[]}},view(){const st=S.steps[S.i];return st&&st.sa?st.sa:AL.init()}};
 const kf=()=>'v';
 const isNum=v=>typeof v=='number';
@@ -1015,18 +1003,10 @@ const H={u:[],r:[],MAX:60,
  undo(){if(!H.u.length)return toast('Không còn thao tác để hoàn tác');H.r.push(H.snap());H.load(H.u.pop());toast('↶ Đã hoàn tác')},
  redo(){if(!H.r.length)return toast('Không còn thao tác để làm lại');H.u.push(H.snap());H.load(H.r.pop());toast('↷ Đã làm lại')},
  ui(){const a=document.querySelector('[data-op=undo]'),b=document.querySelector('[data-op=redo]');if(a)a.disabled=!H.u.length;if(b)b.disabled=!H.r.length}};
-document.addEventListener('keydown',e=>{
- const t=e.target;if(t&&(t.tagName=='INPUT'||t.tagName=='TEXTAREA'||t.tagName=='SELECT'||t.isContentEditable))return;
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const t=e.target,k=e.key.toLowerCase();
+ if(t&&(t.tagName=='INPUT'||t.tagName=='TEXTAREA'||t.tagName=='SELECT'||t.isContentEditable))return;
  if($('#mo').style.display=='flex')return;
- if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase();
-  if(k=='z'&&!e.shiftKey){e.preventDefault();H.undo()}else if(k=='y'||(k=='z'&&e.shiftKey)){e.preventDefault();H.redo()}return}
- if(e.ctrlKey||e.metaKey||e.altKey||document.body.classList.contains('scan')||$('#start').style.display!=='none')return;
- const tv=$('#trav'),tvVis=tv&&!tv.hidden&&getComputedStyle(tv).display!=='none';
- if(e.code=='Space'&&tvVis){e.preventDefault();$('#bPlay').click()}
- else if(e.key=='ArrowLeft'&&tvVis){e.preventDefault();$('#bPv').click()}
- else if(e.key=='ArrowRight'&&tvVis){e.preventDefault();$('#bNx').click()}
- else if((e.key=='Delete'||e.key=='Backspace')&&S.mode=='kham'&&!GM.on&&S.sel!=null&&byId(S.sel)){e.preventDefault();OP.del()}
- else if(e.key.toLowerCase()=='r'&&!GM.on&&root){e.preventDefault();OP.lay()}});
+ if(k=='z'&&!e.shiftKey){e.preventDefault();H.undo()}else if(k=='y'||(k=='z'&&e.shiftKey)){e.preventDefault();H.redo()}});
 const treeStr=n=>n?n.v+(n.l||n.r?'('+treeStr(n.l)+','+treeStr(n.r)+')':''):'';
 function parseStr(s){let i=0;s=s.replace(/\s+/g,'');const num=()=>{const m=/^(-?\d+|None|\p{L}[\p{L}\p{N}'’\-]*)/u.exec(s.slice(i));if(!m)return null;i+=m[0].length;return m[0]=='None'?'None':/^-?\d/.test(m[0])?+m[0]:m[0].toLocaleLowerCase('vi')};
   const nd=()=>{const v=num();if(v===null)return null;const n=mk(v,{});if(s[i]=='('){i++;n.l=nd();if(s[i]==',')i++;n.r=nd();if(s[i]==')')i++}return n};return nd()}
@@ -1042,7 +1022,7 @@ function adopt(tr,C,M){                            // kết quả nhận diện 
 function afterScan(){                          // sau khi xác nhận số: chốt dữ liệu cây
   const dk=dupCount(root),ov=overLim(root);
   S.orig=clone(root);clear();refresh();
-  toast(ov?'⚠ '+ov+' — cây vẫn xem được nhưng không thể thêm nút.':dk?'✅ Đã cố định cây nhị phân (lưu ý: có '+dk+' khóa trùng nên không phải BST)':'✅ Đã kiểm tra & cố định cây — dùng các công cụ để thao tác')}
+  toast(ov?'⚠ '+ov+' — cây vẫn xem được nhưng không thể thêm nút.':dk?'❌ Có '+dk+' nút trùng giá trị — BST không cho phép. Hãy sửa ở ⌨ Tạo / chỉnh sửa cây → ☰ Sửa giá trị nút':'✅ Đã kiểm tra & cố định cây — dùng các công cụ để thao tác')}
 
 // ================= THƯ VIỆN HÌNH CÂY TRONG SÁCH (so khớp hình quét với hình mẫu) =================
 // Mỗi mẫu: tên + chuỗi cây v(trái,phải), con trống để trống, None = nút giả. Muốn thêm hình mới: thêm một dòng vào LIB.
@@ -1071,7 +1051,7 @@ const lvOf=t=>{const p=[];(function f(u,d){if(!u)return;p[d]=(p[d]||0)+1;f(u.l,d
 const profSim=(a,b)=>{const n=Math.max(a.length,b.length);let df=0;for(let i=0;i<n;i++)df+=Math.abs((a[i]||0)-(b[i]||0));return 1-df/(a.reduce((u,v)=>u+v,0)+b.reduce((u,v)=>u+v,0))};
 const libDup=L=>{const t=L.t||(L.t=LP(L.s)),c={};let d=false;(function f(u){if(!u)return;if(u.v!='None'){if(c[u.v])d=true;c[u.v]=1}f(u.l);f(u.r)})(t);return d};   // BST không có hai nút cùng giá trị → không gợi ý hình mẫu có số trùng
 function libMatch(sr,C){const na=lsz(sr);if(na<3)return[];const pf=lvProf(C);            // sr = cây vừa quét (chỉ cần hình dạng: .l / .r)
-  const all=LIB.map(L=>{const t=L.t||(L.t=LP(L.s)),d=lpd(sr,t),s1=1-d/Math.max(na,lsz(t)),s2=pf?profSim(pf,lvOf(t))-.1:0;return{L,d,sim:Math.max(s1,s2)}}).sort((a,b)=>b.sim-a.sim);
+  const all=LIB.filter(L=>!libDup(L)).map(L=>{const t=L.t||(L.t=LP(L.s)),d=lpd(sr,t),s1=1-d/Math.max(na,lsz(t)),s2=pf?profSim(pf,lvOf(t))-.1:0;return{L,d,sim:Math.max(s1,s2)}}).sort((a,b)=>b.sim-a.sim);
   return all.filter(m=>m.sim>=.75&&m.sim>=all[0].sim-.25).slice(0,3)}   // tối đa 3 hình giống nhất
 function adoptLib(L,tr,C,M){                                        // dựng cây MẪU, nút nào có trên giấy thì đặt đúng chỗ giấy; nút thiếu tự xếp theo nút cha
   root=parseStr(L.s);const pos={},rs=[],dys=[],dxs=[];
@@ -1091,8 +1071,8 @@ const CODE={};for(const k in OR)CODE[k]={gia:[NM[k]+'(cây v) # '+TNm[k].charAt(
   py:[`def ${NM[k]}(A,k):`,'    if k < len(A) and A[k] != None:',...[...OR[k]].map(c=>c=='v'?'        print(A[k], end = " ")':`        ${NM[k]}(A,${c=='l'?'left':'right'}(k))`),'',`${NM[k]}(A,0)   # lời gọi chính, bắt đầu từ gốc (k = 0)`,...HLP]};
 function drawCode(){const el=$('#code'),tv=!S.steps.length||S.steps[0].t=='trav'||S.steps[0].t=='avl'||(S.steps[0].t=='path'&&S.steps[0].l!==undefined);
   if(!S.showCode||!tv||!S.steps.length){el.style.display='none';return}
-  const k=S.steps.length&&S.ck?S.ck:S.kind,CK=CODE[k]||CODE.pre,allowCpp=LVL.m!=='12',lg=(S.lang=='cpp'&&!allowCpp)?'gia':(CK[S.lang]?S.lang:'gia'),isB=typeof bad=='function'&&!!root&&bad(root)===null,L=CK[lg].map(x=>isB&&lg=='py'&&/^(pre|in|post|rin)$/.test(k)?x.replace(/\bA\b/g,'T'):x),st=S.steps[S.i],on=st&&S.ck==k?[st.l,...(st.ls||[])]:[],sc=el.scrollTop;el.style.display='';
-  el.innerHTML=`<div class="tb"><button data-lg="gia" class="${lg=='gia'?'on':''}">Mã giả</button><button data-lg="py" class="${lg=='py'?'on':''}">Python</button>${CK.cpp&&allowCpp?`<button data-lg="cpp" class="${lg=='cpp'?'on':''}">C++</button>`:''}</div>`+L.map((t,i)=>`<div class="ln${on.includes(i)?' on':''}">${esc(t)}</div>`).join('')+(k=='avl'&&typeof avlLegend=='function'?avlLegend(st):'')+(isB&&(k=='in'||k=='rin')?'<div class="ln" style="font-style:italic;opacity:.85">Lưu ý: trên cây tìm kiếm nhị phân, các khóa được duyệt theo thứ tự '+(k=='in'?'tăng':'giảm')+' dần.</div>':'');
+  const k=S.steps.length&&S.ck?S.ck:S.kind,CK=CODE[k]||CODE.pre,lg=CK[S.lang]?S.lang:'gia',isB=typeof bad=='function'&&!!root&&bad(root)===null,L=CK[lg].map(x=>isB&&lg=='py'&&/^(pre|in|post|rin)$/.test(k)?x.replace(/\bA\b/g,'T'):x),st=S.steps[S.i],on=st&&S.ck==k?[st.l,...(st.ls||[])]:[],sc=el.scrollTop;el.style.display='';
+  el.innerHTML=`<div class="tb"><button data-lg="gia" class="${lg=='gia'?'on':''}">Mã giả</button><button data-lg="py" class="${lg=='py'?'on':''}">Python</button>${CK.cpp?`<button data-lg="cpp" class="${lg=='cpp'?'on':''}">C++</button>`:''}</div>`+L.map((t,i)=>`<div class="ln${on.includes(i)?' on':''}">${esc(t)}</div>`).join('')+(k=='avl'&&typeof avlLegend=='function'?avlLegend(st):'')+(isB&&(k=='in'||k=='rin')?'<div class="ln" style="font-style:italic;opacity:.85">Lưu ý: trên cây tìm kiếm nhị phân, các khóa được duyệt theo thứ tự '+(k=='in'?'tăng':'giảm')+' dần.</div>':'');
   const h=k=='avl'?el.querySelector('.ln.on'):null;el.scrollTop=h?Math.max(0,h.offsetTop-el.clientHeight/2+h.offsetHeight/2):sc}
 $('#code').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b){S.lang=b.dataset.lg;drawCode()}});
 
@@ -1112,7 +1092,7 @@ function go(i){S.i=Math.max(-1,Math.min(S.steps.length-1,i));const st=S.steps[S.
   if(st){beep(380+S.i*35);if(st.fin){const f=st.fin;delete st.fin;f()}}
   if(S.run&&S.i>=S.steps.length-1)stopT();refresh()}
 function startT(){stopT();S.run=1;S.tm=setInterval(()=>go(S.i+1),950/S.speed);go(S.i+1)}
-function setSteps(s,k){clear();S.steps=s;S.ck=k||s.ck||null;if(s.length){if(innerWidth>760&&$('#code'))$('#code').classList.remove('cl');if(S.mode=='kham'){S.i=-1;refresh()}   // chờ học sinh bấm ▶ Bắt đầu
+function setSteps(s,k){clear();S.steps=s;S.ck=k||s.ck||null;if(s.length){if(S.mode=='kham'){S.i=-1;refresh()}   // chờ học sinh bấm ▶ Bắt đầu
   else startT()}else refresh()}
 const show=(ids,note)=>setSteps([{t:'path',cur:ids[0],out:ids,note}]);
 const refresh=()=>{try{sync()}catch(e){showErr(e,'khi vẽ cây 3D')}ui()};
@@ -1164,7 +1144,7 @@ const dupCount=t=>{const c={};inord(t).forEach(n=>c[n.v]=(c[n.v]||0)+1);return O
 const dupNote=v=>{const k=inord().filter(z=>z.v==v).length;if(k>1)toast('❌ Có '+k+' nút cùng khóa '+v+' — BST không cho phép khóa trùng')};
 const BALX='<p class="tm"><b>Cây cân bằng</b> (cân bằng chiều cao): với <b>mọi nút</b>, chiều cao của cây con trái và cây con phải <b>chênh nhau không quá 1</b>. Hệ số cân bằng của một nút = h(trái) − h(phải), chỉ được là −1, 0 hoặc 1.</p><p class="tm"><b>Độ phức tạp:</b> cây cân bằng có chiều cao cỡ log₂n nên tìm kiếm, thêm, xóa chỉ mất <b>O(log n)</b> bước. Ngược lại, cây suy biến (mỗi nút chỉ có một con, như danh sách liên kết) có chiều cao n − 1 nên các thao tác mất <b>O(n)</b>.</p>';
 function bstFromList(txt){
-  if(/[()]/.test(txt)){const t=parseStr(txt);if(!t)return null;const bad=inord(t).find(n=>n.v!='None'&&!(isInt(n.v)||(typeof n.v=='string'&&VLET.test(n.v))));if(bad)return{bad:String(bad.v)};const ov=overLim(t);return ov?{over:ov}:{t,dup:dupCount(t),n:lsz(t)}}   // vẫn hiểu dạng cũ v(trái,phải) — cho phép khóa trùng cho cây nhị phân thường
+  if(/[()]/.test(txt)){const t=parseStr(txt);if(!t)return null;const bad=inord(t).find(n=>n.v!='None'&&!(isInt(n.v)||(typeof n.v=='string'&&VLET.test(n.v))));if(bad)return{bad:String(bad.v)};const dp=dupList(t);if(dp.length)return{dupv:dp};const ov=overLim(t);return ov?{over:ov}:{t,dup:0,n:lsz(t)}}   // vẫn hiểu dạng cũ v(trái,phải)
   const Tk=splitVals(txt);if(!Tk.length)return null;
   if(Tk.length>NMAX)return{many:Tk.length};
   const V=[];for(const x of Tk){const p=parseVal(x);if(p.err)return{bad:x};V.push(p.v)}          // số nguyên, chữ cái hoặc từ
@@ -1183,11 +1163,10 @@ const close=()=>{$('#mo').style.display='none';const _d=$('#mxd');if(_d)_d.remov
 $('#mok').onclick=()=>{const b=H.snap();if(MOK&&MOK()===false)return;H.push(b);close();refresh()};$('#mx').onclick=()=>{const f=MXC;close();if(f)f()};
 const X={};$('#mbd').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b&&X[b.dataset.x])X[b.dataset.x]()});
 $('#mbd').addEventListener('input',e=>{const t=e.target;if(t.id=='sb')S.bright=+t.value;if(t.id=='ss')S.size=+t.value;if(t.id=='sn')S.snd=t.checked;if(t.id=='sg'){S.notes=t.checked;ui()}
-  if(t.id=='sth'){TH.m=t.value=='light'?'light':'dark';try{localStorage.setItem('arbt_theme',TH.m)}catch(_){}applyTheme()}
-  if(t.id=='slvl'){LVL.m=t.value=='12'?'12':'uni';try{localStorage.setItem('arbt_lvl',LVL.m)}catch(_){}if(LVL.m=='12'&&typeof AV!='undefined'&&AV.on){avlRestore(true);clear()}ui()}sync()});
+  if(t.id=='sth'){TH.m=t.value=='light'?'light':'dark';try{localStorage.setItem('arbt_theme',TH.m)}catch(_){}applyTheme()}sync()});
 const F=(id,l,v='',ty='text')=>`<label for="${id}">${l}</label><input id="${id}" type="${ty}" value="${esc(v)}"${ty=='number'?' step="1" inputmode="numeric"':''}>`;
 const fields=n=>F('f1','Giá trị nút (số nguyên, chữ cái hoặc từ, vd: táo)',n?n.v:'','text');
-function recFrom(ex){const r=parseVal($('#f1').value);if(r.err){toast(r.err);return null}if(hasV(r.v,ex))toast('ℹ Khóa trùng '+r.v+' — cây sẽ là cây nhị phân thường (không phải BST)');return{v:r.v}}
+function recFrom(ex){const r=parseVal($('#f1').value);if(r.err){toast(r.err);return null}if(hasV(r.v,ex)){toast(DUPMSG(r.v));return null}return{v:r.v}}
 const sure=(t,msg,fn,txt)=>modal(t,'<p>'+msg+'</p>',()=>{fn()},txt||'Đồng ý',null,'Hủy');   // hộp xác nhận cho thao tác làm mất cây
 const OP={
  ad(){OP.add()},
@@ -1210,7 +1189,7 @@ const OP={
  search(){modal('Tìm kiếm',F('f1','Giá trị cần tìm (số, chữ cái hoặc từ)','','text'),()=>{const r=parseVal($('#f1').value);if(r.err){toast(r.err);return false}if(!root){toast(EM);return false}setSteps(sSteps(r.v))},'Tìm')},
  upd(){const n=byId(S.sel);if(!n)return hint('👆 Chưa chọn nút: hãy chạm vào nút cần cập nhật trên cây (các nút đang nhấp nháy), rồi bấm ✎ Sửa ở khung Đang chọn nút',1);
    modal('Cập nhật nút',fields(n),()=>{const r=recFrom(n);if(!r)return false;n.v=r.v;S.spin=n.id;clear()},'Lưu')},
- inp(){modal('Tạo / chỉnh sửa cây','<div class="tcg"><button class="bt or" data-x="i1"><span class="ti">⌨</span>Nhập chuỗi số</button><button class="bt or" data-x="i2"><span class="ti">☰</span>Sửa giá trị nút</button></div><button class="bt" data-x="scanAgain">🔍 Quét lại</button><hr><h4 class="tcs">Tạo cây mẫu</h4><div class="tcg tcg3" style="grid-template-columns:1fr 1fr"><button class="bt" data-x="rand"><span class="ti">🎲</span>Ngẫu nhiên</button><button class="bt" data-x="deg"><span class="ti">📏</span>Suy biến</button><button class="bt" data-x="bal"><span class="ti">⚖</span>Cân bằng</button><button class="bt" data-x="rndL"><span class="ti">🔤</span>Cây chữ / từ</button></div>');
+ inp(){modal('Tạo / chỉnh sửa cây','<div class="tcg"><button class="bt or" data-x="i1"><span class="ti">⌨</span>Nhập chuỗi số</button><button class="bt or" data-x="i2"><span class="ti">☰</span>Sửa giá trị nút</button></div><hr><h4 class="tcs">Tạo cây mẫu</h4><div class="tcg tcg3" style="grid-template-columns:1fr 1fr"><button class="bt" data-x="rand"><span class="ti">🎲</span>Ngẫu nhiên</button><button class="bt" data-x="deg"><span class="ti">📏</span>Suy biến</button><button class="bt" data-x="bal"><span class="ti">⚖</span>Cân bằng</button><button class="bt" data-x="rndL"><span class="ti">🔤</span>Cây chữ / từ</button></div>');
   const r=document.createElement('button');r.id='mxd';r.className='lnk';r.textContent='↶ Khôi phục cây ban đầu';r.disabled=!S.orig;r.title=S.orig?'Đưa cây về lúc vừa quét / nhập':'Chưa có cây ban đầu để khôi phục';r.onclick=()=>X.orig();$('#mx').parentNode.insertBefore(r,$('#mx'))},
  str(){modal('Nhập cây bằng chuỗi số','<p class="tm">Nhập các <b>số nguyên</b>, <b>chữ cái</b> hoặc <b>từ</b> như táo, chuối (mỗi giá trị là 1 số, 1 chữ hoặc 1 từ tối đa 20 ký tự; tối đa '+NMAX+' giá trị, cây cao tối đa '+MAXLV+' mức), cách nhau bằng dấu cách hoặc dấu phẩy (từ có nhiều tiếng như <i>xoài cát</i> thì dùng dấu phẩy để ngăn cách các giá trị). Giá trị <b>đầu tiên là gốc</b>; các giá trị sau lần lượt được thêm vào: <b>nhỏ hơn → sang trái</b>, <b>lớn hơn → sang phải</b>. Chữ / từ so theo thứ tự bảng chữ cái, số nhỏ hơn chữ. <b>BST không cho phép hai nút cùng giá trị.</b></p><label>Dãy giá trị</label><input id="f1" type="text" placeholder="ví dụ: 8 3 10 1 6  hoặc  táo chuối cam nho" autocomplete="off">'+(root?'<small>⚠ Cây đang hiển thị sẽ bị thay bằng cây mới (có thể khôi phục cây quét ở Tạo / chỉnh sửa cây).</small>':''),()=>{
    const r=bstFromList($('#f1').value);if(!r){toast('Chưa có số hợp lệ, ví dụ: 8 3 10 1 6');return false}
@@ -1222,8 +1201,8 @@ const OP={
 
  vals(){if(!root)return toast(EM);modal('Nhập số các nút',F('f1','Giá trị theo từng mức, trái → phải ('+lvl().length+' giá trị, cách nhau bởi dấu cách)',lvl().map(n=>n.v).join(', ')),()=>{
    const R=splitVals($('#f1').value).map(parseVal),L=lvl();if(R.length!=L.length||R.some(x=>x.err)){toast('Cần đúng '+L.length+' giá trị (số nguyên, chữ cái hoặc từ)');return false}
-    const A=R.map(x=>x.v),dp=A.filter((v,i)=>A.indexOf(v)!=i);
-    L.forEach((n,i)=>n.v=A[i]);S.orig=clone(root);clear();if(dp.length)toast('ℹ Đã lưu (có khóa trùng: '+[...new Set(dp)].join(', ')+' — cây nhị phân thường, không phải BST)')},'Áp dụng')},
+    const A=R.map(x=>x.v),dp=A.filter((v,i)=>A.indexOf(v)!=i);if(dp.length){toast('❌ BST không cho phép hai nút cùng giá trị — bị trùng: '+[...new Set(dp)].join(', '));return false}
+    L.forEach((n,i)=>n.v=A[i]);S.orig=clone(root);clear()},'Áp dụng')},
  lay(){inord().forEach(n=>delete n.P);Object.assign(S,{px:0,py:0,roll:0,yaw:0,pitch:0,zoom:1,grow:0});clear();refresh();toast('Đã đặt lại vị trí nút và góc nhìn')},
  undo(){H.undo()},redo(){H.redo()},
  quiz(){newQ();drawQ()},
@@ -1232,7 +1211,7 @@ const OP={
    full=a.every(x=>!x.l==!x.r),comp=Math.max(...wk().list.map(e=>e.k))==n-1,perf=n==2**(h+1)-1,
    kinds=perf?['hoàn hảo (cũng đầy đủ và hoàn chỉnh)']:[full&&'đầy đủ',comp&&'hoàn chỉnh'].filter(Boolean),
     bl=a.find(x=>Math.abs(ht(x.l)-ht(x.r))>1),dupN=dupCount(root),isB=!bad(root);
-    modal('Thông số cây',`<table><tr><td>Số nút n</td><td>${n}</td></tr><tr><td>Số cạnh (n − 1)</td><td>${n-1}</td></tr><tr><td>Chiều cao cây h</td><td>${h}</td></tr><tr><td>Số mức</td><td>${h+1} (mức 0…${h})</td></tr><tr><td>Số lá</td><td>${lv}</td></tr><tr><td>Số nút nhánh</td><td>${n-lv}</td></tr><tr><td>Nút có đủ 2 con</td><td>${two}</td></tr><tr><td>Giá trị nhỏ nhất</td><td>${esc(ks[0]??'—')}</td></tr><tr><td>Giá trị lớn nhất</td><td>${esc(ks[ks.length-1]??'—')}</td></tr><tr><td>Cân bằng chiều cao</td><td>${bl?'Không — nút '+esc(bl.v)+' lệch '+Math.abs(ht(bl.l)-ht(bl.r)):'Có'}</td></tr><tr><td>Là BST</td><td>${isB?'Có':dupN?'Không (có '+dupN+' khóa trùng)':'Không (sai thứ tự trái < nút < phải)'}</td></tr><tr><td>Giới hạn cây</td><td>${n}/${NMAX} nút · ${h+1}/${MAXLV} mức</td></tr></table><p>Loại: ${kinds.length?kinds.join(', '):'thường'}</p>`)}};
+   modal('Thông số cây',`<table><tr><td>Số nút n</td><td>${n}</td></tr><tr><td>Số cạnh (n − 1)</td><td>${n-1}</td></tr><tr><td>Chiều cao cây h</td><td>${h}</td></tr><tr><td>Số mức</td><td>${h+1} (mức 0…${h})</td></tr><tr><td>Số lá</td><td>${lv}</td></tr><tr><td>Số nút nhánh</td><td>${n-lv}</td></tr><tr><td>Nút có đủ 2 con</td><td>${two}</td></tr><tr><td>Giá trị nhỏ nhất</td><td>${esc(ks[0]??'—')}</td></tr><tr><td>Giá trị lớn nhất</td><td>${esc(ks[ks.length-1]??'—')}</td></tr><tr><td>Cân bằng chiều cao</td><td>${bl?'Không — nút '+esc(bl.v)+' lệch '+Math.abs(ht(bl.l)-ht(bl.r)):'Có'}</td></tr><tr><td>Là BST</td><td>${isB?'Có':'Không'}</td></tr><tr><td>Giới hạn cây</td><td>${n}/${NMAX} nút · ${h+1}/${MAXLV} mức</td></tr></table><p>Loại: ${kinds.length?kinds.join(', '):'thường'}</p>`)}};
 X.build=k=>{const N={rand:8+(Math.random()*5|0),deg:MAXLV,bal:rn([7,11,15]),let:8+(Math.random()*5|0)}[k],
   V=(k=='let'?sh(['táo','chuối','cam','xoài','nho','dưa hấu','ổi','mận','lê','bưởi','dừa','mít','vải','nhãn','na','khế']):sh(Array.from({length:99},(_,i)=>i+1))).slice(0,N);let t=null;                       // N số ngẫu nhiên khác nhau, KHÔNG lấy từ cây hiện tại
   if(k=='bal'){V.sort(cmp);const b=(l,h)=>{if(l>h)return null;const m=(l+h+1)>>1,n=mk(V[m]);n.l=b(l,m-1);n.r=b(m+1,h);return n};t=b(0,V.length-1)}
@@ -1247,12 +1226,9 @@ const RB=(k,nm)=>()=>{if(!root){const b=H.snap();X.build(k);H.push(b);return}
   sure('Tạo '+nm,'Cây hiện tại sẽ được thay bằng một cây mới hoàn toàn (số ngẫu nhiên, không dựa vào cây đang có). Muốn quay lại: Tạo / chỉnh sửa cây → Khôi phục cây ban đầu (hoặc ↶ Hoàn tác).',()=>X.build(k),'Tạo')};
 X.rand=RB('rand','cây ngẫu nhiên');X.rndL=RB('let','cây chữ / từ ngẫu nhiên');X.deg=RB('deg','cây suy biến');X.bal=RB('bal','cây cân bằng');X.balInfo=()=>modal('⚖ Cây cân bằng là gì?',BALX,null,null,null,'Đóng');
 X.orig=()=>sure('Khôi phục cây ban đầu','Mọi thay đổi (thêm / xóa / sửa nút, vị trí đã kéo) sẽ mất, cây trở về lúc vừa quét.',()=>{if(!S.orig)return;root=clone(S.orig);S.grow=1;S.sel=null;clear();close();refresh()},'Khôi phục');
-$('#bSet').onclick=()=>modal('Cài đặt',`<label>Giao diện</label><select id="sth"><option value="dark" ${TH.m=='dark'?'selected':''}>Tối (mặc định)</option><option value="light" ${TH.m=='light'?'selected':''}>Sáng</option></select><label>Mức học</label><select id="slvl"><option value="12" ${LVL.m=='12'?'selected':''}>Tin học 12 (THPT — chuẩn SGK)</option><option value="uni" ${LVL.m=='uni'?'selected':''}>Đại học (+ Cây cân bằng AVL, C++)</option></select><label>Độ sáng hiệu ứng</label><input id="sb" type="range" min=".4" max="2" step=".1" value="${S.bright}"><label><input id="sn" type="checkbox" style="width:auto" ${S.snd?'checked':''}> Âm thanh tương tác</label><label><input id="sg" type="checkbox" style="width:auto" ${S.notes?'checked':''}> Hiện ghi chú hướng dẫn (bong bóng gợi ý)</label><button class="bt" data-x="help" style="margin-top:12px">? Trợ giúp: cách dùng và ý nghĩa màu nút</button>`);
+$('#bSet').onclick=()=>modal('Cài đặt',`<label>Giao diện</label><select id="sth"><option value="dark" ${TH.m=='dark'?'selected':''}>Tối (mặc định)</option><option value="light" ${TH.m=='light'?'selected':''}>Sáng</option></select><label>Độ sáng hiệu ứng</label><input id="sb" type="range" min=".4" max="2" step=".1" value="${S.bright}"><label><input id="sn" type="checkbox" style="width:auto" ${S.snd?'checked':''}> Âm thanh tương tác</label><label><input id="sg" type="checkbox" style="width:auto" ${S.notes?'checked':''}> Hiện ghi chú hướng dẫn (bong bóng gợi ý)</label><button class="bt" data-x="help" style="margin-top:12px">? Trợ giúp: cách dùng và ý nghĩa màu nút</button>`);
 $('#bImg').onclick=()=>OP.img();
-const showHelp=()=>modal('Trợ giúp',`<button class="bt or" data-x="tour">↺ Xem lại hướng dẫn 3 bước</button>
-<details class="hlp" open><summary>🖱 Thao tác cơ bản &amp; phím tắt</summary><div><p><span class="hand">👆</span> Chạm một nút để xem thông tin. Thanh trên có <b>Lý thuyết</b> (10 mục có minh họa), <b>Khám phá</b> (xem, sửa cây và chạy thuật toán từng bước kèm code), <b>Trò chơi</b>.</p><p>Nút trên thanh trên đổi cách kéo 1 ngón: <b>⟳ Xoay cây</b> hoặc <b>✋ Kéo nút</b>. Hai ngón: chụm thu/phóng, vặn xoay cây. Trên máy tính: <b>con lăn chuột</b> để thu/phóng.</p><p><b>Phím tắt máy tính:</b> <code>Space</code> phát/tạm dừng · <code>← / →</code> lùi/tiếp bước · <code>Delete</code> xóa nút đang chọn · <code>R</code> đặt lại góc nhìn · <code>Ctrl+Z / Ctrl+Y</code> hoàn tác / làm lại.</p></div></details>
-<details class="hlp"><summary>🎨 Ý nghĩa màu sắc các nút</summary><div><p><b style="color:#fab005">●</b> Nút gốc &nbsp;<b style="color:#4dabf7">●</b> Nút trong (nhánh) &nbsp;<b style="color:#40c057">●</b> Nút lá</p><p><b style="color:#ff6b35">●</b> Đang duyệt &nbsp;<b style="color:#ffd43b">●</b> Đã duyệt &nbsp;<b style="color:#fa5252">●</b> Không tìm thấy</p></div></details>
-<details class="hlp"><summary>📖 Thuật ngữ &amp; giới hạn</summary><div><p><b>Gốc</b> – nút trên cùng · <b>Lá</b> – nút không có con · <b>Độ sâu</b> = số cạnh từ gốc xuống nút (gốc = 0) · <b>Chiều cao</b> = số cạnh dài nhất xuống lá (lá = 0) · <b>Cây cân bằng (AVL)</b> – tại mọi nút, chiều cao hai cây con chênh không quá 1.</p><p><b>Giá trị nút:</b> số nguyên (−9999…9999), chữ cái hoặc từ (tối đa 20 ký tự). Cây nhị phân thường cho phép khóa trùng; riêng <b>BST</b> yêu cầu các khóa phân biệt. Giới hạn: tối đa <b>5 mức, 31 nút</b>.</p></div></details>`);
+const showHelp=()=>modal('Trợ giúp',`<button class="bt or" data-x="tour">↺ Xem lại hướng dẫn 3 bước</button><p><span class="hand">👆</span> Chạm một nút để xem thông tin. Thanh trên có <b>Lý thuyết</b> (9 mục có minh họa), <b>Khám phá</b> (xem, sửa cây và xem thuật toán từng bước kèm code), <b>Trò chơi</b>. Nút trên thanh trên đổi cách kéo 1 ngón: <b>⟳ Xoay cây</b> (kéo để xoay 3D) hoặc <b>✋ Kéo nút</b> (kéo từng nút; kéo chỗ trống để dời cả cây).<br>Hai ngón: chụm để thu/phóng, vặn để xoay cây.<br>📌 Cây tự cố định ngay khi bạn xác nhận quét đúng. Muốn đổi cây: bấm 🔍 Quét lại. Giữ lâu một nút bất kỳ để xem ghi chú tác dụng.</p><p><b style="color:#fab005">●</b> Nút gốc &nbsp;<b style="color:#4dabf7">●</b> Nút trong (nhánh) &nbsp;<b style="color:#40c057">●</b> Nút lá<br><b style="color:#ff6b35">●</b> Đang duyệt &nbsp;<b style="color:#ffd43b">●</b> Đã duyệt &nbsp;<b style="color:#fa5252">●</b> Không tìm thấy</p><p class="tm"><b>Thuật ngữ:</b> <b>Gốc</b> – nút trên cùng, không có cha · <b>Cha / con</b> – nút nối ngay phía trên / ngay phía dưới · <b>Lá</b> – nút không có con · <b>Độ sâu</b> của nút = số cạnh từ gốc xuống nút (gốc = 0) · <b>Chiều cao</b> của nút = số cạnh trên đường dài nhất từ nút xuống lá (lá = 0); chiều cao cây = chiều cao của gốc · <b>Cây cân bằng</b> – với mọi nút, chiều cao hai cây con chênh nhau không quá 1 (xem 📐 Đo thông số).</p><p class="tm"><b>Giá trị nút:</b> là số nguyên, <b>chữ cái hoặc từ</b> như táo, chuối (chữ luôn được đổi thành chữ thường; số nhỏ hơn chữ, chữ / từ so theo thứ tự bảng chữ cái). <b>BST không cho phép hai nút cùng giá trị</b>: thêm, sửa, nhập chuỗi hay quét ra giá trị trùng đều bị báo lỗi.</p><p class="tm"><b>Giới hạn:</b> tối đa 5 mức, 31 nút.</p>`);
 X.help=()=>{close();showHelp()};
 // nút ⋯ trên màn hình hẹp: gom Cài đặt / Đo thông số
 $('#bMore').onclick=()=>{const nf=q=>$(q).classList.contains('nf');modal('Thêm',(nf('#bPre')&&!$('#bPre').hidden?'<button class="bt" data-x="mPre">🌳 Cây có sẵn</button>':'')+(nf('#bImg')&&!$('#bImg').hidden?'<button class="bt" data-x="mImg">💾 Lưu ảnh cây</button>':'')+(nf('#bSet')?'<button class="bt" data-x="mSet">⚙ Cài đặt</button>':'')+(nf('#bAna')&&S.mode=='kham'&&root?'<button class="bt" data-x="mAna">📐 Đo thông số</button>':''))};
@@ -1303,8 +1279,8 @@ const theoryLessons = [
     "Mỗi nút có tối đa hai con, phân biệt con trái và con phải.",
     [
       [
-        "Đầy đủ (Full · mở rộng)",
-        "Mỗi nút có đúng 0 hoặc 2 con (thuật ngữ mở rộng ngoài SGK Tin học 12; khác với cây hoàn chỉnh)."
+        "Đầy đủ",
+        "Mỗi nút có đúng 0 hoặc 2 con."
       ],
       [
         "Hoàn chỉnh",
@@ -1534,9 +1510,6 @@ function openTheory() {
   const cards = theoryLessons.map(([title], index) =>
     '<button class="bt" data-lesson="'+index+'"><span class="lessonNumber">'+(index+1)+'</span><span>'+title+'</span></button>'
   );
-  if (typeof avlTheory === 'function') {
-    cards.push('<button class="bt" data-x="avlTh"><span class="lessonNumber">10</span><span>Cây cân bằng AVL <small style="opacity:.75;font-weight:500">(Mở rộng ĐH)</small></span></button>');
-  }
   modal('Lý thuyết cây nhị phân', '<div class="lessonGrid">'+cards.join('')+'</div>');
 
   document.querySelectorAll('[data-lesson]').forEach(button => {
@@ -2033,11 +2006,7 @@ X.hs2=()=>{const h=HS.g(),q=h.filter(r=>r.n),N=q.reduce((s,r)=>s+r.n,0),O=q.redu
   const last=h.slice(-6).reverse().map(r=>'<div style="font-weight:400">'+new Date(r.d).toLocaleDateString('vi-VN')+' · '+(r.n?'Trắc nghiệm '+r.ok+'/'+r.n+' · ':(HN[r.m]||'Trò chơi')+' · ')+(DIF[r.lv]?DIF[r.lv].e+' · ':'')+r.sc+' đ</div>').join('')||'<small>—</small>';
   modal('Thành tích','<p>Số câu: <b>'+N+'</b> · Đúng: <b>'+(N?Math.round(O/N*100):0)+'%</b> · TB: <b>'+(N?(T/N).toFixed(1):0)+'s</b>/câu · Lượt chơi: <b>'+h.length+'</b></p><h4>Huy hiệu</h4><p>'+(BD(h).join(' · ')||'Chưa có — hãy chơi một lượt!')+'</p><h4>Theo chủ đề</h4>'+bars+(w.length?'<p><b>Nên ôn:</b> '+w.join(', ')+'</p>':'')+'<h4>Kỷ lục theo trò chơi</h4>'+rec+'<h4>Bảng xếp hạng (máy này)</h4>'+lb+'<h4>Lịch sử gần đây</h4>'+last+'<button class="bt" data-x="hclr">Xóa dữ liệu</button>',null,'',hub,'← Quay lại')};
 X.hclr=()=>sure('Xóa dữ liệu','Xóa toàn bộ lịch sử chơi, huy hiệu và bảng xếp hạng trên máy này?',()=>{try{['arbt_hist','arbt_lb','arbt_best','arbt_best2'].forEach(k=>localStorage.removeItem(k))}catch(e){}},'Xóa');
-X.hr=()=>modal('Luật chơi',
- '<details class="hlp" open><summary>🎯 Cấp độ &amp; Tính điểm</summary><div><p><b>Cấp độ</b> quyết định số mạng (5 / 3 / 2), thời gian (+50% / chuẩn / −30%), số lượt gợi ý (3 / 2 / 1) và hệ số điểm (×1 / ×1,5 / ×2).</p><p><b>Câu hỏi:</b> đúng ngay 100 điểm (+ thưởng tốc độ tới 30 + thưởng chuỗi tới 50), đúng sau gợi ý 50 điểm; rồi nhân hệ số cấp độ.</p><p><b>Trò chơi chạm nút:</b> mỗi nút đúng 10 × combo (tối đa ×5); qua màn thưởng 50 + thưởng thời gian (tối đa 60) + 30 nếu hoàn hảo. Sai hoặc hết giờ mất 1 mạng và mất combo.</p></div></details>'+
- '<details class="hlp"><summary>📝 Luyện tập &amp; Thử thách thời gian</summary><div><p>Câu hỏi sinh trực tiếp từ cây đang hiển thị với 5 dạng: Trắc nghiệm, Đúng/Sai, Điền khuyết, Sắp xếp thứ tự và Tự luận. Sai lần 1 có gợi ý và được thử lại; sai lần 2 hiện đáp án kèm lời giải.</p><p><b>Thử thách thời gian:</b> mỗi câu có đồng hồ (30s / 25s / 20s), hết giờ tính là sai. Phím tắt: <code>1–4</code> chọn đáp án, <code>Enter</code> sang câu tiếp.</p></div></details>'+
- '<details class="hlp"><summary>🎮 Các trò chơi chạm nút trên cây 3D</summary><div><p><b>Sửa cây bị lỗi:</b> chạm 2 nút để đổi chỗ khoá cho tới khi cây thành BST hợp lệ.</p><p><b>Đoán nút tiếp theo:</b> cây đã duyệt một phần, chạm các nút được thăm tiếp theo.</p><p><b>Truy tìm nút:</b> săn nút theo đặc điểm hoặc đi từ gốc tới nút mang khoá cho trước.</p><p><b>Thử thách tổng hợp &amp; Trải nghiệm toàn diện:</b> ghép nhiều màn ngẫu nhiên hoặc đi lần lượt 4 chặng cộng dồn điểm.</p></div></details>'+
- '<details class="hlp"><summary>💡 Hỗ trợ &amp; Mẹo nhỏ</summary><div><p>Sai 2 lần liên tiếp hoặc đứng yên quá lâu sẽ có <b>mẹo nhỏ miễn phí</b> (không trừ điểm). Bật <i>“Bám theo nội dung đang học”</i> để ưu tiên câu hỏi về nút đang chọn và phép duyệt bạn vừa mô phỏng.</p></div></details>',null,'',hub,'← Quay lại');
+X.hr=()=>modal('Luật chơi','<p><b>CẤP ĐỘ</b> (chọn ở đầu bảng này): quyết định số mạng (5 / 3 / 2), thời gian (+50% / chuẩn / −30%), số lượt gợi ý (3 / 2 / 1), độ khó của câu hỏi và màn chơi, cùng hệ số điểm (×1 / ×1,5 / ×2). "Tùy chỉnh" tính như Trung bình.</p><p><b>Luyện tập</b> và <b>Thử thách thời gian</b> dùng CHỦ ĐỀ và DẠNG CÂU HỎI đã chọn; câu hỏi sinh từ chính cây đang hiển thị. Sai lần 1: có gợi ý, nút liên quan được tô sáng, được thử lại (đúng lần này còn 50 điểm cơ bản); sai lần 2: hiện đáp án và lời giải. Có thể bấm Gợi ý ngay từ đầu (cũng chỉ còn 50 điểm cơ bản). Phím tắt: 1–4 chọn đáp án, Enter sang câu tiếp.</p><p><b>Dạng câu hỏi:</b> Trắc nghiệm · Đúng / Sai · Điền khuyết · Sắp xếp thứ tự (chạm các nút đúng thứ tự) · Tự luận (nhập đáp án hoặc tự trả lời rồi so với đáp án mẫu để tự chấm).</p><p><b>Điểm câu hỏi:</b> đúng ngay 100 (+ thưởng tốc độ tới 30, + thưởng chuỗi đúng liên tiếp 10 điểm/câu, tối đa 50), đúng sau gợi ý 50; rồi nhân hệ số cấp độ. Cuối bài có xếp hạng 1–3 sao theo độ chính xác và danh sách câu sai để xem lại.</p><p><b>Thử thách thời gian:</b> mỗi câu có đồng hồ (30s / 25s / 20s theo cấp độ), hết giờ tính là sai và không đổi câu được.</p><p><b>Các trò chơi chạm nút:</b> mỗi nút đúng được 10 điểm × combo (tối đa ×5); qua màn thưởng 50 + thưởng thời gian (tối đa 60, theo tỉ lệ thời gian còn lại), thêm 30 nếu hoàn hảo (không sai, không gợi ý); chạm sai hoặc hết giờ mất 1 mạng và mất combo, hết mạng là thua. Gợi ý tốn lượt và trừ điểm. Hoàn thành chặng được thưởng theo số mạng còn lại. Kỷ lục lưu riêng cho từng trò và từng cấp độ.</p><p><b>Sửa cây bị lỗi:</b> một số khoá bị đổi chỗ nên cây không còn là BST. Chạm 2 nút để đổi chỗ khoá cho đến khi hợp lệ; đổi đúng số lần tối thiểu được thưởng thêm, đổi thừa bị trừ điểm. Nếu cây đang quét là BST hợp lệ (số nguyên khác nhau, 4–15 nút) thì chơi ngay trên cây đó, nếu không sẽ dùng cây ngẫu nhiên.</p><p><b>Đoán nút tiếp theo:</b> cây đã duyệt một phần; chạm các nút được thăm tiếp theo (Dễ còn 2 nút, Khó còn 4 nút). Mỗi lượt đều có giải thích.</p><p><b>Truy tìm nút:</b> khi thì săn tất cả nút theo đặc điểm, khi thì đi từ gốc tới nút có khoá cho trước (trên BST có giải thích nhỏ hơn đi trái, lớn hơn đi phải).</p><p><b>Thử thách tổng hợp:</b> mỗi màn là một trò ngẫu nhiên (duyệt đúng thứ tự, săn nút, đi tìm khoá, đoán nút, sửa cây lỗi), không lặp trò liền nhau. Hết mạng là thua; số mạng phụ thuộc cấp độ (Dễ 5, Trung bình 3, Khó 2).</p><p><b>Trải nghiệm toàn diện:</b> đi lần lượt 4 chặng, điểm được cộng dồn và hiện theo từng chặng.</p><p><b>Hỗ trợ khi gặp khó:</b> sai 2 câu liên tiếp hoặc đứng yên quá lâu thì có <b>mẹo nhỏ miễn phí</b> (không trừ điểm, không mất lượt gợi ý) và nút sẽ nhấp nháy. Trong các trò chơi chạm nút, sai 2 lần trong một màn hoặc chần chừ quá lâu cũng được nhắc quy tắc; hai màn khó liên tiếp thì màn sau mở đầu bằng một mẹo. Gợi ý (trừ điểm) vẫn chỉ ra nút cần chạm.</p><p><b>Câu hỏi ngẫu nhiên:</b> có hơn 40 mẫu câu hỏi; mẫu và chủ đề vừa ra sẽ tránh lặp lại, chủ đề bạn còn yếu được ra nhiều hơn. Các trò chơi cũng tránh lặp cùng kiểu duyệt / cùng khoá liên tiếp.</p><p><b>Gắn với cây đang học:</b> bật "Bám theo nội dung đang học" để câu hỏi ưu tiên nút đang chọn và phép duyệt bạn vừa mô phỏng; cuối bài có nút mô phỏng lại phép duyệt bạn làm sai.</p><p><b>Phím tắt:</b> Ctrl+Z hoàn tác, Ctrl+Y làm lại (ngoài lúc chơi).</p>',null,'',hub,'← Quay lại');
 
 // ================= TRÒ CHƠI TƯƠNG TÁC (mạng · giờ · điểm · combo · gợi ý · cấp độ khó) =================
 // Điểm: mỗi nút đúng 10 × combo (tối đa ×5); qua màn: 50 + thưởng thời gian (tối đa 60, theo tỉ lệ thời gian còn lại) + 30 nếu hoàn hảo (không sai, không gợi ý); tất cả nhân hệ số cấp độ.
@@ -2286,7 +2255,7 @@ function rotate(t,z,dir){const p=parentOf(t,z);let y;
   if(dir=='R'){y=z.l;z.l=y.r;y.r=z}else{y=z.r;z.r=y.l;y.l=z}
   if(!p)return y;if(p.l===z)p.l=y;else p.r=y;return t}
 
-const info=t=>({n:ino(t).length,h:t?Hh(t)-1:0});
+const info=t=>({n:ino(t).length,h:Hh(t)});
 function badList(t){return scan(t).map(c=>`node <b>${E(c.z.v)}</b> (<b class="sy">${SYM(c.b)}</b>)`).join(', ')}
 
 // ---- Mã giả / Python / C++ (đúng cách trong slide) — ba bản CÙNG số dòng để khung code sáng đúng dòng ----
@@ -2373,10 +2342,10 @@ function plan(t0){
   for(let guard=0;guard<400;guard++){
     const c=scan(t)[0];if(!c)break;
     const z=byId(t,c.z.id),cc=classify(z),dbl=cc.type=='LR'||cc.type=='RL',left=cc.left;rounds++;
-    const how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'}[cc.type],hv=Hh(left?z.l:z.r)-1,hl=Hh(left?z.r:z.l)-1,hStr=v=>v<0?'rỗng (−1)':String(v);
+    const how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'}[cc.type],hv=Hh(left?z.l:z.r),hl=Hh(left?z.r:z.l);
     const cname={LL:'LL (Left-Left)',RR:'RR (Right-Right)',LR:'LR (Left-Right)',RL:'RL (Right-Left)'}[cc.type],
       why={LL:`con trái ${nm(cc.y)} nặng về bên trái`,RR:`con phải ${nm(cc.y)} nặng về bên phải`,LR:`con trái ${nm(cc.y)} lại nặng về bên phải`,RL:`con phải ${nm(cc.y)} lại nặng về bên trái`}[cc.type];
-    steps.push({t:'avl',kind:'found',l:left?(dbl?5:3):(dbl?10:8),note:`Trường hợp ${cname}: node ${nm(z)} bị lệch về bên ${left?'trái':'phải'} và ${why}. Nhánh nặng cao ${hStr(hv)}, nhánh nhẹ cao ${hStr(hl)}. Cách chữa: ${how}.`,tr:snap(),cur:z.id,out:[z.id,cc.y.id],col:colBad(cc)});
+    steps.push({t:'avl',kind:'found',l:left?(dbl?5:3):(dbl?10:8),note:`Trường hợp ${cname}: node ${nm(z)} bị lệch về bên ${left?'trái':'phải'} và ${why}. Nhánh nặng cao ${hv}, nhánh nhẹ cao ${hl}. Cách chữa: ${how}.`,tr:snap(),cur:z.id,out:[z.id,cc.y.id],col:colBad(cc)});
     const seq=cc.type=='LL'?[[z,'R']]:cc.type=='RR'?[[z,'L']]:cc.type=='LR'?[[cc.y,'L'],[z,'R']]:[[cc.y,'R'],[z,'L']];
     seq.forEach(([n0,dir],k)=>{
       const nd=byId(t,n0.id),y=dir=='R'?nd.l:nd.r,mid=dir=='R'?y.r:y.l;
@@ -2433,9 +2402,9 @@ const AVA={
 OP.avl=function(){
   if(!root)return toast(EM);
   const base=AV.on?AV.bak:root,bad=AVL.scan(base),nn=AVL.ino(base).length,btn=(x,t,c)=>`<button class="bt${c?' '+c:''}" data-x="${x}">${t}</button>`;
-  if(AV.on)return modal('⚖ Đang xem cách cân bằng',`<p class="tm">Bước ${Math.max(S.i+1,0)}/${S.steps.length}. Dùng ⏮ ▶ ⏭ ở thanh dưới để xem tiếp.</p>`+btn('avlKeep','✔ Giữ cây đã cân bằng','or')+btn('avlUndo','↶ Về cây ban đầu')+btn('avlGo','↻ Xem lại từ đầu')+btn('avlCmp','↔ So sánh trước / sau')+btn('avlTh','📖 Lý thuyết AVL'));
+  if(AV.on)return modal('⚖ Đang xem cách cân bằng',`<p class="tm">Bước ${Math.max(S.i+1,0)}/${S.steps.length}. Dùng ⏮ ▶ ⏭ ở thanh dưới để xem tiếp.</p>`+btn('avlKeep','✔ Giữ cây đã cân bằng','or')+btn('avlUndo','↶ Về cây ban đầu')+btn('avlGo','↻ Xem lại từ đầu')+btn('avlCmp','↔ So sánh trước / sau'));
   if(bad.length){const how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'},li=bad.slice(0,4).map(c=>`<li>Node <b>${esc(trunc(c.z.v))}</b> — trường hợp <b>${{LL:'LL (Left-Left)',RR:'RR (Right-Right)',LR:'LR (Left-Right)',RL:'RL (Right-Left)'}[c.type]}</b>: ${how[c.type]}</li>`).join('')+(bad.length>4?'<li>…</li>':'');
-    return modal('⚖ Cây chưa cân bằng',`<p class="tm">Cây đang lệch ở <b>${bad.length}</b> node. Cách chữa:</p><ul style="margin:6px 0 8px 18px;padding:0;font-weight:400">${li}</ul><p class="tm"><b>Bạn muốn cân bằng không?</b><br><small>Chọn “Cân bằng” rồi bấm ▶ ở khung Mô phỏng để xem từng bước.</small></p>`+btn('avlTh','📖 Lý thuyết AVL'),()=>{avlFix(true)},'⚖ Cân bằng',null,'Không')}   // hỏi trước; chỉ chạy khi bấm ▶ ở khung Mô phỏng
+    return modal('⚖ Cây chưa cân bằng',`<p class="tm">Cây đang lệch ở <b>${bad.length}</b> node. Cách chữa:</p><ul style="margin:6px 0 8px 18px;padding:0;font-weight:400">${li}</ul><p class="tm"><b>Bạn muốn cân bằng không?</b><br><small>Chọn “Cân bằng” rồi bấm ▶ ở khung Mô phỏng để xem từng bước.</small></p>`,()=>{avlFix(true)},'⚖ Cân bằng',null,'Không')}   // hỏi trước; chỉ chạy khi bấm ▶ ở khung Mô phỏng
   toast('✅ Cây đã cân bằng ('+nn+' node) — không cần quay')};
 X.avlGo=()=>{close();avlFix(true)};
 X.avlKeep=()=>{close();AVA.keep()};
@@ -2447,7 +2416,7 @@ X.avlSkip=()=>close();
 X.avlGo2=()=>{close();avlFix(true)};
 // ---- Sau khi THÊM / XÓA node (Khám phá): nếu cây hết cân bằng thì báo ngay và chỉ cách cân bằng ----
 function avlAfterEdit(kind){
-  if(LVL.m=='12'||S.mode!='kham'||AV.on||!root)return;   // gợi ý cân bằng AVL (có mã) hiện ở Khám phá (mức Đại học)
+  if(S.mode!='kham'||AV.on||!root)return;   // gợi ý cân bằng AVL (có mã) hiện ở Khám phá
   const L=AVL.scan(root);if(!L.length)return;
   const c=L[0],how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'}[c.type];
   bar(`<p style="margin:0 0 6px;font-size:13px">⚖ Cây vừa bị <b>lệch</b> ở node <b>${esc(trunc(c.z.v))}</b>${L.length>1?` và ${L.length-1} node khác`:''}. Trường hợp <b>${{LL:'LL (Left-Left)',RR:'RR (Right-Right)',LR:'LR (Left-Right)',RL:'RL (Right-Left)'}[c.type]}</b> — chữa bằng: <b>${how}</b>.</p><div style="display:flex;gap:6px"><button class="or" data-x="avlGo2" style="flex:2">⚖ Xem cách cân bằng</button><button data-x="avlSkip" style="flex:1">Bỏ qua</button></div>`)}
@@ -2496,8 +2465,7 @@ function avlTheory(){
    `<tr><td>Case 3a</td><td>q là <b class="sy">-</b></td><td><b>Quay đơn trái</b>: q thành <b class="sy">/</b>, p thành <b class="sy">${S1}</b>; chiều cao <b>không đổi</b>.</td></tr>`+
    `<tr><td>Case 3b</td><td>q là <b class="sy">${S1}</b></td><td><b>Quay đơn trái</b>: p và q đều thành <b class="sy">-</b>; chiều cao <b>giảm</b>.</td></tr>`+
    `<tr><td>Case 3c</td><td>q là <b class="sy">/</b>, r là con trái của q</td><td><b>Quay kép trái</b>: r thành gốc và là <b class="sy">-</b>, p và q tuỳ r; chiều cao <b>giảm</b>.</td></tr></table>`+
-   `<small>Trong ứng dụng: thêm/xóa node ở các chế độ khác rồi mở <b>☰ Chức năng → ⚖ Cân bằng AVL</b> để xem đúng các phép quay này, từng bước.</small><p style="margin-top:10px"><button class="bt" id="avlTheoryBack">← Danh sách lý thuyết</button></p>`);
-  const tb=document.getElementById('avlTheoryBack');if(tb)tb.onclick=openTheory;
+   `<small>Trong ứng dụng: thêm/xóa node ở các chế độ khác rồi mở <b>☰ Chức năng → ⚖ Cân bằng AVL</b> để xem đúng các phép quay này, từng bước.</small>`);
   const g=document.querySelector('#mo>.gl');if(g)g.style.maxWidth='min(96vw,820px)'}
 // ---------- so sánh cấu trúc trước / sau ----------
 function avSvg(t,mk){
@@ -2516,7 +2484,7 @@ function avlCompare(){
   const key=t=>{const m={};(function f(n,p,s){if(!n)return;m[n.id]=p+s;f(n.l,n.id,'L');f(n.r,n.id,'R')})(t,0,'');return m},kb=key(bf),ka=key(af);
   const moved=new Set(Object.keys(ka).filter(k=>ka[k]!==kb[k])),bad=new Set(AVL.scan(bf).map(c=>String(c.z.id)));
   const m1={},m2={};moved.forEach(k=>{m1[k]='#ffa94d';m2[k]='#ffa94d'});bad.forEach(k=>m1[k]='#ff8787');
-  const st=t=>{const a=AVL.ino(t),L=a.filter(n=>!n.l&&!n.r).length,mb=Math.max(...a.map(n=>Math.abs(AVL.BF(n))));return{n:a.length,v:t.v,h:t?AVL.Hh(t)-1:0,L,bad:AVL.scan(t).length,mb}};
+  const st=t=>{const a=AVL.ino(t),L=a.filter(n=>!n.l&&!n.r).length,mb=Math.max(...a.map(n=>Math.abs(AVL.BF(n))));return{n:a.length,v:t.v,h:AVL.Hh(t),L,bad:AVL.scan(t).length,mb}};
   const s1=st(bf),s2=st(af),row=(k,a,b,hi)=>`<tr><td>${k}</td><td>${a}</td><td${hi&&String(a)!==String(b)?' class="avd"':''}>${b}</td></tr>`;
   const seq=a=>{const v=a.map(n=>esc(n.v));return v.slice(0,32).join(' ')+(v.length>32?' …':'')},i1=AVL.ino(bf).map(n=>n.id).join(),i2=AVL.ino(af).map(n=>n.id).join();
   modal('↔ So sánh cây trước / sau khi cân bằng',
@@ -3148,12 +3116,6 @@ function scanDrawings(photo){
     }
     const crop={x:left,y:Math.max(top,box.y-box.h*.2),w:right-left,h:0};
     crop.h=Math.min(bottom,box.y+box.h*1.2)-crop.y;
-    // Keep the crop aligned with source pixels on portrait and landscape images.
-    const sampling=Math.max(crop.w,crop.h)>960?900/Math.max(crop.w,crop.h):1;
-    crop.x=Math.round(crop.x*sampling)/sampling;crop.y=Math.round(crop.y*sampling)/sampling;
-    crop.w=Math.min(photo.width-crop.x,Math.round(crop.w*sampling)/sampling);
-    crop.h=Math.min(photo.height-crop.y,Math.round(crop.h*sampling)/sampling);
-    crop.sampling=sampling;
     const result=scanSrc(photo,photo.width,photo.height,1280,[1,2,4,8],[0,1],crop);
     if(!result.tr.ok||result.C.length<2)continue;
     // A node detected in two overlapping crops cannot identify two separate trees.
@@ -3162,7 +3124,7 @@ function scanDrawings(photo){
   }
   return drawings;
 }
-function scanSrc(src,sw,sh,max=640,ds,los,crop,fs){const s0=max/Math.max(sw,sh);let s=s0,cx=0,cy=0,cw=sw,ch=sh;if(crop){cx=crop.x;cy=crop.y;cw=crop.w;ch=crop.h;s=crop.sampling||Math.min(1,900/Math.max(cw,ch))}   // crop = KHUNG VÀNG (toạ độ ảnh gốc)
+function scanSrc(src,sw,sh,max=640,ds,los,crop,fs){const s0=max/Math.max(sw,sh);let s=s0,cx=0,cy=0,cw=sw,ch=sh;if(crop){cx=crop.x;cy=crop.y;cw=crop.w;ch=crop.h;s=Math.min(1,900/Math.max(cw,ch))}   // crop = KHUNG VÀNG (toạ độ ảnh gốc)
   AC.width=Math.round(cw*s);AC.height=Math.round(ch*s);AC.getContext('2d',{willReadFrequently:true}).drawImage(src,cx,cy,cw,ch,0,0,AC.width,AC.height);const r=analyze(grayOf(AC),AC.width,AC.height,ds,los,!!crop,AC.getContext('2d',{willReadFrequently:true}).getImageData(0,0,AC.width,AC.height).data,fs);let shp=0;{const g=grayOf(AC),W=AC.width,H=AC.height;let t=0,c=0;for(let y=1;y<H;y+=2)for(let x=1;x<W;x+=2){t+=Math.abs(g[y*W+x]-g[y*W+x-1])+Math.abs(g[y*W+x]-g[(y-1)*W+x]);c++}shp=t/c}
   if(crop){const f=s0/s;r.C.forEach(c=>{c.x=(c.x/s+cx)*s0;c.y=(c.y/s+cy)*s0;c.r=c.r/s*s0});r.dd=Math.max(1,Math.round((r.dd||2)*f))}
   r.sh=shp;r.s=crop?s0:s;return r}
@@ -3170,17 +3132,15 @@ function scanSrc(src,sw,sh,max=640,ds,los,crop,fs){const s0=max/Math.max(sw,sh);
 let ocrW=null;
 async function getOcr(){if(ocrW)return ocrW;
   if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>no(new Error('không tải được Tesseract.js'));document.head.appendChild(s)});
-  load('🔤 Đang tải bộ đọc chữ lần đầu (0%)…');
-  try{const w=await Tesseract.createWorker('eng',1,{logger:m=>{if(m&&typeof m.progress=='number'){const p=Math.round(m.progress*100);if(p<100)load('🔤 Đang tải bộ đọc chữ ('+p+'%)…')}}});
-    await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7'});return ocrW=w}
-  finally{load('')}}
+  const w=await Tesseract.createWorker('eng');await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7'});return ocrW=w}
 // Bước 3/3: thanh xác nhận số GỌN. Bấm ✔ → kiểm tra số, TỰ ĐỘNG cố định cây, rồi mới hiện các chức năng.
-function cfm(msg){const L=lvl(),dp=dupList(root),er=dp.length?`<b style="color:#ffd43b">⚠ Lưu ý: có nút trùng giá trị (${dp.map(esc).join(', ')}) — cây này sẽ là cây nhị phân thường, không phải BST.</b> `:'';
-  if(dp.length)toast('ℹ Có giá trị trùng nhau ('+dp.join(', ')+') — cây sẽ là cây nhị phân thường');
+function cfm(msg){const L=lvl(),dp=dupList(root),er=dp.length?`<b style="color:#ff6b6b">❌ Lỗi: các nút có giá trị trùng nhau (${dp.map(esc).join(', ')}). BST không cho phép hai nút cùng giá trị — hãy sửa lại cho đúng với giấy rồi mới xác nhận được.</b> `:'';
+  if(dp.length)toast('❌ Quét ra giá trị trùng nhau: '+dp.join(', ')+' — BST không cho phép');
   bar(`<p style="margin:0 0 6px;font-size:13px">Bước 3/3 · ${er}${msg} Đối chiếu giá trị trên cây với giấy, sai thì sửa — mỗi giá trị là số nguyên, chữ cái hoặc từ, ngăn cách bằng dấu phẩy (theo từng mức, trái → phải, ${L.length} giá trị):</p><input id="f1" value="${esc(L.map(x=>x.v).join(', '))}"><div style="display:flex;gap:6px;margin-top:8px"><button class="or" data-x="s3ok" style="flex:2">✔ Xác nhận & cố định</button><button data-x="s3re" style="flex:1">↻ Quét lại</button></div>`)}
 X.s3ok=()=>{const L=lvl(),n=L.length,Tk=splitVals($('#f1').value);
   if(Tk.length!=n)return toast('Cần đúng '+n+' giá trị (số nguyên, chữ cái hoặc từ)');
   const A=[];for(const t of Tk){const p=parseVal(t);if(p.err)return toast('“'+t+'” không hợp lệ. '+BADV);A.push(p.v)}
+  if(new Set(A).size!=A.length){L.forEach((x,i)=>x.v=A[i]);clear();refresh();return cfm('')}   // trùng giá trị → báo lỗi, KHÔNG cho xác nhận
   close();L.forEach((x,i)=>x.v=A[i]);document.body.classList.remove('cfm');   // hiện lại các chức năng
   afterScan();if(!isLocked&&lockFn)lockFn(true)};                              // tự động cố định, không cần bấm khóa
 X.s3re=()=>{rescanFn&&rescanFn()};
@@ -3314,9 +3274,7 @@ async function readNodeValues(src,C,f,on,alive){const n=C.length,tess={},crops={
     const m=consistent?{t:b.t,c:b.c,src:'viet',flag:1}:VOCR.merge(a,b);if(!m){on(i,{t:a?a.t:'',flag:1,c:a?a.c:0,src:'tess'});return}
     let flag=m.flag?1:0;if(a&&a.alt)flag=1;if(a&&b&&a.t!=b.t)flag=1;if(m.c<75||split)flag=1;
     const uncertain=m.c<65||(!consistent&&a&&b&&a.t!==b.t&&b.c<50&&a.c<88);
-    const disagreement=a&&b&&a.t!==b.t;
-    const alternate=(uncertain||disagreement)&&crops[i]?HDR.retryDigits(crops[i]):null;
-    const retry=alternate&&(uncertain||alternate.t===a?.t||alternate.t===b?.t)?alternate:null;
+    const retry=uncertain&&crops[i]?HDR.retryDigits(crops[i]):null;
     on(i,retry||{t:uncertain?'':m.t,flag:uncertain?1:flag,c:m.c,src:m.src})})}
 async function readDigits(src,C,f,map){         // đọc số trong từng nút bằng bộ đọc mới (cắt riêng ô số, bỏ vòng tròn / ô li, đọc nhiều mức tách nét, đối chiếu Tesseract)
   const my=scanId,n=C.length,v={},unsure=new Set();let got=0,nViet=0,k=0;
@@ -3330,7 +3288,7 @@ async function readDigits(src,C,f,map){         // đọc số trong từng nút
   const ex=(miss.length?' ⚠ Chưa đọc được số ở nút #'+miss.join(', #')+' — hãy nhập bổ sung bên dưới.':'')+(nViet?' ✍ Bộ đọc chữ viết tay bổ sung '+nViet+' số.':'')+(us.length?' ⚠ Số thứ '+us.join(', ')+' chưa chắc chắn, hãy kiểm tra kỹ.':'');
   cfm((dup.length?'Một số nút đọc ra cùng giá trị.':`🔤 Đã đọc ${got}/${n} số`+(ino.every((x,i)=>!i||cmp(x,ino[i-1])>0)&&n>1?' · cây này cũng là BST':'')+'.')+ex)}
 
-async function loadLibs(){try{try{THREE=await import('three')}catch(_){THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}stt('✅ Sẵn sàng');$('#bAR').disabled=false}catch(e){stt('❌ Không tải được Three.js ('+(e&&e.message||e)+'). Kiểm tra mạng rồi tải lại trang.')}}
+async function loadLibs(){try{THREE=await import('three');stt('✅ Sẵn sàng');$('#bAR').disabled=false;$('#homePhoto').disabled=false}catch(e){stt('❌ Không tải được Three.js ('+(e&&e.message||e)+'). Kiểm tra mạng rồi tải lại trang.')}}
 loadLibs();
 const cxMk=()=>['#tools','#trav','#info','#code'].forEach(q=>{const p=$(q);if(p&&!p.querySelector(':scope>.cx')){const b=document.createElement('button');b.className='cx';b.textContent=p.classList.contains('cl')?'▸':'▾';b.title='Ẩn / hiện khung này';p.prepend(b)}});
 ['#tools','#trav','#info','#code'].forEach(q=>new MutationObserver(cxMk).observe($(q),{childList:true}));cxMk();
@@ -3357,13 +3315,17 @@ function stopAR(){
   ['#hud','#coach','#toast','#err'].forEach(q=>{const e=$(q);if(e)e.style.display='none'});
   document.body.classList.remove('locked','cfm','game','hp','nocam','noShot','fileScan');document.body.classList.add('scan');
   applyTheme();ui()}
-function goHome(){stopAR();$('#start').style.display=''}
+function goHome(){stopAR();$('#start').style.display='flex'}
 $('#bHome').onclick=()=>{
   if(root&&!document.body.classList.contains('scan'))sure('Về màn hình chính?','Cây đang hiển thị (cùng các thay đổi bạn đã làm) sẽ bị bỏ.',()=>setTimeout(goHome,0),'Về màn hình chính');
   else goHome()};
 
+document.getElementById('homePhoto').onclick=()=>{
+  const input=document.createElement('input');input.type='file';input.accept='image/*';
+  input.onchange=()=>{if(input.files[0])startAR(false,input.files[0])};input.click()
+};
 async function startAR(useCam,initialFile){
-  $('#err').style.display='none';rescanBtn.hidden=false;rescanBtn.innerHTML='✎<span class="tx"> Sửa cây</span>';rescanBtn.title='Chỉnh sửa cây hoặc quét lại';let stream,vid,renderer,ovl,torchObserver,running=true;
+  $('#err').style.display='none';rescanBtn.hidden=false;rescanBtn.innerHTML=useCam?'🔍<span class="tx"> Quét lại</span>':'🔍<span class="tx"> Quét</span>';rescanBtn.title=useCam?'Bỏ cây hiện tại và quét lại giấy từ đầu':'Bật camera để quét hình cây trên giấy';let stream,vid,renderer,ovl,running=true;
   try{
     if(useCam){
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Trình duyệt đang chặn camera. Hãy mở bằng https:// hoặc http://localhost, dùng Chrome hoặc Safari, không dùng trình duyệt trong Zalo/Facebook. (Bạn vẫn dùng được nút Cây có sẵn)');
@@ -3377,18 +3339,7 @@ async function startAR(useCam,initialFile){
       const torchBtn=$('#bTorch');if(torchBtn){torchBtn.hidden=true;torchBtn.classList.remove('or');torchBtn.onclick=null}
       if(vTrack&&vTrack.getCapabilities){try{const caps=vTrack.getCapabilities();
         if(caps.focusMode&&caps.focusMode.includes('continuous'))vTrack.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{});
-        if(caps.torch&&torchBtn){
-          let desired=false,applied=false,pending=false;torchBtn.hidden=false;
-          const update=async()=>{
-            if(pending)return;pending=true;
-            try{while(applied!==desired){const next=desired;await vTrack.applyConstraints({advanced:[{torch:next}]});applied=next}}
-            catch(e){desired=applied;toast('Thiết bị không đổi được trạng thái đèn pin')}
-            finally{pending=false;torchBtn.classList.toggle('or',applied);torchBtn.setAttribute('aria-pressed',String(applied))}
-          };
-          torchBtn.onclick=()=>{desired=!desired;update()};
-          torchObserver=new MutationObserver(()=>{if(!document.body.classList.contains('scan')){desired=false;update()}});
-          torchObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
-        }
+        if(caps.torch&&torchBtn){let torchOn=false;torchBtn.hidden=false;torchBtn.onclick=async()=>{torchOn=!torchOn;try{await vTrack.applyConstraints({advanced:[{torch:torchOn}]});torchBtn.classList.toggle('or',torchOn)}catch(e){torchOn=false;torchBtn.classList.remove('or');toast('Thiết bị không bật được đèn flash')}}}
       }catch(e){}}
       vid=document.createElement('video');vid.playsInline=true;vid.muted=true;vid.srcObject=stream;await vid.play();load('');
       vid.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';$('#ar').append(vid);
@@ -3399,14 +3350,8 @@ async function startAR(useCam,initialFile){
     $('#ar').append(renderer.domElement,ovl);
     // camera phối cảnh: mặt phẳng z=0 khớp 1:1 với pixel màn hình → cây có chiều sâu thật
     const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,10,50000);let SW=1,SH=1;const ROI={x:0,y:0,w:0,h:0};
-    let rafId=0,dirty=2,loop=null;
-    const wake=()=>{if(!running||!loop)return;dirty=Math.max(dirty,3);if(!rafId)rafId=requestAnimationFrame(loop)};
-    const fit=()=>{SW=innerWidth;SH=innerHeight;renderer.setSize(SW,SH);ovl.width=SW;ovl.height=SH;cam.aspect=SW/SH;cam.position.set(SW/2,-SH/2,SH/2/Math.tan(cam.fov*Math.PI/360));cam.updateProjectionMatrix();if(!ROI.w){ROI.w=SW*.88;ROI.h=Math.min(ROI.w*.62,SH*.45);ROI.x=(SW-ROI.w)/2;ROI.y=SH*.22}ui();wake()};fit();addEventListener('resize',fit);
-    const disposeO=o=>{[o.m1,o.m2,o.mr,o.lab.material,o.pl.material,o.pr.material,o.ring.material,o.hit.material].forEach(m=>m&&m.dispose())};
-    const disposeSortG=()=>{while(sortG.children.length){const c=sortG.children[0];sortG.remove(c);c.traverse(x=>{if(x.material)x.material.dispose()})}for(const k in SC)delete SC[k];IX.length=0};
-    stopARFn=()=>{running=false;if(rafId){cancelAnimationFrame(rafId);rafId=0}torchObserver?.disconnect();try{renderer.setAnimationLoop(null)}catch(e){}removeEventListener('resize',fit);const tb=$('#bTorch');if(tb){tb.hidden=true;tb.classList.remove('or');tb.onclick=null}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}
-      try{Object.values(O).forEach(disposeO);dying.forEach(d=>disposeO(d.o));disposeSortG();while(slots.children.length){const c=slots.children[0];slots.remove(c);if(c.isSprite)c.material.dispose()}Object.values(tc).forEach(t=>t.dispose());ringTex.dispose();[geoS,geoB,geoC,mEn,mEg,mEs,mSlot].forEach(r=>r.dispose())}catch(e){}
-      try{renderer.dispose()}catch(e){}};
+    const fit=()=>{SW=innerWidth;SH=innerHeight;renderer.setSize(SW,SH);ovl.width=SW;ovl.height=SH;cam.aspect=SW/SH;cam.position.set(SW/2,-SH/2,SH/2/Math.tan(cam.fov*Math.PI/360));cam.updateProjectionMatrix();if(!ROI.w){ROI.w=SW*.88;ROI.h=Math.min(ROI.w*.62,SH*.45);ROI.x=(SW-ROI.w)/2;ROI.y=SH*.22}ui()};fit();addEventListener('resize',fit);
+    stopARFn=()=>{running=false;try{renderer.setAnimationLoop(null)}catch(e){}removeEventListener('resize',fit);const tb=$('#bTorch');if(tb){tb.hidden=true;tb.classList.remove('or');tb.onclick=null}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{renderer.dispose()}catch(e){}};
     scene.add(new THREE.AmbientLight(0xffffff,.85));const sun=new THREE.DirectionalLight(0xffffff,1.2);sun.position.set(.4,.9,1.5);scene.add(sun);
     const rig=new THREE.Group(),tilt=new THREE.Group(),spin=new THREE.Group(),content=new THREE.Group(),slots=new THREE.Group();
     rig.add(tilt);tilt.add(spin);spin.add(content,slots);scene.add(rig);rig.visible=false;
@@ -3422,7 +3367,7 @@ async function startAR(useCam,initialFile){
     const SCOL={cmp:'#ff6b35',sw:'#e64980',key:'#be4bdb',min:'#fab005',rng:'#7c8cf8'};
     const IX=[];
     const sortDraw=a=>{const A=AL.view(),N=A.a.length,o0=a[0]&&O[a[0].id];if(a.length!=N||!o0)return;const rad=o0.rad||.05,P=i=>O[a[i].id].t;
-      if(sGen!=AL.gen){sGen=AL.gen;disposeSortG();
+      if(sGen!=AL.gen){sGen=AL.gen;while(sortG.children.length){const c=sortG.children[0];sortG.remove(c)}for(const k in SC)delete SC[k];IX.length=0;
         A.a.forEach((id,i)=>{const g=new THREE.Group(),m=new THREE.Mesh(geoS,new THREE.MeshStandardMaterial({roughness:.25,metalness:.2})),gm=new THREE.MeshBasicMaterial({transparent:true,opacity:.3,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}),gl=new THREE.Mesh(geoS,gm),lb=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex(trunc(String(AL.V[id]))),transparent:true,depthTest:false}));
           gl.scale.setScalar(1.3);m.add(gl);lb.renderOrder=5;g.add(m,lb);g.position.copy(P(i));sortG.add(g);SC[id]={g,m,gm,lb,t:new THREE.Vector3()};
           const ix=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex('['+i+']','#9fe8ff'),transparent:true,depthTest:false}));sortG.add(ix);IX.push(ix)})}
@@ -3472,43 +3417,19 @@ async function startAR(useCam,initialFile){
       if(v=='arr')for(let i=0;i<N;i++){const x=(i%cols-(cols-1)/2)*cs,y=((rows-1)/2-(i/cols|0))*cs*1.25,b=new THREE.Mesh(geoB,mSlot);b.scale.set(cs*.92,cs*.92,cs*.2);b.position.set(x,y,-.03);
         const t=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex('['+i+']','#9fe8ff'),transparent:true,depthTest:false}));t.scale.set(cs*.8,cs*.4,1);t.position.set(x,y-cs*.58,0);slots.add(b,t)}
       if(AL.on&&AL.vals){a.forEach(x=>{const o=O[x.id];if(!o)return;o.b.lab=0;o.b.rec=0;o.b.sph=o.rad*.8;o.m1.color.set('#243553');o.m1.emissive.set('#243553');o.m1.emissiveIntensity=.25;o.m2.opacity=.05});sortG.visible=true;sortDraw(a)}else sortG.visible=false;
-      S.grow=0;S.spin=null;wake();
+      S.grow=0;S.spin=null;
     };
-    const stepO=o=>{let mv=o.g.position.distanceToSquared(o.t)>1e-7;o.g.position.lerp(o.t,.15);for(const k in o.b){if(Math.abs(o.b[k]-o.a[k])>1e-4)mv=true;o.a[k]+=(o.b[k]-o.a[k])*.17}
-      if(o.spin>0)mv=true;
+    const stepO=o=>{o.g.position.lerp(o.t,.15);for(const k in o.b)o.a[k]+=(o.b[k]-o.a[k])*.17;
       o.sph.scale.setScalar(Math.max(o.a.sph,1e-4));o.sph.rotation.y=o.spin>0?(o.spin-=.025)*12:0;o.rec.scale.setScalar(Math.max(o.a.rec,1e-4));
       o.lab.scale.set(o.a.lab*2.6,o.a.lab*1.3,1);o.lab.position.z=S.view=='ptr'?o.a.rec*.4:o.a.sph*1.05;
-      o.sph.visible=o.a.sph>.002;o.rec.visible=o.a.rec>.002;o.lab.visible=o.a.lab>.002;return mv};
+      o.sph.visible=o.a.sph>.002;o.rec.visible=o.a.rec>.002;o.lab.visible=o.a.lab>.002};
     const A=new THREE.Vector3(),B=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0);
-    const gameCam=new THREE.OrthographicCamera(),gamePoint=new THREE.Vector3();
-    let displayedCam=cam;
-    function playCamera(){
-      if(!GM.on&&!QX.on)return cam;
-      const panel=GM.on?$('#gm'):$('#mo>.gl'),rect=panel.getBoundingClientRect();
-      const top=Math.max(0,$('#top').getBoundingClientRect().bottom,$('#modes').getBoundingClientRect().bottom)+10;
-      const bottom=(rect.height?rect.top:SH)-10;
-      if(bottom<=top)return cam;
-      let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity;
-      rig.updateMatrixWorld(true);
-      for(const node of Object.values(O)){
-        if(node.hide)continue;
-        node.g.getWorldPosition(gamePoint);const pad=node.rad*rig.scale.x*1.6;
-        l=Math.min(l,gamePoint.x-pad);r=Math.max(r,gamePoint.x+pad);
-        b=Math.min(b,gamePoint.y-pad);t=Math.max(t,gamePoint.y+pad);
-      }
-      if(!Number.isFinite(l))return cam;
-      const u=Math.max((r-l)/Math.max(1,SW-24),(t-b)/(bottom-top),.01);
-      gameCam.left=-SW*u/2;gameCam.right=-gameCam.left;gameCam.top=SH*u/2;gameCam.bottom=-gameCam.top;
-      gameCam.near=.1;gameCam.far=50000;gameCam.position.set((l+r)/2,(t+b)/2+((top+bottom)/2-SH/2)*u,10000);
-      gameCam.updateProjectionMatrix();gameCam.updateMatrixWorld();return gameCam;
-    }
     const frame=()=>{
-      let mv=(mode=='track'&&!locked&&!!M)||!!S.run||dying.length>0;
       if(M){const X0=(qr*M.cx-qi*M.cy+tx)*G.a+G.ox,Y0=(qi*M.cx+qr*M.cy+ty)*G.a+G.oy;rig.position.set(X0,-Y0,0);rig.rotation.z=-Math.atan2(qi,qr)+S.roll;rig.scale.setScalar(M.pxS*Math.hypot(qr,qi)*G.a*S.size*S.zoom)}
       else{rig.position.set(SW/2,-SH/2,0);rig.rotation.z=S.roll;rig.scale.setScalar(Math.min(SW,SH)*.95*S.size*S.zoom)}
       rig.position.x+=S.px;rig.position.y-=S.py;                          // dời cả cây bằng cách kéo vào chỗ trống
       tilt.rotation.x=(root&&root.P0&&S.view=='tree'?0:-.32)+S.pitch;spin.rotation.y=S.yaw;
-      for(const id in O){const o=O[id];if(stepO(o))mv=true;{
+      for(const id in O){const o=O[id];stepO(o);{
         // Chỉ nút đang được tương tác mới được làm nổi bật: chọn nút hoặc nút hiện tại của bước duyệt.
         // Mọi nút còn lại hoàn toàn không có vòng sáng/halo.
         const active=!o.hide&&(S.sel==+id||(S.steps[S.i]&&S.steps[S.i].cur==+id));
@@ -3517,15 +3438,14 @@ async function startAR(useCam,initialFile){
         o.ring.scale.setScalar((S.view=='ptr'?o.a.rec*3.6:o.a.sph*3.1+.001));
         o.m2.opacity=.12+.12*S.bright;
       }}
-      for(let i=dying.length-1;i>=0;i--){const d=dying[i];stepO(d.o);if(--d.f<=0){content.remove(d.o.g);disposeO(d.o);dying.splice(i,1)}}
+      for(let i=dying.length-1;i>=0;i--){const d=dying[i];stepO(d.o);if(--d.f<=0){content.remove(d.o.g);dying.splice(i,1)}}
       const arr=S.view=='arr',ptr=S.view=='ptr';
       for(const id in E){const e=E[id],c=O[id],p=O[e.pid];if(!c||!p||arr||c.hide||p.hide){e.g.visible=false;continue}
         A.copy(p.g.position);B.copy(c.g.position);if(ptr){A.x+=(e.left?-1:1)*p.a.rec;A.y-=p.a.rec*.6;B.y+=c.a.rec*.6}
         B.sub(A);const L=B.length();if(L<1e-4){e.g.visible=false;continue}e.g.visible=true;e.g.position.copy(A);e.g.quaternion.setFromUnitVectors(Y,B.normalize());
         e.cyl.scale.set(.006,L,.006)}
-      if(sortG.visible)for(const id in SC){const c=SC[id];if(c.g.position.distanceToSquared(c.t)>1e-7)mv=true;c.g.position.lerp(c.t,.2)}
-      displayedCam=playCamera();renderer.render(scene,displayedCam);return mv};
-    loop=()=>{rafId=0;if(!running)return;const mv=frame();if(mv||--dirty>0)rafId=requestAnimationFrame(loop)};
+      if(sortG.visible)for(const id in SC){const c=SC[id];c.g.position.lerp(c.t,.2)}
+      renderer.render(scene,cam)};
     sync();
     let pend=false,fail=0,mode='scan',locked=false,stable=0,missS=0,bestSnap=null,bestSh=-1,lastSig='',M=null,qr=1,qi=0,tx=0,ty=0,lost=0,busy=false,G={a:1,ox:0,oy:0};
     const hud=$('#hud'),say=(m,ms)=>{clearTimeout(say.h);hud.style.display=m?'block':'none';hud.innerHTML=m;if(m&&ms)say.h=setTimeout(()=>{hud.style.display='none'},ms)};hud.onclick=()=>{hud.style.display='none'};
@@ -3601,32 +3521,17 @@ async function startAR(useCam,initialFile){
       const ctx=preview.getContext('2d');ctx.drawImage(snap,0,0,preview.width,preview.height);ctx.font='bold 15px sans-serif';ctx.textAlign='center';
       r.C.forEach((c,i)=>{const x=c.x/r.s*scale,y=c.y/r.s*scale,rad=c.r/r.s*scale;ctx.strokeStyle='#ff356d';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffed30';ctx.strokeStyle='#111';ctx.lineWidth=3;const label='#'+(i+1);ctx.strokeText(label,x,y-rad-3);ctx.fillText(label,x,y-rad-3)});
       const saveEdits=()=>{r.C.forEach((_,i)=>{const v=$('#rv'+i),p=$('#rp'+i);sides[i]=$('#side'+i).value;if(v)values[i]=v.value;if(p)parents[i]=Number(p.value)})};
-      let placing=false;
       const renderEditor=()=>{
         ctx.clearRect(0,0,preview.width,preview.height);ctx.drawImage(snap,0,0,preview.width,preview.height);ctx.font='bold 15px sans-serif';ctx.textAlign='center';
         r.C.forEach((c,i)=>{const x=c.x/r.s*scale,y=c.y/r.s*scale,rad=c.r/r.s*scale;ctx.strokeStyle='#ff356d';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffed30';ctx.strokeStyle='#111';ctx.lineWidth=3;ctx.strokeText('#'+(i+1),x,y-rad-3);ctx.fillText('#'+(i+1),x,y-rad-3)});
         const rows=r.C.map((c,i)=>`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0"><b>#${i+1}</b><input id="rv${i}" type="text" inputmode="text" value="${esc(values[i])}" placeholder="Số/chữ" style="width:78px"><select id="rp${i}" style="flex:1"><option value="-1" ${parents[i]<0?'selected':''}>Gốc / chưa chọn</option>${r.C.map((_,j)=>j===i?'':`<option value="${j}" ${parents[i]===j?'selected':''}>Cha #${j+1}</option>`).join('')}</select><select aria-label="Vị trí so với cha" id="side${i}"><option value="l" ${sides[i]==='l'?'selected':''}>Trái</option><option value="r" ${sides[i]==='r'?'selected':''}>Phải</option></select><button data-del="${i}" type="button">Xóa</button>${!results[i]||!results[i].t||results[i].flag?'⚠':''}</div>`).join('');
-        bar(`<p><b>Kiểm tra trước khi tạo cây</b> · Sửa giá trị và chọn nút cha. ⚠ cần kiểm tra.</p><button type="button" id="reviewAdd" aria-pressed="${placing}">${placing?"Hủy thêm nút":"＋ Thêm nút"}</button> ${placing?"Chạm vào tâm nút bị sót trên ảnh.":""}<img id="reviewImage" alt="Ảnh nhận diện" src="${preview.toDataURL('image/jpeg',.8)}" ><div style="max-height:35vh;overflow:auto">${rows}</div><p style="font-size:12px">Chọn cha và vị trí con trái hoặc con phải. Bỏ qua vị trí của nút gốc.</p><button class="or" data-x="rvok">✔ Tạo cây 3D</button> <button data-x="rvcancel">Hủy</button>`);
-        $('#mo').classList.add('reviewing');
-        $('#reviewAdd').onclick=()=>{
-          if(!placing&&r.C.length>=NMAX)return toast('Đã đạt giới hạn '+NMAX+' nút');
-          saveEdits();placing=!placing;renderEditor();
-        };
-        $('#reviewImage').onclick=e=>{
-          if(!placing)return;
-          saveEdits();const box=e.currentTarget.getBoundingClientRect();
-          const x=(e.clientX-box.left)/box.width*snap.width*r.s;
-          const y=(e.clientY-box.top)/box.height*snap.height*r.s;
-          const radii=r.C.map(c=>c.r).sort((a,b)=>a-b);
-          if(r.C.some(c=>Math.hypot(c.x-x,c.y-y)<c.r*.65))return toast('Vị trí này đã có nút');
-          r.C.push({x,y,r:radii[radii.length>>1]||10});values.push('');parents.push(-1);sides.push('l');results.push(null);
-          placing=false;renderEditor();$('#rv'+(values.length-1)).focus();
-        };
+        bar(`<p><b>Kiểm tra trước khi tạo cây</b> · Sửa giá trị và chọn nút cha. ⚠ cần kiểm tra.</p><img id="reviewImage" alt="Ảnh nhận diện" src="${preview.toDataURL('image/jpeg',.8)}" style="display:block;max-width:100%;max-height:220px;object-fit:contain"><div style="max-height:35vh;overflow:auto">${rows}</div><p style="font-size:12px">Chọn cha và vị trí con trái hoặc con phải. Bỏ qua vị trí của nút gốc.</p><button class="or" data-x="rvok">✔ Tạo cây 3D</button> <button data-x="rvcancel">Hủy</button>`);
         document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{saveEdits();const i=Number(b.dataset.del);r.C.splice(i,1);values.splice(i,1);results.splice(i,1);parents.splice(i,1);sides.splice(i,1);parents.forEach((p,j)=>{if(p===i)parents[j]=-1;else if(p>i)parents[j]=p-1});renderEditor()});
       };renderEditor();
       X.rvcancel=()=>{++scanId;close();pend=false};
       X.rvok=()=>{const vals=[],ed=[],conf=new Set();let roots=0;
         for(let i=0;i<r.C.length;i++){const raw=$('#rv'+i).value.trim(),p=Number($('#rp'+i).value),pv=parseVal(raw);if(pv.err)return toast('Nút #'+(i+1)+': '+pv.err);vals.push(pv.v);if(p<0)roots++;else{ed.push([p,i]);conf.add(p+'>'+i)}}
+        if(new Set(vals).size!==vals.length)return toast('Có hai nút trùng giá trị — hãy kiểm tra lại các ô.');
         if(roots!==1)return toast('Cần chọn đúng một nút gốc.');
         saveEdits();const chosen=parents.indexOf(-1);
         if(new Set(ed.map(([p,i])=>p+':'+sides[i])).size!==ed.length)return toast('Mỗi cha chỉ có một con ở mỗi bên.');
@@ -3733,8 +3638,7 @@ async function startAR(useCam,initialFile){
             });
             bar('<p>Chọn cây muốn dựng 3D</p>'+buttons.join(''));shooting=false;say('');return;
           }
-          if(drawings.length===1){const {crop:bounds,result}=drawings[0];r=fromStill(c,c.width,c.height,c,bounds,true,false,result)}
-          if(!r)r=fromStill(c,c.width,c.height,c,null,true,true);
+          r=preferFull?fromStill(c,c.width,c.height,c,null,true,true):null;
           if(!r)r=fromStill(c,c.width,c.height,c,crop,true,false);
         }else{
           r=fromStill(c,c.width,c.height,c,crop,true,false);
@@ -3779,12 +3683,44 @@ async function startAR(useCam,initialFile){
         img.onerror=()=>{URL.revokeObjectURL(url);toast('Không đọc được tệp ảnh này')};
         img.src=url};fileIn.onchange=()=>openPhoto(fileIn.files[0]);if(initialFile)openPhoto(initialFile);
     }
+    // Tải ảnh: A = cây có nút hình tròn (quy trình nhận diện hiện tại); B = chữ số viết trực tiếp trên giấy.
+    async function readPaperDigits(imageCanvas){
+      const worker=await getOcr();
+      await worker.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'11'});
+      const {data}=await worker.recognize(imageCanvas);
+      const items=(data.words||[]).map(w=>{
+        const text=String(w.text||'').trim(), b=w.bbox||{};
+        return {text,value:Number(text),confidence:Number(w.confidence)||0,
+          x:((b.x0||0)+(b.x1||0))/2,y:((b.y0||0)+(b.y1||0))/2,box:{x0:b.x0||0,y0:b.y0||0,x1:b.x1||0,y1:b.y1||0}};
+      }).filter(x=>/^\d{1,3}$/.test(x.text)&&Number.isFinite(x.value))
+        .sort((a,b)=>a.y-b.y||a.x-b.x);
+      // Tesseract chưa chắc → chỉ cắt đúng vùng chữ số đó nhờ bộ đọc chữ viết tay (không chạy trên toàn ảnh)
+      const low=items.filter(x=>x.confidence<=VOCR.th);
+      if(low.length){const crops=low.map(x=>VOCR.crop(imageCanvas,x.box)),ok=crops.map(c=>!!c),rs=await VOCR.recognize(crops.filter(Boolean),'✍ Đang đọc bổ sung '+crops.filter(Boolean).length+' số viết tay…');let q=0;
+        low.forEach((x,j)=>{const r=ok[j]&&rs?rs[q++]:(ok[j]&&q++,null),m=VOCR.merge({t:x.text,c:x.confidence},r);
+          if(m){x.text=m.t;x.value=+m.t;x.confidence=m.c;x.src=m.src;x.flag=m.flag}else x.flag=1})}
+      return items;
+    }
+    function countTree(n){return n?1+countTree(n.l)+countTree(n.r):0}
+    function loadPaperTree(snap,items){
+      const detected=items.map(x=>esc(x.text)+(x.flag?'?':'')).join('  ');
+      modal('Dựng cây từ chữ số trên giấy','<p>Web đọc được các số (từ trên xuống):<br><b>'+(detected||'(chưa đọc được số nào)')+'</b>'+(items.some(x=>x.flag)?'<br><small>Dấu ? = chưa chắc chắn, hãy đối chiếu với giấy.</small>':'')+'</p><label>Cấu trúc cây</label><input id="pcs" type="text" placeholder="ví dụ: 8(3(1,6),10)" autocomplete="off"><small>Cú pháp: gốc(con_trái,con_phải); để trống nếu thiếu nút, ví dụ 8(,10). Bạn cần nhập cấu trúc để tránh dựng nhầm quan hệ cha – con.</small>',()=>{
+        const sg=($('#pcs').value||'').trim();let parsed;
+        if(!sg){toast('Hãy nhập cấu trúc cây, ví dụ: 8(3(1,6),10)');return false}
+        try{parsed=parseStr(sg)}catch(e){toast('Không phân tích được cấu trúc cây.');return false}
+        if(!parsed||parsed.v==null||countTree(parsed)<1||sg.replace(/\s+/g,'').toLowerCase()!==treeStr(parsed).toLowerCase()){toast('Cấu trúc cây chưa hợp lệ hoặc còn ký tự thừa. Ví dụ: 8(3(1,6),10)');return false}
+        const dpv=dupList(parsed);if(dpv.length){toast('❌ BST không cho phép hai nút cùng giá trị — bị trùng: '+dpv.join(', '));return false}
+        const ovl=overLim(parsed);if(ovl){toast(ovl+'. Tối đa '+MAXLV+' mức, '+NMAX+' nút.');return false}
+        root=parsed;S.orig=clone(root);S.sel=null;S.view='tree';S.grow=1;clear();
+        mode='track';locked=true;isLocked=true;pend=false;M=null;rig.visible=true;
+        document.body.classList.remove('scan','cfm');document.body.classList.add('locked');
+        og.clearRect(0,0,SW,SH);say('');
+        toast('✅ Đã dựng cây từ ảnh hỗ trợ OCR. Hãy kiểm tra lại các nút và đường nối.')},'Dựng cây 3D')}
     if(useCam||initialFile){
       document.body.classList.add('scan');document.body.classList.toggle('fileScan',!!initialFile);
       say('Bước 1/3 · 🔍 Đưa hình cây vào KHUNG VÀNG (kéo khung để dời, kéo chấm góc để đổi cỡ)');
       lockFn=q=>{if(mode!='track')return toast('Chưa nhận diện được cây để cố định');locked=!!initialFile||!M||!vid||!locked;isLocked=locked;document.body.classList.toggle('locked',locked);say('');if(!q)toast(locked?'📌 Đã cố định — cây giữ nguyên vị trí trên màn hình':'🔓 Đã bỏ cố định — cây bám theo hình giấy trở lại');ui()};
-      rescanFn=()=>{if(initialFile&&!useCam){close();toast('🖼 Chọn ảnh mới từ máy để quét lại');fileIn.click();return}
-        scanId++;close();root=null;S.sel=null;clear();Object.assign(S,{px:0,py:0,roll:0,yaw:0,pitch:0,zoom:1});sync();mode='scan';locked=false;isLocked=false;M=null;stable=0;lastSig='';pend=false;rig.visible=false;
+      rescanFn=()=>{scanId++;close();root=null;S.sel=null;clear();Object.assign(S,{px:0,py:0,roll:0,yaw:0,pitch:0,zoom:1});sync();mode='scan';locked=false;isLocked=false;M=null;stable=0;lastSig='';pend=false;rig.visible=false;
         document.body.classList.remove('locked','cfm');document.body.classList.add('scan');og.clearRect(0,0,SW,SH);drawFrame();say('Bước 1/3 · 🔍 Đang quét lại…');ui()};
       ui();tick();
     }else{                                                           // chế độ không cần camera: cây mẫu ở giữa màn hình, đổi cây bằng "Nhập cây"
@@ -3795,7 +3731,7 @@ async function startAR(useCam,initialFile){
     // ---- chạm chọn nút · kéo NÚT để đặt vị trí · kéo chỗ trống để dời/xoay · chụm để thu phóng, vặn để xoay · kéo KHUNG VÀNG khi đang quét ----
     const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),dom=renderer.domElement,pts=new Map(),pl=new THREE.Plane(),pt=new THREE.Vector3(),nw=new THREE.Vector3();
     let moved=0,pd=0,pa=0,dragId=null,dragging=false,dnNode=false,hintD=false,roiD=null;
-    const ndc=e=>{const rc=dom.getBoundingClientRect();v2.set((e.clientX-rc.left)/rc.width*2-1,-((e.clientY-rc.top)/rc.height)*2+1);ray.setFromCamera(v2,displayedCam)};
+    const ndc=e=>{const rc=dom.getBoundingClientRect();v2.set((e.clientX-rc.left)/rc.width*2-1,-((e.clientY-rc.top)/rc.height)*2+1);ray.setFromCamera(v2,cam)};
     const pick=e=>{ndc(e);const h=ray.intersectObjects(hits,false)[0];return h?h.object.userData.id:null};
     const dragTo=(e,id)=>{const o=O[id],n=byId(id);if(!o||!n)return;ndc(e);o.g.getWorldPosition(nw);pl.set(new THREE.Vector3(0,0,1),-nw.z);
       if(ray.ray.intersectPlane(pl,pt)){content.worldToLocal(pt);o.t.copy(pt);o.g.position.copy(pt);n.P=[pt.x,pt.y,pt.z]}};
@@ -3808,28 +3744,27 @@ async function startAR(useCam,initialFile){
       if(roiD&&pts.size==1){if(roiD=='rs'){ROI.w=Math.max(120,ROI.w+dx);ROI.h=Math.max(120,ROI.h+dy)}else{ROI.x+=dx;ROI.y+=dy}og.clearRect(0,0,SW,SH);drawFrame();return}
       if(pts.size==1){moved+=Math.abs(dx)+Math.abs(dy);
         if(!rig.visible){}
-        else if(dragId!=null){if(moved>6){dragging=true;dragTo(e,dragId);wake()}}
+        else if(dragId!=null){if(moved>6){dragging=true;dragTo(e,dragId)}}
         else if(dnNode&&!hintD&&moved>30){hintD=true;hint('💡 Muốn kéo riêng một nút? Bấm nút “⟳ Xoay cây” trên thanh trên để chuyển sang “✋ Kéo nút”',0)}
-        else if(S.mv=='pan'){S.px+=dx;S.py+=dy;wake()}
-        else{S.yaw-=dx*.01;S.pitch=Math.max(-.6,Math.min(.6,S.pitch+dy*.004));wake()}}
+        else if(S.mv=='pan'){S.px+=dx;S.py+=dy}
+        else{S.yaw-=dx*.01;S.pitch=Math.max(-.6,Math.min(.6,S.pitch+dy*.004))}}
       else if(pts.size==2){const d=dist(),a=ang();let da=a-pa;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;
-        if(pd)S.zoom=Math.max(.4,Math.min(3,S.zoom*d/pd));S.roll-=da;pd=d;pa=a;S.px+=dx/2;S.py+=dy/2;moved=99;wake()}});
+        if(pd)S.zoom=Math.max(.4,Math.min(3,S.zoom*d/pd));S.roll-=da;pd=d;pa=a;S.px+=dx/2;S.py+=dy/2;moved=99}});
     const up=e=>{if(pts.size==1&&e.type=='pointerup'&&rig.visible){
         if(dragging){dragging=false;refresh()}
-        else if(moved<8){const id=pick(e);if(GM.on){if(id!=null)gTap(id)}else{S.sel=id;if(id!=null){$('#info').classList.remove('cl');beep(660)}refresh()}}}
+        else if(moved<8){const id=pick(e);if(GM.on){if(id!=null)gTap(id)}else{S.sel=id;if(id!=null)beep(660);refresh()}}}
       pts.delete(e.pointerId);dragId=null;roiD=null};
     dom.addEventListener('pointerup',up);dom.addEventListener('pointercancel',up);
-    dom.addEventListener('wheel',e=>{if(!rig.visible)return;e.preventDefault();S.zoom=Math.max(.4,Math.min(3,S.zoom*(e.deltaY>0?.92:1.08)));wake()},{passive:false});
-    wake();
+    renderer.setAnimationLoop(frame);
   }catch(err){
     running=false;load('');document.body.classList.remove('locked','cfm');document.body.classList.add('scan');lockFn=null;rescanFn=null;isLocked=false;sync=()=>{};
-    stream&&stream.getTracks().forEach(t=>t.stop());$('#ar').replaceChildren();ui();$('#start').style.display='';
+    stream&&stream.getTracks().forEach(t=>t.stop());$('#ar').replaceChildren();ui();$('#start').style.display='flex';
     const em=((err&&err.message)||err||'Camera bị từ chối hoặc không khả dụng')+'';
     showErr(em);
     if(useCam)startAR(false).then(()=>showErr(em)).catch(()=>{});   // không bật được camera: vẫn dùng được app với Cây có sẵn
   }
 }
-const rescanBtn=document.createElement('button');rescanBtn.id='bRe';rescanBtn.className='or';rescanBtn.innerHTML='🔍<span class="tx"> Quét lại</span>';rescanBtn.title='Bỏ cây hiện tại và quét lại giấy từ đầu';rescanBtn.onclick=()=>OP.inp();X.scanAgain=()=>{close();if(!rescanFn)return;if(root&&!document.body.classList.contains('scan'))sure('Quét lại?','Cây đang hiển thị (cùng các thay đổi bạn đã làm) sẽ bị bỏ để quét giấy lại từ đầu.',()=>rescanFn(),'Quét lại');else rescanFn()};$('#top').insertBefore(rescanBtn,$('#bSet'));
+const rescanBtn=document.createElement('button');rescanBtn.id='bRe';rescanBtn.className='or';rescanBtn.innerHTML='🔍<span class="tx"> Quét lại</span>';rescanBtn.title='Bỏ cây hiện tại và quét lại giấy từ đầu';rescanBtn.onclick=()=>{if(!rescanFn)return;if(root&&!document.body.classList.contains('scan'))sure('Quét lại?','Cây đang hiển thị (cùng các thay đổi bạn đã làm) sẽ bị bỏ để quét giấy lại từ đầu.',()=>rescanFn(),'Quét lại');else rescanFn()};$('#top').insertBefore(rescanBtn,$('#bSet'));
 applyTheme();ui();
 </script>
 <script>
@@ -3870,13 +3805,13 @@ OP.bins=function(){                                              // chèn THEO G
     const path=[];let c=root;while(c){path.push(c);c=cmp(r.v,c.v)<0?c.l:c.r}
     if(path.length+1>MAXLV){toast('Không thể chèn: nút mới sẽ ở mức '+(path.length+1)+' (tối đa '+MAXLV+' mức)');return false}
     root=bstInsert(root,r.v);const nn=byId(nid-1);S.sel=nn.id;S.grow=0;
-    const s=[],out=[],P=(c,note,res,hit,l,ls)=>s.push({t:'path',cur:c?c.id:null,out:[...out],hit:hit||[],note,res,l,ls});
-    path.forEach(p=>{out.push(p.id);const lt=cmp(r.v,p.v)<0;P(p,r.v+(lt?' < ':' > ')+disp(p)+' → đi sang '+nm(lt?'l':'r'),null,null,lt?5:6,[3])});
+    const s=[],out=[],P=P0(s,out);
+    path.forEach(p=>{out.push(p.id);const lt=cmp(r.v,p.v)<0;P(p,r.v+(lt?' < ':' > ')+disp(p)+' → đi sang '+nm(lt?'l':'r'))});
     out.push(nn.id);
     const last=path[path.length-1];
-    P(nn,last?'Gặp chỗ trống → chèn '+disp(nn)+' làm con '+nm(cmp(r.v,last.v)<0?'l':'r')+' của '+disp(last):'Cây rỗng → '+disp(nn)+' là gốc','ok',[nn.id],last?7:1);
+    P(nn,last?'Gặp chỗ trống → chèn '+disp(nn)+' làm con '+nm(cmp(r.v,last.v)<0?'l':'r')+' của '+disp(last):'Cây rỗng → '+disp(nn)+' là gốc','ok',[nn.id]);
     s.slice(0,-1).forEach(step=>step.pendingInsert=nn.id);
-    setSteps(s,'bins')},'Chèn')};
+    setSteps(s)},'Chèn')};
 
 /* nút trên thanh công cụ + hiện ở hai chế độ Khám phá / Duyệt cây */
 MODES.kham.ops+=' bst';
@@ -3884,8 +3819,7 @@ const tl=document.getElementById('tools'),ref=tl&&tl.querySelector('[data-op="av
 if(tl){const b=document.createElement('button');b.dataset.op='bst';b.dataset.grp='bst';b.title='Chèn một giá trị vào BST: web tự đi từ gốc, nhỏ hơn sang trái, lớn hơn sang phải';b.innerHTML='🌳 Chèn giá trị';b.onclick=()=>OP.bins();tl.insertBefore(b,ref||null)}
 /* Cây thường: ẩn nhóm BST/AVL (chỉ hiện khi cây rỗng hoặc đúng là BST); nút BST ghi rõ trạng thái */
 const _ui=ui;ui=function(){_ui();
-  const okB=isBst(),run=typeof AV!='undefined'&&AV.on,is12=LVL.m=='12';
-  ['avl','avlcmp'].forEach(o=>{const x=document.querySelector('[data-op="'+o+'"]');if(x&&is12)x.hidden=true});
+  const okB=isBst(),run=typeof AV!='undefined'&&AV.on;
   ['bst','avl','avlcmp'].forEach(o=>{const x=document.querySelector('[data-op="'+o+'"]');if(x)x.classList.toggle('dim',!okB&&!run)});   // cây thường: nút BST vẫn hiện nhưng mờ, bấm vào sẽ báo lý do
   document.querySelectorAll('#tools .tgrp').forEach(l=>{let n=l.nextElementSibling,any=false;while(n&&!n.classList.contains('tgrp')){if((n.matches('[data-op]')&&!n.hidden)||n.querySelector('[data-op]:not([hidden])'))any=true;n=n.nextElementSibling}l.hidden=!any});
   {const t0=S.steps.length?S.steps[0].t:'';
@@ -3904,10 +3838,10 @@ const _ui=ui;ui=function(){_ui();
  tl.addEventListener('click',e=>{const h=e.target.closest('.tgrp');if(!h)return;const k=h.dataset.g;shut.has(k)?shut.delete(k):shut.add(k);paint()});
  paint();
  const box=document.getElementById('nsel'),tt=document.getElementById('nselT');let last='';
- const syncNsel=()=>{const n=S.mode=='kham'&&root&&!document.body.classList.contains('scan')?byId(S.sel):null,key=n?'1'+S.sel+'|'+n.v:'0';
+ const sync=()=>{const n=S.mode=='kham'&&root&&!document.body.classList.contains('scan')?byId(S.sel):null,key=n?'1'+S.sel+'|'+n.v:'0';
   if(key===last)return;last=key;box.hidden=!n;if(n)tt.innerHTML='Đang chọn nút <b>'+esc(n.v)+'</b>'};
  box.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)OP[b.dataset.n]()});
- const _uiNs=ui;ui=function(){_uiNs();syncNsel()};syncNsel()})();
+ setInterval(sync,250);sync()})();
 /* điện thoại: thanh công cụ chỉ còn nút "☰ Chức năng" (+ khung nút đang chọn); bấm vào mở bảng nút to, chia nhóm */
 (()=>{const tl=document.getElementById('tools'),ns=document.getElementById('nsel');if(!tl||!ns)return;
  const mb=document.getElementById('bMenu');
@@ -3924,13 +3858,11 @@ const _ui=ui;ui=function(){_ui();
    const tr=S.mode=='kham'?[{click:()=>{runTrav('pre');toast('🌲 Chọn kiểu duyệt ở ô bên trên, bấm ▶ để xem từng bước trên cây')},textContent:'🌲 Duyệt cây'}]:[],al=bs.filter(isAl);
    if(tr.length||al.length)h+='<h3 class="mgrp mgrp-algo">Thuật toán</h3><div class="tcg">'+tr.concat(al).map(bt).join('')+'</div>';
    modal('Tương tác',h);
-   const mbd=$('#mbd'),onMenuClick=e=>{const x=e.target.closest('[data-t]');if(!x)return;mbd.removeEventListener('click',onMenuClick);close();done[+x.dataset.t].click()};
-   mbd.addEventListener('click',onMenuClick);
-   const _mx=$('#mx');if(_mx)_mx.addEventListener('click',()=>mbd.removeEventListener('click',onMenuClick),{once:true})};
+  $('#mbd').onclick=e=>{const x=e.target.closest('[data-t]');if(!x)return;close();done[+x.dataset.t].click()}};
 })();
-/* Duyệt cây & Sắp xếp: đổi lựa chọn ở ô #tk thì nạp lại ngay các bước của thuật toán mới */
+/* Duyệt cây: đổi kiểu duyệt ở ô chọn thì nạp lại ngay các bước của kiểu mới */
 {const tk=document.getElementById('tk');let was=false;
- tk.addEventListener('change',()=>{was=AL.on||(S.mode=='kham'&&S.steps.length>0&&S.steps[0].t=='trav')},true);   // chụp trạng thái TRƯỚC khi bộ xử lý gốc xóa các bước
+ tk.addEventListener('change',()=>{was=!AL.on&&S.mode=='kham'&&S.steps.length>0&&S.steps[0].t=='trav'},true);   // chụp trạng thái TRƯỚC khi bộ xử lý gốc xóa các bước
  tk.addEventListener('change',()=>{if(was&&root){was=false;setSteps(tSteps(tk.value),tk.value)}})}
 /* cây thường bấm nút BST / AVL: báo không phải cây BST, không chạy */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-op="bst"],[data-op="avl"],[data-op="avlcmp"]');if(!b||isBst()||(typeof AV!='undefined'&&AV.on))return;
@@ -3938,59 +3870,10 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const v=bad(root);toast('⚠ Cây này không phải cây BST'+(v&&v.v!==undefined?' (nút '+v.v+' không đúng luật trái nhỏ hơn, phải lớn hơn)':'')+', nên chưa dùng được chức năng này.')},true);
 /* Khám phá chỉ để xem nhẹ: thao tác nào có chạy từng bước thì nhắc qua Duyệt cây để hiểu rõ hơn */
 
-/* ===== mã giả cho Tìm kiếm & Chèn BST (SGK Tin học 12 — mảng 1 chiều T[] cho Python, con trỏ cho C++) ===== */
-CODE.tim={gia:['search(T, k, v)   # Tìm khóa v trên BST (SGK Tin 12)',
-  '  k ← 0   (bắt đầu từ gốc)',
-  '  Khi vị trí k còn nằm trong cây và T[k] ≠ None',
-  '    Nếu v = T[k] → trả về k   (tìm thấy)',
-  '    Nếu v < T[k] → k ← left(k)   (đi trái)',
-  '    Ngược lại → k ← right(k)   (đi phải)',
-  '  Trả về -1   (không tìm thấy v)'],
- py:['def search(T, k, v):   # SGK Tin học 12 (Bài 7)',
-  '    # gọi chính: search(T, 0, v)',
-  '    while k < len(T) and T[k] != None:',
-  '        if v == T[k]: return k',
-  '        if v < T[k]: k = left(k)',
-  '        else: k = right(k)',
-  '    return -1',
-  '',
-  'def left(i): return 2*i + 1',
-  'def right(i): return 2*i + 2'],
- cpp:['Node* search(Node* root, int v) {',
-  '  Node* p = root;',
-  '  while (p != nullptr) {',
-  '    if (v == p->key) return p;',
-  '    if (v < p->key) p = p->left;',
-  '    else p = p->right;',
-  '  } return nullptr; }']};
-CODE.bins={gia:['Tree_Insert(T, v)   # Chèn khóa v vào BST (SGK Tin 12)',
-  '  Nếu cây T rỗng → đặt v làm gốc (k = 0)',
-  '  k ← 0   (bắt đầu từ gốc)',
-  '  Khi k < len(T) và T[k] ≠ None',
-  '    Nếu v = T[k] → dừng (khóa đã tồn tại)',
-  '    Nếu v < T[k] → k ← left(k)   (đi trái)',
-  '    Ngược lại → k ← right(k)   (đi phải)',
-  '  Đặt T[k] ← v   (chèn vào vị trí trống)'],
- py:['def Tree_Insert(T, v):   # SGK Tin học 12 (Bài 7)',
-  '    if len(T) == 0: T.append(v); return',
-  '    k = 0',
-  '    while k < len(T) and T[k] != None:',
-  '        if v == T[k]: return',
-  '        if v < T[k]: k = left(k)',
-  '        else: k = right(k)',
-  '    while len(T) <= k: T.append(None)',
-  '    T[k] = v',
-  '',
-  'def left(i): return 2*i + 1',
-  'def right(i): return 2*i + 2'],
- cpp:['Node* insertBST(Node* root, int v) {',
-  '  if (!root) return new Node(v);',
-  '  Node *p = root, *par = nullptr;',
-  '  while (p != nullptr) { par = p;',
-  '    if (v == p->key) return root;',
-  '    if (v < p->key) p = p->left;',
-  '    else p = p->right; }',
-  '  if (v < par->key) par->left = new Node(v); else par->right = new Node(v); return root; }']};
+/* ===== mã giả cho Tìm kiếm: BST đi trái / phải · cây thường duyệt cả cây ===== */
+CODE.tim={gia:['timkiem_BST(root, x)','  p ← root','  Khi p ≠ NULL','    Nếu x = p.key → trả về p   (tìm thấy)','    Nếu x < p.key → p ← p.left','    Ngược lại → p ← p.right','  Trả về NULL   (không có x)'],
+ py:['def search(root, x):','    p = root','    while p is not None:','        if x == p.key: return p','        if x < p.key: p = p.left','        else: p = p.right','    return None'],
+ cpp:['Node* search(Node* root, int x) {','  Node* p = root;','  while (p != nullptr) {','    if (x == p->key) return p;','    if (x < p->key) p = p->left;','    else p = p->right;','  } return nullptr; }']};
 CODE.timtq={gia:['tim_cay(n, x)','  Nếu n = NULL: dừng','  Nếu n.key = x → đánh dấu tìm thấy','  tim_cay(n.left, x)','  tim_cay(n.right, x)'],
  py:['def tim_cay(n, x):','    if n is None: return','    if n.key == x: found.append(n)','    tim_cay(n.left, x)','    tim_cay(n.right, x)'],
  cpp:['void timCay(Node* n, int x) {','  if (n == nullptr) return;','  if (n->key == x) found.push_back(n);','  timCay(n->left, x);','  timCay(n->right, x); }']};
@@ -4006,25 +3889,6 @@ try{ui()}catch(e){}
 /* ===== thuat-toan.js — 4 thuật toán sắp xếp mô phỏng từng bước trên mảng AR (so sánh · đổi chỗ · dịch chuyển) ===== */
 (function(){
 const vl=id=>AL.V[id],nm=id=>String(vl(id)),gt=(x,y)=>cmp(vl(x),vl(y))>0;
-CODE.bsts={gia:['BSTSort(A)   # Sắp xếp bằng BST (Bài 9 SGK Tin 12)',
-  '  T ← cây BST rỗng',
-  '  Với mỗi phần tử x trong dãy A:',
-  '    Tree_Insert(T, x)   # nhỏ hơn đi trái, lớn hơn đi phải',
-  '  Duyệt giữa inorder(T) (trái → gốc → phải)',
-  '  Ghi lần lượt các khóa đã thăm về dãy A (tăng dần)'],
- py:['def BSTSort(A):   # Bài 9 SGK Tin học 12',
-  '    T = []',
-  '    for x in A:',
-  '        Tree_Insert(T, x)',
-  '    res = []',
-  '    inorder(T, 0, res)   # trái → gốc → phải (tăng dần)',
-  '    return res'],
- cpp:['vector<int> BSTSort(const vector<int>& A) {',
-  '  Node* T = nullptr;',
-  '  for (int x : A)',
-  '    T = insertBST(T, x);',
-  '  vector<int> res; inorder(T, res);',
-  '  return res; }']};
 CODE.ins={gia:['insertion_sort(A, n)','  Với i từ 1 đến n-1','    key ← A[i]','    j ← i - 1','    Khi j ≥ 0 và A[j] > key','      A[j+1] ← A[j]; j ← j - 1','      (hết vòng lặp)','    A[j+1] ← key'],
  py:['def insertion_sort(A):','    for i in range(1, len(A)):','        key = A[i]','        j = i - 1','        while j >= 0 and A[j] > key:','            A[j+1] = A[j]; j -= 1','            # hết vòng lặp','        A[j+1] = key']};
 CODE.sel={gia:['selection_sort(A, n)','  Với i từ 0 đến n-2','    m ← i   (vị trí nhỏ nhất)','    Với j từ i+1 đến n-1','      Nếu A[j] < A[m] thì m ← j','    Nếu m ≠ i','      Đổi chỗ A[i] và A[m]'],
@@ -4043,29 +3907,7 @@ function build(k){
  const P=(note,l,role,ls)=>s.push({t:'trav',cur:null,out:[],note,l,ls,sa:{a:[...a],tmp:tmp&&{o:tmp.o,ids:[...tmp.ids]},role:role||{},done:[...done]}});
  const dn=m=>{done.clear();for(let t=0;t<=m;t++)done.add(a[t])};
  P('Các nút của cây đọc theo mức (A[0..'+(n-1)+']): '+a.map(nm).join(', ')+' — bấm ▶ hoặc "Bước tiếp" để bắt đầu',0,{});
- if(k=='bsts'){
-  let bRoot=null;
-  P('Khởi tạo cây BST rỗng T = []',1,{});
-  const insB=(id)=>{const v=vl(id);if(!bRoot){bRoot={id,l:null,r:null};return null}
-    let c=bRoot,p=null,side='';
-    while(c){p=c;if(cmp(v,vl(c.id))<0){side='trái';if(!c.l){c.l={id,l:null,r:null};break}c=c.l}else{side='phải';if(!c.r){c.r={id,l:null,r:null};break}c=c.r}}
-    return{p,side}};
-  for(let i=0;i<n;i++){
-    const id=a[i],res=insB(id);
-    P(res?'Chèn A['+i+'] = '+nm(id)+' vào BST → làm con '+res.side+' của '+nm(res.p.id):'Chèn A[0] = '+nm(id)+' làm gốc của cây BST',3,{[id]:'key',...(res?{[res.p.id]:'cmp'}:{})},[2]);
-  }
-  const ord=[];(function inoB(u){if(!u)return;inoB(u.l);ord.push(u.id);inoB(u.r)})(bRoot);
-  const T=[];tmp={o:0,ids:T};
-  P('Đã dựng xong BST → duyệt giữa (trái → gốc → phải) để lấy dãy tăng dần',4,{});
-  for(let i=0;i<ord.length;i++){
-    const id=ord[i];T.push(id);
-    P('Duyệt giữa: thăm '+nm(id)+' → đưa vào vị trí thứ '+(i+1)+' của dãy kết quả',4,{[id]:'sw'});
-  }
-  for(let i=0;i<ord.length;i++){a[i]=ord[i];done.add(a[i])}
-  tmp=null;
-  P('Ghi kết quả duyệt giữa về mảng A → đã sắp xếp tăng dần',5,{});
- }
- else if(k=='ins'){dn(0);P('A[0] = '+nm(a[0])+' coi như đã sắp xếp (phần màu xanh)',1);
+ if(k=='ins'){dn(0);P('A[0] = '+nm(a[0])+' coi như đã sắp xếp (phần màu xanh)',1);
   for(let i=1;i<n;i++){const key=a[i];let j=i-1;
    P('Lượt i = '+i+': nhấc key = '+nm(key)+' lên khỏi dãy',2,{[key]:'key'},[3]);
    while(j>=0){const c=a[j],big=gt(c,key);
@@ -4110,21 +3952,15 @@ const _t=window.tSteps;
 window.tSteps=function(k){return AL.on&&AL.vals&&AL.K.some(x=>x[0]==k)?build(k):_t.apply(this,arguments)};
 
 OP.algo=function(){
- if(AL.on&&AL.vals){S.kind=AL.K.some(x=>x[0]==S.kind)?S.kind:'bsts';return setSteps(tSteps(S.kind),S.kind)}   // đang ở Thuật toán: chạy lại
+ if(AL.on&&AL.vals){S.kind=AL.K.some(x=>x[0]==S.kind)?S.kind:'ins';return setSteps(tSteps(S.kind),S.kind)}   // đang ở Thuật toán: chạy lại
  const t=root?lvl().map(n=>n.v):[];
  if(t.length<2){toast('Cây cần ít nhất 2 nút để sắp xếp');return}
- AL.pv=S.view;S.view='tree';AL.on=true;AL.vals=t;AL.V={};t.forEach((v,i)=>AL.V[i]=v);AL.gen++;S.kind='bsts';clear();setSteps(tSteps('bsts'),'bsts');
+ AL.pv=S.view;S.view='tree';AL.on=true;AL.vals=t;AL.V={};t.forEach((v,i)=>AL.V[i]=v);AL.gen++;S.kind='ins';clear();setSteps(tSteps('ins'),'ins');
  toast('↕ Chọn thuật toán ở ô bên trên, bấm ▶ để xem từng bước trên cây')};
 
-/* thoát chế độ Thuật toán khi dùng chức năng / chế độ khác, Hoàn tác/Làm lại, nút trong #nsel, hoặc Sửa cây */
+/* thoát chế độ Thuật toán khi dùng chức năng / chế độ khác */
 const off=()=>{if(!AL.on)return;AL.on=false;AL.vals=null;if(AL.pv)S.view=AL.pv;clear();refresh()};
-document.addEventListener('click',e=>{
-  if(!AL.on)return;
-  if(e.target.closest&&e.target.closest('#nsel [data-n],#bRe')){off();return}
-  const b=e.target.closest&&e.target.closest('[data-op],[data-mode]');if(!b)return;
-  if(b.dataset.op=='algo'||b.dataset.op=='lay')return;
-  off()},true);
-{const _hl=H.load;H.load=function(b){if(AL.on){AL.on=false;AL.vals=null;if(AL.pv)S.view=AL.pv}return _hl.call(H,b)}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-op],[data-mode]');if(!b||!AL.on)return;if(b.dataset.op=='algo')return;if(b.dataset.op=='undo'||b.dataset.op=='redo'||b.dataset.op=='lay')return;off()},true);
 
 /* thanh phát: nhãn, mảng hiện tại + chú thích màu */
 const _u=ui;ui=function(){_u();if(!AL.on||!AL.vals)return;
@@ -4140,10 +3976,8 @@ try{ui()}catch(e){}
 <script>
 /* Presentation updates; original function menu and operations preserved. */
 (()=>{
-  const theme=document.createElement('button');theme.id='bTheme';theme.title='Đổi giao diện sáng / tối';
-  theme.onclick=()=>{TH.m=TH.m==='dark'?'light':'dark';try{localStorage.setItem('arbt_theme',TH.m)}catch(_){}applyTheme();updateTheme()};
-  const topEl=document.getElementById('top'),bSetEl=document.getElementById('bSet');
-  if(topEl)topEl.insertBefore(theme,bSetEl||null);
+ const theme=document.createElement('button');theme.id='bTheme';theme.title='Đổi giao diện sáng / tối';
+ theme.onclick=()=>{TH.m=TH.m==='dark'?'light':'dark';try{localStorage.setItem('arbt_theme',TH.m)}catch(_){}applyTheme();updateTheme()};
  
  function updateTheme(){theme.textContent=TH.m==='dark'?'☀':'☾';theme.setAttribute('aria-label',TH.m==='dark'?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối');theme.setAttribute('aria-pressed',String(TH.m==='light'))}
  new MutationObserver(updateTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});updateTheme();
@@ -4181,5 +4015,15 @@ try{ui()}catch(e){}
  set();setTimeout(set,0);requestAnimationFrame(set)})();
 </script>
 
+<script>
+/* Khóa hướng dọc (portrait): dùng Screen Orientation API khi trình duyệt cho phép; nếu không, lớp #rotLock sẽ nhắc xoay lại */
+(function(){
+ const lock=()=>{try{const o=screen.orientation;if(o&&o.lock){const p=o.lock('portrait');if(p&&p.catch)p.catch(()=>{})}}catch(e){}};
+ lock();
+ ['click','touchend','pointerup'].forEach(t=>addEventListener(t,lock,{passive:true}));
+ addEventListener('orientationchange',lock);
+ document.addEventListener('fullscreenchange',lock);
+})();
+</script>
 </body>
 </html>
