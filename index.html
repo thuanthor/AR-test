@@ -936,7 +936,7 @@ html[data-theme] #mo.reviewing>.gl{max-height:85dvh;overflow:auto}
 </div>
 <div id="top" class="gl"><button id="bHome" title="Quay lại màn hình chính">🏠<span class="tx"> Màn hình chính</span></button><span>TRẠNG THÁI AR: <b id="st"></b></span><span class="sp"></span>
 <select id="vw" title="Cách hiển thị: cây 3D hoặc mảng 1 chiều T[]"><option value="tree">Cây 3D AR</option><option value="arr">Mảng 1 chiều T[]</option></select>
-<button id="bAna" title="Xem chiều cao, số lá, số mức… của cây">📐</button><button id="bMv" title="Đổi cách kéo 1 ngón: Xoay cây ⟷ Kéo nút"></button><button id="bLock" class="or"></button><button id="bMan" title="Không quét được? nhập cây bằng tay">⌨<span class="tx"> Nhập tay</span></button><button id="bTorch" title="Bật / tắt đèn flash hỗ trợ quét nơi thiếu sáng" hidden>🔦<span class="tx"> Đèn</span></button><button id="bSnap" title="Chụp 1 ảnh nét để nhận diện">📸<span class="tx"> Chụp ảnh</span></button><button id="bPre" title="Cây có sẵn: nhập chuỗi số, sửa giá trị nút, tạo cây mẫu">🌳<span class="tx"> Cây có sẵn</span></button><button id="bImg" title="Lưu ảnh cây thành tệp PNG để đưa vào bài tập, báo cáo">💾<span class="tx"> Lưu ảnh cây</span></button><button id="bSet" title="Cài đặt và trợ giúp: giao diện, độ sáng, âm thanh, cách dùng">⚙<span class="tx"> Cài đặt</span></button><button id="bMore" title="Thêm: đo thông số, cài đặt">⋯</button></div>
+<button id="bAna" title="Xem chiều cao, số lá, số mức… của cây">📐</button><button id="bMv" title="Đổi cách kéo 1 ngón: Xoay cây ⟷ Kéo nút"></button><button id="bLock" class="or" hidden></button><button id="bMan" title="Không quét được? nhập cây bằng tay">⌨<span class="tx"> Nhập tay</span></button><button id="bTorch" title="Bật / tắt đèn flash hỗ trợ quét nơi thiếu sáng" hidden>🔦<span class="tx"> Đèn</span></button><button id="bSnap" title="Chụp 1 ảnh nét để nhận diện">📸<span class="tx"> Chụp ảnh</span></button><button id="bPre" title="Cây có sẵn: nhập chuỗi số, sửa giá trị nút, tạo cây mẫu">🌳<span class="tx"> Cây có sẵn</span></button><button id="bImg" title="Lưu ảnh cây thành tệp PNG để đưa vào bài tập, báo cáo">💾<span class="tx"> Lưu ảnh cây</span></button><button id="bSet" title="Cài đặt và trợ giúp: giao diện, độ sáng, âm thanh, cách dùng">⚙<span class="tx"> Cài đặt</span></button><button id="bMore" title="Thêm: đo thông số, cài đặt">⋯</button></div>
 <div id="modes" class="gl" role="tablist"><button type="button" id="theoryOpen" aria-haspopup="dialog"><span>Lý thuyết</span></button><button data-mode="kham" title="Khám phá: xem thông số, thêm / xóa / sửa nút, duyệt, tìm kiếm, cân bằng AVL, sắp xếp — xem từng bước kèm mã"><span>Khám phá</span></button><button data-mode="choi" title="Trò chơi: duyệt đúng thứ tự, săn nút, trắc nghiệm"><span>Trò chơi</span></button><small id="mdesc"></small></div>
 <div id="info" class="gl"></div><div id="code" class="gl"></div><div id="gm" class="gl"></div>
 <div id="tools" class="gl">
@@ -1566,10 +1566,8 @@ function fitTop(){const t=$('#top'),A=[$('#bPre'),$('#bAna'),$('#bImg'),$('#bSet
 addEventListener('resize',()=>{try{ui()}catch(e){}});
 function ui(){H.ui();qWatch();
   const sc=document.body.classList.contains('scan'),st=S.steps[S.i];
-  $('#st').textContent=sc?'ĐANG QUÉT':isLocked?'ĐÃ CỐ ĐỊNH':'ĐANG BÁM AR';$('#st').style.color=sc||isLocked?'#e67700':'#2f9e44';
-  const b=$('#bLock'),canAr=!sc&&!document.body.classList.contains('fileScan')&&!document.body.classList.contains('nocam')&&!!lockFn;
-  b.hidden=!canAr;b.innerHTML=isLocked?'🔓<span class="tx"> BÁM GIẤY</span>':'📌<span class="tx"> CỐ ĐỊNH</span>';b.className=isLocked?'gr':'or';
-  b.title=isLocked?'Bật lại bám AR theo hình vẽ trên giấy':'Cố định cây đứng yên trên màn hình để dễ thao tác';
+  $('#st').textContent=sc?'ĐANG QUÉT':isLocked?'ĐÃ CỐ ĐỊNH':'ĐÃ HOẠT ĐỘNG';$('#st').style.color=sc||isLocked?'#e67700':'#2f9e44';
+  const b=$('#bLock');b.innerHTML=isLocked?'🔓<span class="tx"> BỎ CỐ ĐỊNH</span>':'📌<span class="tx"> CỐ ĐỊNH CÂY</span>';b.className=isLocked?'gr':'or';
   {const _m=S.mode=='choi'&&S.dm=='node'?['✋','Dời cây']:MVL[S.dm];$('#bMv').innerHTML=_m[0]+'<span class="tx"> '+_m[1]+'</span>'};$('#bMv').className=S.dm=='node'?'or':'gr';
   $('#vw').value=S.view;document.querySelectorAll('[data-mode]').forEach(b=>b.className=b.dataset.mode==S.mode?'or':'');
   const MO=MODES[S.mode].ops.split(' '),md=S.mode;document.querySelectorAll('[data-op]').forEach(x=>{x.hidden=!MO.includes(x.dataset.op)});$('#bAna').hidden=!MO.includes('ana');$('#bImg').hidden=!MO.includes('img');$('#bPre').hidden=md=='choi';
@@ -3156,9 +3154,7 @@ X.s3ok=()=>{const L=lvl(),n=L.length,Tk=splitVals($('#f1').value);
   const A=[];for(const t of Tk){const p=parseVal(t);if(p.err)return toast('“'+t+'” không hợp lệ. '+BADV);A.push(p.v)}
   if(new Set(A).size!=A.length){L.forEach((x,i)=>x.v=A[i]);clear();refresh();return cfm('')}   // trùng giá trị → báo lỗi, KHÔNG cho xác nhận
   close();L.forEach((x,i)=>x.v=A[i]);document.body.classList.remove('cfm');   // hiện lại các chức năng
-  afterScan();
-  if((document.body.classList.contains('fileScan')||document.body.classList.contains('nocam'))&&!isLocked&&lockFn)lockFn(true);
-  else if(!isLocked)toast('✅ Đang bám AR theo giấy — lia máy để xem 3D, bấm 📌 Cố định khi muốn giữ yên')};
+  afterScan();if(!isLocked&&lockFn)lockFn(true)};                              // tự động cố định, không cần bấm khóa
 X.s3re=()=>{rescanFn&&rescanFn()};
 // ---------- ĐỌC SỐ TRONG NÚT (bản mới, dùng cho màn hình chỉnh cấu trúc) ----------
 // digitCrop: cắt RIÊNG phần chữ số trong một nút: chuẩn hoá nền (bóng/thiếu sáng), tăng tương phản, bỏ vòng tròn của nút,
@@ -3479,8 +3475,7 @@ async function startAR(useCam,initialFile){
       if(M){const X0=(qr*M.cx-qi*M.cy+tx)*G.a+G.ox,Y0=(qi*M.cx+qr*M.cy+ty)*G.a+G.oy;rig.position.set(X0,-Y0,0);rig.rotation.z=-Math.atan2(qi,qr)+S.roll;rig.scale.setScalar(M.pxS*Math.hypot(qr,qi)*G.a*S.size*S.zoom)}
       else{rig.position.set(SW/2,-SH/2,0);rig.rotation.z=S.roll;rig.scale.setScalar(Math.min(SW,SH)*.95*S.size*S.zoom)}
       rig.position.x+=S.px;rig.position.y-=S.py;                          // dời cả cây bằng cách kéo vào chỗ trống
-      if(M&&!locked){tilt.rotation.x=arPitch+S.pitch;spin.rotation.y=arYaw+S.yaw;content.position.z=.045}
-      else{tilt.rotation.x=(root&&root.P0&&S.view=='tree'?0:-.32)+S.pitch;spin.rotation.y=S.yaw;content.position.z=0}
+      tilt.rotation.x=(root&&root.P0&&S.view=='tree'?0:-.32)+S.pitch;spin.rotation.y=S.yaw;
       for(const id in O){const o=O[id];stepO(o);{
         // Chỉ nút đang được tương tác mới được làm nổi bật: chọn nút hoặc nút hiện tại của bước duyệt.
         // Mọi nút còn lại hoàn toàn không có vòng sáng/halo.
@@ -3499,7 +3494,7 @@ async function startAR(useCam,initialFile){
       if(sortG.visible)for(const id in SC){const c=SC[id];c.g.position.lerp(c.t,.2)}
       displayedCam=playCamera();renderer.render(scene,displayedCam)};
     sync();
-    let pend=false,fail=0,mode='scan',locked=false,stable=0,missS=0,bestSnap=null,bestSh=-1,lastSig='',M=null,qr=1,qi=0,tx=0,ty=0,arPitch=0,arYaw=0,touchUntil=0,touchCnt=0,lost=0,busy=false,G={a:1,ox:0,oy:0};
+    let pend=false,fail=0,mode='scan',locked=false,stable=0,missS=0,bestSnap=null,bestSh=-1,lastSig='',M=null,qr=1,qi=0,tx=0,ty=0,lost=0,busy=false,G={a:1,ox:0,oy:0};
     const hud=$('#hud'),say=(m,ms)=>{clearTimeout(say.h);hud.style.display=m?'block':'none';hud.innerHTML=m;if(m&&ms)say.h=setTimeout(()=>{hud.style.display='none'},ms)};hud.onclick=()=>{hud.style.display='none'};
     // ---- KHUNG VÀNG: chỉ quét vùng người dùng khoanh (kéo khung để dời, kéo chấm góc để đổi cỡ) ----
     const drawFrame=()=>{og.save();og.strokeStyle='#ffc93c';og.lineWidth=3;og.setLineDash([10,6]);og.strokeRect(ROI.x,ROI.y,ROI.w,ROI.h);og.setLineDash([]);og.fillStyle='#ffc93c';og.beginPath();og.arc(ROI.x+ROI.w,ROI.y+ROI.h,14,0,7);og.fill();og.restore()};
@@ -3515,26 +3510,6 @@ async function startAR(useCam,initialFile){
       let a1=0,a2=0,dn=0,nr=qr,ni=qi;pr.forEach(([m,c])=>{const ux=m.x-mx,uy=m.y-my,vx=c.x-cx,vy=c.y-cy;a1+=ux*vx+uy*vy;a2+=ux*vy-uy*vx;dn+=ux*ux+uy*uy});
       if(n>=2&&dn>1e-6){const k=Math.hypot(a1,a2)/dn;if(k>.3&&k<3){nr=a1/dn;ni=a2/dn}}
       return[nr,ni,cx-(nr*mx-ni*my),cy-(ni*mx+nr*my)]};   // phép biến đổi đồng dạng (xoay + co giãn + dịch) từ nút lúc quét → nút hiện tại
-    const fitTilt=(pr,qr_,qi_)=>{                         // ước lượng góc nghiêng 3D (pitch, yaw) của mặt phẳng giấy từ độ co phối cảnh
-      if(!pr||pr.length<3)return[0,0];
-      const n=pr.length,mx=pr.reduce((u,p)=>u+p[0].x,0)/n,my=pr.reduce((u,p)=>u+p[0].y,0)/n,cx=pr.reduce((u,p)=>u+p[1].x,0)/n,cy=pr.reduce((u,p)=>u+p[1].y,0)/n;
-      let sxx=0,sxy=0,syy=0,ux=0,uy=0,vx=0,vy=0;
-      pr.forEach(([m,c])=>{const dx=m.x-mx,dy=m.y-my,ex=c.x-cx,ey=c.y-cy;sxx+=dx*dx;sxy+=dx*dy;syy+=dy*dy;ux+=dx*ex;uy+=dy*ex;vx+=dx*ey;vy+=dy*ey});
-      const det=sxx*syy-sxy*sxy;if(Math.abs(det)<1e-2)return[0,0];
-      const a=(syy*ux-sxy*uy)/det,b=(-sxy*ux+sxx*uy)/det,c=(syy*vx-sxy*vy)/det,d=(-sxy*vx+sxx*vy)/det;
-      const sc=Math.hypot(qr_,qi_)||1,cs=qr_/sc,sn=qi_/sc;
-      const sx=Math.hypot(cs*a+sn*c,-sn*a+cs*c),sy=Math.hypot(cs*b+sn*d,-sn*b+cs*d);
-      if(sx<1e-3||sy<1e-3)return[0,0];
-      const rY=Math.min(1,sy/sx),rX=Math.min(1,sx/sy);
-      let pM=Math.acos(Math.max(.55,rY)),yM=Math.acos(Math.max(.6,rX));
-      if(pM<.14)pM=0;if(yM<.14)yM=0;
-      let pS=1,yS=1;
-      if(n>=4){let tS=0,tN=0,bS=0,bN=0,lS=0,lN=0,rS=0,rN=0;
-        pr.forEach(([m,c])=>{const md=Math.hypot(m.x-mx,m.y-my),cd=Math.hypot(c.x-cx,c.y-cy);if(md<1)return;const r=cd/md;
-          if(m.y<my){tS+=r;tN++}else{bS+=r;bN++}if(m.x<mx){lS+=r;lN++}else{rS+=r;rN++}});
-        if(tN&&bN&&tS/tN>bS/bN*1.03)pS=-1;
-        if(lN&&rN&&rS/rN<lS/lN*.97)yS=-1}
-      return[Math.max(-.75,Math.min(.75,pS*pM)),Math.max(-.65,Math.min(.65,yS*yM))]};
     const ransac=(MP,C)=>{                                       // định vị lại khi chỉ thấy một phần hình: thử giả thuyết đồng dạng từ từng cặp nút, chọn giả thuyết nhiều điểm khớp nhất
       let best=null,bn=0;const need=Math.max(3,Math.ceil(.6*Math.min(MP.length,C.length)));
       for(let a=0;a<MP.length;a++)for(let b=0;b<MP.length;b++){if(a==b)continue;const A=MP[a],B=MP[b],zx=B.x-A.x,zy=B.y-A.y,zz=zx*zx+zy*zy;if(zz<1)continue;
@@ -3629,15 +3604,11 @@ async function startAR(useCam,initialFile){
     };
     const accept=(r,snap,L,vals)=>{const vw=snap.width,vh=snap.height,k=Math.max(SW/vw,SH/vh);G={a:k/r.s,ox:(SW-vw*k)/2,oy:(SH-vh*k)/2};const xs=r.C.flatMap(c=>[c.x-c.r,c.x+c.r]),ys=r.C.flatMap(c=>[c.y-c.r,c.y+c.r]),bw=Math.max(...xs)-Math.min(...xs),bh=Math.max(...ys)-Math.min(...ys);
             M={dd:r.dd,lo:r.lo||0,sm:r.sm||0,pts:r.C.map(c=>({x:c.x,y:c.y,r:c.r})),tree:r.tr.root,sig:r.tr.sig,cx:(Math.max(...xs)+Math.min(...xs))/2,cy:(Math.max(...ys)+Math.min(...ys))/2,pxS:Math.max(bw*1.18,bh*1.18/.77,60)};
-            qr=1;qi=0;tx=ty=0;arPitch=0;arYaw=0;lost=0;mode='track';pend=false;og.clearRect(0,0,SW,SH);rig.visible=true;
+            qr=1;qi=0;tx=ty=0;lost=0;mode='track';pend=false;og.clearRect(0,0,SW,SH);rig.visible=true;
             document.body.classList.remove('scan');document.body.classList.add('cfm');   // cây 3D hiện ra, chức năng CHƯA hiện cho tới khi xác nhận số
-            if(L){adoptLib(L,r.tr,r.C,M);locked=false;isLocked=false;document.body.classList.remove('locked','cfm');say('');ui();
-              if((initialFile||!vid)&&lockFn){lockFn(true);toast('📚 Đã nhận hình: '+L.n+' — dùng số chuẩn của sách')}
-              else toast('📚 Đã nhận hình: '+L.n+' — đang bám AR theo giấy (bấm 📌 Cố định để giữ yên)');return}
+            if(L){adoptLib(L,r.tr,r.C,M);locked=false;isLocked=false;document.body.classList.remove('locked','cfm');say('');ui();toast('📚 Đã nhận hình: '+L.n+' — dùng số chuẩn của sách');if(lockFn)lockFn(true);return}
             if(vals){const mp=adopt(r.tr,r.C,M);if(r.layoutEdited)Object.values(mp).forEach(n=>delete n.P0);vals.forEach((v,i)=>{if(mp[i])mp[i].v=v});S.orig=clone(root);clear();refresh();       // cấu trúc + số đã được người dùng xác nhận: dựng đúng như vậy, KHÔNG tự đổi số
-              locked=false;isLocked=false;document.body.classList.remove('locked','cfm');say('');ui();
-              if((initialFile||!vid)&&lockFn){lockFn(true);toast('✅ Đã dựng cây 3D theo cấu trúc bạn xác nhận')}
-              else toast('✅ Đã dựng cây 3D — đang bám AR theo giấy (bấm 📌 Cố định để giữ yên)');return}
+              locked=false;isLocked=false;document.body.classList.remove('locked','cfm');say('');ui();if(lockFn)lockFn(true);toast('✅ Đã dựng cây 3D theo cấu trúc bạn xác nhận');return}
             const map=adopt(r.tr,r.C,M);locked=false;isLocked=false;document.body.classList.remove('locked');say('');ui();
             ++scanId;bar('<p style="margin:0 0 8px;font-size:13px">Bước 3/3 · 🔤 Đang đọc số trong các nút… <b id="rd"></b></p><button data-x="s3re" style="width:100%">↻ Quét lại</button>');
             readDigits(snap,r.C,1/r.s,map)};
@@ -3660,28 +3631,26 @@ async function startAR(useCam,initialFile){
         }else{stable=0;previousCenters=null;say(r.tr.msg||'Đưa cây vào khung vàng')}
         return}
       if(r.tr.ok&&r.tr.sig==M.sig){const pp=[];(function z(a,b){if(!a||!b)return;pp.push([M.pts[a.i],r.C[b.i]]);z(a.l,b.l);z(a.r,b.r)})(M.tree,r.tr.root);
-        if(pp.length>=2){const[nr,ni,nx,ny]=fitSim(pp),al=lost>0?.35:.8;qr+=(nr-qr)*al;qi+=(ni-qi)*al;tx+=(nx-tx)*al;ty+=(ny-ty)*al;
-          const[tp,tyw]=fitTilt(pp,qr,qi);arPitch+=(tp-arPitch)*.22;arYaw+=(tyw-arYaw)*.22;if(lost>=18)say('');lost=0;return}}
+        if(pp.length>=2){const[nr,ni,nx,ny]=fitSim(pp),al=lost>0?1:.85;qr+=(nr-qr)*al;qi+=(ni-qi)*al;tx+=(nx-tx)*al;ty+=(ny-ty)*al;if(lost>=8)say('');lost=0;return}}
       const pr=[],used=new Set();                                   // theo dõi: ghép nút cũ ↔ nút mới
       M.pts.forEach(m=>{const px=qr*m.x-qi*m.y+tx,py=qi*m.x+qr*m.y+ty,sc=Math.hypot(qr,qi);let b=-1,bd=sc*m.r*1.6+8;
         r.C.forEach((c,j)=>{if(used.has(j))return;const d=Math.hypot(c.x-px,c.y-py);if(d<bd){bd=d;b=j}});if(b>=0){used.add(b);pr.push([m,r.C[b]])}});
       if(pr.length>=Math.max(1,Math.ceil(M.pts.length*.5))){
-        const[nr,ni,nx,ny]=fitSim(pr),al=lost>0?.35:.75;qr+=(nr-qr)*al;qi+=(ni-qi)*al;tx+=(nx-tx)*al;ty+=(ny-ty)*al;
-        const[tp,tyw]=fitTilt(pr,qr,qi);arPitch+=(tp-arPitch)*.22;arYaw+=(tyw-arYaw)*.22;
-        if(lost>=18)say('');lost=0;
+        const[nr,ni,nx,ny]=fitSim(pr),al=.8;qr+=(nr-qr)*al;qi+=(ni-qi)*al;tx+=(nx-tx)*al;ty+=(ny-ty)*al;
+        if(lost>=8)say('');lost=0;
       }else{lost++;
-        if(r.C.length>=3){const T=ransac(M.pts,r.C);if(T){const[nr,ni,nx,ny]=T;qr+=(nr-qr)*.4;qi+=(ni-qi)*.4;tx+=(nx-tx)*.4;ty+=(ny-ty)*.4;lost=0;say('');return}}
-        if(lost==18&&!locked)say('⚠ Tạm mất dấu hình — đưa hình trở lại khung hoặc bấm 📌 Cố định ở thanh trên',3500);
-        if(lost>=18&&r.tr.ok&&r.tr.sig==M.sig){                       // thấy lại đúng cây: ghép theo cấu trúc cha–con để định vị lại ngay
+        if(r.C.length>=3){const T=ransac(M.pts,r.C);if(T){[qr,qi,tx,ty]=T;lost=0;say('');return}}
+        if(lost==8&&!locked)say('⚠ Mất dấu hình — đưa hình trở lại khung (chạm dòng này để tắt)',3500);
+        if(lost>=8&&r.tr.ok&&r.tr.sig==M.sig){                       // thấy lại đúng cây: ghép theo cấu trúc cha–con để định vị lại ngay
           const pp=[];(function z(a,b){if(!a||!b)return;pp.push([M.pts[a.i],r.C[b.i]]);z(a.l,b.l);z(a.r,b.r)})(M.tree,r.tr.root);
-          const[nr,ni,nx,ny]=fitSim(pp);qr+=(nr-qr)*.4;qi+=(ni-qi)*.4;tx+=(nx-tx)*.4;ty+=(ny-ty)*.4;lost=0;say('')}}
+          [qr,qi,tx,ty]=fitSim(pp);lost=0;say('')}}
     };
     let manualScan=!!initialFile,frz=null,shooting=false,photo=null,photoSnap=null,photoFromFile=false,lastFail='';const unfreeze=()=>{if(frz){frz.remove();frz=null}photo=null;photoSnap=null;photoFromFile=false};
     const tick=()=>{if(!running)return;
       if(frz&&mode!=='scan')unfreeze();                                 // đã chốt cây → trả về camera trực tiếp
       else if(frz&&!pend&&!shooting)enterPhoto('Bạn vừa chọn quét lại.');   // bấm "Quét lại" ở các bước sau → vẫn giữ ảnh đã chụp, KHÔNG quay về camera
       document.body.classList.toggle('noShot',!(mode==='scan'&&!pend&&!shooting&&$('#mo').style.display!=='flex'));   // nút chụp chỉ hiện khi đang quét
-      if(vid&&!pend&&!shooting&&!locked&&!busy&&!(manualScan&&mode==='scan')&&!(mode==='track'&&(touchCnt>0||Date.now()<touchUntil))){busy=true;try{step()}catch(e){console.error(e)}busy=false}setTimeout(tick,mode=='scan'?400:120)};
+      if(vid&&!pend&&!shooting&&!locked&&!busy&&!(manualScan&&mode==='scan')){busy=true;try{step()}catch(e){console.error(e)}busy=false}setTimeout(tick,mode=='scan'?400:120)};
     
     const fromStill=(src,iw,ih,snap,crop,ask,silent,detected)=>{ANX.track=0;                // quét ảnh tĩnh độ phân giải cao (ảnh chụp hoặc ảnh tải lên)
       const q=imageQuality(snap,crop),warnings=[];if(q.light<65)warnings.push('Ảnh tối: tăng ánh sáng');if(q.sharp<2.2)warnings.push('Ảnh có thể mờ: giữ máy yên và chụp lại');
@@ -3814,8 +3783,8 @@ async function startAR(useCam,initialFile){
     if(useCam||initialFile){
       document.body.classList.add('scan');document.body.classList.toggle('fileScan',!!initialFile);
       say('Bước 1/3 · 🔍 Đưa hình cây vào KHUNG VÀNG (kéo khung để dời, kéo chấm góc để đổi cỡ)');
-      lockFn=q=>{if(mode!='track')return toast('Chưa nhận diện được cây để cố định');locked=!!initialFile||!M||!vid||!locked;isLocked=locked;document.body.classList.toggle('locked',locked);say('');if(!locked){lost=0;Object.assign(S,{px:0,py:0,roll:0})}if(!q)toast(locked?'📌 Đã cố định — cây đứng yên trên màn hình để dễ thao tác':'🔓 Đã bật lại bám AR — cây bám trực tiếp theo hình vẽ trên giấy');ui()};
-      rescanFn=()=>{scanId++;close();root=null;S.sel=null;clear();Object.assign(S,{px:0,py:0,roll:0,yaw:0,pitch:0,zoom:1});sync();mode='scan';locked=false;isLocked=false;M=null;arPitch=0;arYaw=0;stable=0;lastSig='';pend=false;rig.visible=false;
+      lockFn=q=>{if(mode!='track')return toast('Chưa nhận diện được cây để cố định');locked=!!initialFile||!M||!vid||!locked;isLocked=locked;document.body.classList.toggle('locked',locked);say('');if(!q)toast(locked?'📌 Đã cố định — cây giữ nguyên vị trí trên màn hình':'🔓 Đã bỏ cố định — cây bám theo hình giấy trở lại');ui()};
+      rescanFn=()=>{scanId++;close();root=null;S.sel=null;clear();Object.assign(S,{px:0,py:0,roll:0,yaw:0,pitch:0,zoom:1});sync();mode='scan';locked=false;isLocked=false;M=null;stable=0;lastSig='';pend=false;rig.visible=false;
         document.body.classList.remove('locked','cfm');document.body.classList.add('scan');og.clearRect(0,0,SW,SH);drawFrame();say('Bước 1/3 · 🔍 Đang quét lại…');ui()};
       ui();tick();
     }else{                                                           // chế độ không cần camera: cây mẫu ở giữa màn hình, đổi cây bằng "Nhập cây"
@@ -3832,7 +3801,7 @@ async function startAR(useCam,initialFile){
       if(ray.ray.intersectPlane(pl,pt)){content.worldToLocal(pt);o.t.copy(pt);o.g.position.copy(pt);n.P=[pt.x,pt.y,pt.z]}};
     const dist=()=>{const q=[...pts.values()];return Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])};
     const ang=()=>{const q=[...pts.values()];return Math.atan2(q[1][1]-q[0][1],q[1][0]-q[0][0])};
-    dom.addEventListener('pointerdown',e=>{touchUntil=Date.now()+700;try{dom.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);touchCnt=pts.size;moved=0;dragging=false;roiD=null;
+    dom.addEventListener('pointerdown',e=>{try{dom.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;dragging=false;roiD=null;
       if(mode=='scan'&&(useCam||initialFile)&&(!pend||photo)&&pts.size==1){roiD=Math.hypot(e.clientX-(ROI.x+ROI.w),e.clientY-(ROI.y+ROI.h))<44?'rs':(e.clientX>ROI.x&&e.clientX<ROI.x+ROI.w&&e.clientY>ROI.y&&e.clientY<ROI.y+ROI.h)?'mv':null}
       if(pts.size==1){dragId=rig.visible&&!GM.on&&S.mode!='choi'&&S.view!='arr'&&S.dm=='node'?pick(e):null;dnNode=!GM.on&&S.dm!='node'&&rig.visible&&pick(e)!=null}else{dragId=null;pd=dist();pa=ang()}});
     dom.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
@@ -3845,10 +3814,10 @@ async function startAR(useCam,initialFile){
         else{S.yaw-=dx*.01;S.pitch=Math.max(-.6,Math.min(.6,S.pitch+dy*.004))}}
       else if(pts.size==2){const d=dist(),a=ang();let da=a-pa;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;
         if(pd)S.zoom=Math.max(.4,Math.min(3,S.zoom*d/pd));S.roll-=da;pd=d;pa=a;S.px+=dx/2;S.py+=dy/2;moved=99}});
-    const up=e=>{touchUntil=Date.now()+700;if(pts.size==1&&e.type=='pointerup'&&rig.visible){
+    const up=e=>{if(pts.size==1&&e.type=='pointerup'&&rig.visible){
         if(dragging){dragging=false;refresh()}
         else if(moved<8){const id=pick(e);if(GM.on){if(id!=null)gTap(id)}else{S.sel=id;if(id!=null){$('#info').classList.remove('cl');beep(660)}refresh()}}}
-      pts.delete(e.pointerId);touchCnt=pts.size;dragId=null;roiD=null};
+      pts.delete(e.pointerId);dragId=null;roiD=null};
     dom.addEventListener('pointerup',up);dom.addEventListener('pointercancel',up);
     renderer.setAnimationLoop(frame);
   }catch(err){
