@@ -106,8 +106,8 @@ body.scan #sweep{display:block}@keyframes sw{to{top:78%}}
 #coach button{padding:3px 10px;font-size:12px;white-space:nowrap}
 .hl{outline:3px solid #ffc93c!important;outline-offset:2px;animation:hlp 1s ease-in-out infinite}@keyframes hlp{50%{outline-color:#ffc93c00}}
 body.hp #tools,body.hp #trav,body.hp #info,body.hp #code{display:none!important}
-body.scan #bSnap,body.scan #bMan{display:inline-block!important}
-#bSnap,#bMan{display:none}
+body.scan #bSnap{display:inline-block!important}
+#bSnap{display:none}
 body.scan #tools,body.scan #trav,body.scan #info,body.scan #code,body.scan #modes,body.scan #vw,body.scan #bAna,body.scan #bImg,body.scan #bLock,body.scan #bRe,body.scan #bMv{display:none!important}body.cfm #bMv{display:none!important}
 /* đang xác nhận số (bước 3/3): chưa hiện chức năng, chỉ còn thanh gọn ở dưới */
 body.cfm #tools,body.cfm #trav,body.cfm #info,body.cfm #code,body.cfm #modes,body.cfm #vw,body.cfm #bAna,body.cfm #bLock,body.cfm #bRe,body.cfm #coach{display:none!important}
@@ -520,7 +520,7 @@ function viErr(m){m=String(m||'');if(VI_RE.test(m))return m;
  if(/NotAllowedError|Permission (denied|dismissed)|permission/i.test(m))return 'Chưa được phép dùng camera. Hãy cho phép camera trong cài đặt trình duyệt, hoặc dùng nút 🌳 Cây có sẵn.';
  if(/NotFoundError|DevicesNotFound|Requested device not found/i.test(m))return 'Không tìm thấy camera trên thiết bị này. Bạn vẫn có thể dùng nút 🌳 Cây có sẵn.';
  if(/NotReadableError|TrackStartError|Could not start video/i.test(m))return 'Không mở được camera (có thể ứng dụng khác đang dùng). Hãy đóng ứng dụng đó rồi thử lại.';
- if(/OverconstrainedError|ConstraintNotSatisfied/i.test(m))return 'Camera không hỗ trợ cấu hình yêu cầu. Hãy thử 📸 Chụp quét hoặc ⌨ Nhập tay.';
+ if(/OverconstrainedError|ConstraintNotSatisfied/i.test(m))return 'Camera không hỗ trợ cấu hình yêu cầu. Hãy thử 📸 Chụp quét hoặc 🌳 Cây có sẵn.';
  if(/secure context|mediaDevices|getUserMedia/i.test(m))return 'Camera chỉ hoạt động khi trang được mở bằng HTTPS (hoặc localhost).';
  if(/WebGL|webgl/i.test(m))return 'Thiết bị hoặc trình duyệt chưa hỗ trợ đồ họa 3D (WebGL). Hãy thử trình duyệt khác hoặc bật tăng tốc phần cứng.';
  if(/dynamically imported module|Importing a module script|Failed to resolve module|Failed to fetch|NetworkError|Load failed|Script error/i.test(m))return 'Không tải được một thành phần của trang (có thể do mạng yếu). Hãy kiểm tra Internet rồi tải lại trang.';
@@ -907,7 +907,7 @@ html[data-theme] #mo.reviewing>.gl{max-height:85dvh;overflow:auto}
 <div class="hm-wrap">
 <section class="hm-hero">
 <h1>AR Cây nhị phân 3D</h1>
-<div class="hm-cta"><button id="bAR" disabled>Bắt đầu quét cây</button> <button id="homePhoto" disabled type="button">🖼 Chọn ảnh từ máy</button><p id="stt">⏳ Đang khởi động...</p></div>
+<div class="hm-cta"><button id="bAR" disabled>Bắt đầu quét cây</button><p id="stt">⏳ Đang khởi động...</p></div>
 <ul class="hm-feats">
 <li><span class="ic">📷</span><div><h3>Quét bằng camera</h3><small>Nhận diện cây từ giấy, ảnh chụp hoặc ảnh có sẵn</small></div></li>
 <li><span class="ic">🔍</span><div><h3>Khám phá &amp; duyệt cây</h3><small>Thêm, xóa, sửa nút; tìm kiếm; duyệt từng bước kèm mã</small></div></li>
@@ -939,7 +939,7 @@ html[data-theme] #mo.reviewing>.gl{max-height:85dvh;overflow:auto}
 </div>
 <div id="top" class="gl"><button id="bHome" title="Quay lại màn hình chính">🏠<span class="tx"> Màn hình chính</span></button><span>TRẠNG THÁI AR: <b id="st"></b></span><span class="sp"></span>
 <select id="vw" title="Cách hiển thị: cây 3D hoặc mảng 1 chiều T[]"><option value="tree">Cây 3D AR</option><option value="arr">Mảng 1 chiều T[]</option></select>
-<button id="bAna" title="Xem chiều cao, số lá, số mức… của cây">📐</button><button id="bMv" title="Đổi cách kéo 1 ngón: Xoay cây ⟷ Kéo nút"></button><button id="bLock" class="or"></button><button id="bMan" title="Không quét được? nhập cây bằng tay">⌨<span class="tx"> Nhập tay</span></button><button id="bTorch" title="Bật / tắt đèn flash hỗ trợ quét nơi thiếu sáng" hidden>🔦<span class="tx"> Đèn</span></button><button id="bSnap" title="Chụp 1 ảnh nét để nhận diện">📸<span class="tx"> Chụp ảnh</span></button><button id="bPre" title="Cây có sẵn: nhập chuỗi số, sửa giá trị nút, tạo cây mẫu">🌳<span class="tx"> Cây có sẵn</span></button><button id="bImg" title="Lưu ảnh cây thành tệp PNG để đưa vào bài tập, báo cáo">💾<span class="tx"> Lưu ảnh cây</span></button><button id="bSet" title="Cài đặt và trợ giúp: giao diện, độ sáng, âm thanh, cách dùng">⚙<span class="tx"> Cài đặt</span></button><button id="bMore" title="Thêm: đo thông số, cài đặt">⋯</button></div>
+<button id="bAna" title="Xem chiều cao, số lá, số mức… của cây">📐</button><button id="bMv" title="Đổi cách kéo 1 ngón: Xoay cây ⟷ Kéo nút"></button><button id="bLock" class="or"></button><button id="bTorch" title="Bật / tắt đèn flash hỗ trợ quét nơi thiếu sáng" hidden>🔦<span class="tx"> Đèn</span></button><button id="bSnap" title="Chụp 1 ảnh nét để nhận diện">📸<span class="tx"> Chụp ảnh</span></button><button id="bPre" title="Cây có sẵn: nhập chuỗi số, sửa giá trị nút, tạo cây mẫu">🌳<span class="tx"> Cây có sẵn</span></button><button id="bImg" title="Lưu ảnh cây thành tệp PNG để đưa vào bài tập, báo cáo">💾<span class="tx"> Lưu ảnh cây</span></button><button id="bSet" title="Cài đặt và trợ giúp: giao diện, độ sáng, âm thanh, cách dùng">⚙<span class="tx"> Cài đặt</span></button><button id="bMore" title="Thêm: đo thông số, cài đặt">⋯</button></div>
 <div id="modes" class="gl" role="tablist"><button type="button" id="theoryOpen" aria-haspopup="dialog"><span>Lý thuyết</span></button><button data-mode="kham" title="Khám phá: xem thông số, thêm / xóa / sửa nút, duyệt, tìm kiếm — xem từng bước kèm mã"><span>Khám phá</span></button><button data-mode="choi" title="Trò chơi: duyệt đúng thứ tự, săn nút, trắc nghiệm"><span>Trò chơi</span></button><small id="mdesc"></small></div>
 <div id="info" class="gl"></div><div id="code" class="gl"></div><div id="gm" class="gl"></div>
 <div id="tools" class="gl">
@@ -1576,7 +1576,7 @@ function fitTop(){const t=$('#top'),A=[$('#bPre'),$('#bAna'),$('#bImg'),$('#bSet
     A.forEach(b=>{if(b.hidden||!full)return;b.classList.remove('nf');if(wr()){b.classList.add('nf');full=false}});
     if(A.every(b=>!b.classList.contains('nf'))){mo.classList.add('nf');if(wr())mo.classList.remove('nf')}}
   // Bước 3: còn chỗ thì thêm chữ cho từng nút, theo thứ tự ưu tiên (⚙ Cài đặt và ⋯ luôn chỉ là biểu tượng)
-  ['bMv','bRe','bLock','bMan','bSnap','bPre','bImg','bHome'].forEach(id=>{const b=document.getElementById(id);
+  ['bMv','bRe','bLock','bSnap','bPre','bImg','bHome'].forEach(id=>{const b=document.getElementById(id);
     if(!b||b.hidden||b.classList.contains('nf')||!b.offsetParent||!b.querySelector('.tx'))return;
     b.classList.remove('ic');if(wr())b.classList.add('ic')})}
 addEventListener('resize',()=>{try{ui()}catch(e){}});
@@ -2896,14 +2896,14 @@ function an(gray,w,h,dd,lo,all,col,sm){
       if(x<w-1&&!dl[i+1]&&!seen[i+1]){seen[i+1]=1;q[tl++]=i+1}
       if(y>0&&!dl[i-w]&&!seen[i-w]){seen[i-w]=1;q[tl++]=i-w}
       if(y<h-1&&!dl[i+w]&&!seen[i+w]){seen[i+w]=1;q[tl++]=i+w}}
-    qn=tl;const area=tl-st;if(bd||area<30||area>N/8)continue;
+    qn=tl;const area=tl-st;if(bd||area<Math.max(45,N*.00016)||area>N/8)continue;
     const cx=sx/area,cy=sy/area,fx=new Float64Array(32),fy=new Float64Array(32),fb=new Float64Array(32);   // điểm xa nhất mỗi hướng = đường viền ngoài (không bị số trong nút làm lệch)
     for(let j=st;j<tl;j++){const i=q[j],dx=i%w-cx,dy=((i/w)|0)-cy,s=((Math.atan2(dy,dx)/6.2832+1)*32|0)%32,d=dx*dx+dy*dy;if(d>fb[s]){fb[s]=d;fx[s]=dx;fy[s]=dy}}
     if(fb.some(v=>v<=0))continue;
     let mx=0,my=0;for(let s=0;s<32;s++){mx+=fx[s];my+=fy[s]}mx/=32;my/=32;let xx=0,yy=0,xy=0;
     for(let s=0;s<32;s++){const a=fx[s]-mx,b=fy[s]-my;xx+=a*a;yy+=b*b;xy+=a*b}xx/=32;yy/=32;xy/=32;
     const tr=xx+yy,sq=Math.sqrt(Math.max(0,tr*tr/4-(xx*yy-xy*xy))),l1=tr/2+sq,l2=tr/2-sq;if(l2<=0)continue;
-    const A=Math.SQRT2*Math.sqrt(l1),B=Math.SQRT2*Math.sqrt(l2);if(A/B>2.4||B<3)continue;
+    const A=Math.SQRT2*Math.sqrt(l1),B=Math.SQRT2*Math.sqrt(l2);if(A/B>2.4||B<4.2)continue;
     const th=.5*Math.atan2(2*xy,xx-yy),co=Math.cos(th),si=Math.sin(th),mr=new Float64Array(32);
     for(let s=0;s<32;s++){const a=fx[s]-mx,b=fy[s]-my;mr[s]=Math.hypot((a*co+b*si)/A,(-a*si+b*co)/B)}
     const mean=mr.reduce((u,v)=>u+v)/32,sd=Math.sqrt(mr.reduce((u,v)=>u+(v-mean)**2,0)/32)/mean,fill=area/(Math.PI*A*B);
@@ -2911,6 +2911,35 @@ function an(gray,w,h,dd,lo,all,col,sm){
     cs.push({x:cx+mx,y:cy+my,r:Math.max(A,B)+1.5})}
   if(sm&&col)solidNodes(dl,w,h,dd,cs);cs.sort((a,b)=>b.r-a.r);let C=[];                                    // bỏ lỗ nằm trong nút khác (ruột số 0,6,8,9…)
   for(const c of cs)if(!C.some(b=>Math.hypot(b.x-c.x,b.y-c.y)<b.r))C.push(c);
+  // Bỏ chữ cái rỗng nhỏ như chữ 'o', 'O', 'a', 'e' trong dòng chữ: bán kính nhỏ, bên trong rỗng hoàn toàn và có chữ khác sát hai bên
+  {const minDim=Math.min(w,h);
+    C=C.filter(c=>{if(c.r>=minDim*.035)return true;
+      const ri=c.r*.56,x0=Math.max(0,Math.floor(c.x-ri)),x1=Math.min(w-1,Math.ceil(c.x+ri)),y0=Math.max(0,Math.floor(c.y-ri)),y1=Math.min(h-1,Math.ceil(c.y+ri));
+      let inn=0,inTot=0;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if((x-c.x)**2+(y-c.y)**2<=ri*ri){inTot++;if(ink[y*w+x])inn++}
+      if(inTot&&inn/inTot>=.025)return true;                           // có nét mực bên trong → không phải chữ 'o' rỗng
+      if(c.r<7)return false;                                           // vòng tròn rỗng quá nhỏ → nhiễu / chữ 'o'
+      let flk=0,flkTot=0;const fy0=Math.max(0,Math.floor(c.y-c.r*.8)),fy1=Math.min(h-1,Math.ceil(c.y+c.r*.8));
+      for(const sgn of[-1,1]){const fx0=Math.max(0,Math.floor(c.x+sgn*c.r*1.15)),fx1=Math.min(w-1,Math.ceil(c.x+sgn*c.r*2.4));
+        const a0=Math.min(fx0,fx1),a1=Math.max(fx0,fx1);for(let y=fy0;y<=fy1;y++)for(let x=a0;x<=a1;x++){flkTot++;if(ink[y*w+x])flk++}}
+      return!(flkTot&&flk/flkTot>=.075)})}
+  // Loại cụm dạng lưới chữ nhật (bàn phím máy tính, bảng biểu, ô ly): nhiều nút cùng cỡ xếp sát nhau thành hàng ngang + cột dọc
+  if(C.length>=6){
+    const core=new Uint8Array(C.length);let nCore=0;
+    for(let i=0;i<C.length;i++){const a=C[i];let hNbr=0,vNbr=0;
+      for(let j=0;j<C.length;j++){if(i===j)continue;const b=C[j],mr=Math.max(a.r,b.r);
+        if(b.r<a.r*.68||b.r>a.r*1.45)continue;
+        const dx=Math.abs(b.x-a.x),dy=Math.abs(b.y-a.y);
+        if(dy<mr*.75&&dx<mr*3.2)hNbr++;
+        else if(dy>=mr*1.1&&dy<mr*3.4&&dx<mr*2.6)vNbr++}
+      if(hNbr>=1&&vNbr>=1){core[i]=1;nCore++}}
+    if(nCore>=4){const vis=new Uint8Array(C.length),drop=new Uint8Array(C.length);
+      for(let i=0;i<C.length;i++){if(!core[i]||vis[i])continue;
+        const q=[i];vis[i]=1;let cCnt=0;
+        for(let k=0;k<q.length;k++){const u=q[k],a=C[u];if(core[u])cCnt++;
+          for(let j=0;j<C.length;j++){if(vis[j])continue;const b=C[j],mr=Math.max(a.r,b.r);
+            if(b.r>=a.r*.68&&b.r<=a.r*1.45&&Math.hypot(b.x-a.x,b.y-a.y)<mr*3.2){vis[j]=1;q.push(j)}}}
+        if(cCnt>=4&&q.length>=6)for(const u of q)drop[u]=1}
+      C=C.filter((_,i)=>!drop[i])}}
   // Ô ly thường tạo nhiều "nút" cùng cỡ, xếp dày sát nhau. Loại cụm đó
   // chỉ khi số ứng viên vượt giới hạn và các phần tử có nhiều láng giềng sát nhau.
   if(C.length>31){const original=C;C=original.filter(c=>original.filter(q=>q!==c&&q.r>c.r*.75&&q.r<c.r*1.3&&Math.hypot(q.x-c.x,q.y-c.y)<Math.max(c.r,q.r)*3.1).length<3);
@@ -3173,10 +3202,13 @@ function scanSrc(src,sw,sh,max=640,ds,los,crop,fs){const s0=max/Math.max(sw,sh);
   if(crop){const f=s0/s;r.C.forEach(c=>{c.x=(c.x/s+cx)*s0;c.y=(c.y/s+cy)*s0;c.r=c.r/s*s0});r.dd=Math.max(1,Math.round((r.dd||2)*f))}
   r.sh=shp;r.s=crop?s0:s;return r}
 
-let ocrW=null;
-async function getOcr(){if(ocrW)return ocrW;
-  if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>no(new Error('không tải được Tesseract.js'));document.head.appendChild(s)});
-  const w=await Tesseract.createWorker('eng');await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7'});return ocrW=w}
+let ocrW=null,ocrP=null;
+async function getOcr(timeoutMs=5000){if(ocrW)return ocrW;
+  const init=ocrP||(ocrP=(async()=>{
+    if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>no(new Error('không tải được Tesseract.js'));document.head.appendChild(s)});
+    const w=await Tesseract.createWorker('eng');await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7'});return ocrW=w})().catch(e=>{ocrP=null;throw e}));
+  let tm;const res=await Promise.race([init,new Promise((_,no)=>{tm=setTimeout(()=>no(new Error('quá thời gian tải OCR')),timeoutMs)})]);
+  clearTimeout(tm);return res}
 // Bước 3/3: thanh xác nhận số GỌN. Bấm ✔ → kiểm tra số, TỰ ĐỘNG cố định cây, rồi mới hiện các chức năng.
 function cfm(msg){const L=lvl(),dp=dupList(root),er=dp.length?`<b style="color:#ff6b6b">❌ Lỗi: các nút có giá trị trùng nhau (${dp.map(esc).join(', ')}). BST không cho phép hai nút cùng giá trị — hãy sửa lại cho đúng với giấy rồi mới xác nhận được.</b> `:'';
   if(dp.length)toast('❌ Quét ra giá trị trùng nhau: '+dp.join(', ')+' — BST không cho phép');
@@ -3249,13 +3281,13 @@ function digitCrop(src,c,f,tm){tm=tm||1;const N=192,s=c.r*f*2.4,rho=N/2.4/1,R=rh
   if(dk>tot*.5){for(let i=0;i<N*N;i++)m[i]=ins[i]&&!m[i]?1:0}        // chữ sáng trên nền tối → đảo lại
   // 4a) vạch kẻ ô li (kể cả khi ảnh nghiêng): với mỗi họ vạch (ngang / dọc, lệch tối đa ±24°) tìm các đường mà ≥60% đoạn cắt qua vùng chữ là mực — chữ số không bao giờ phủ kín cả dây cung như vậy.
   //     Chỉ xoá phần mực "nhạt hơn nét chữ" nằm trên đường đó; nét chữ đậm đi qua vạch được giữ lại nguyên.
-  let nl=0;const mkD=new Uint8Array(N*N);{const cx=N/2-.5,cy=N/2-.5,mark=new Uint8Array(N*N);
+  let nl=0;const mkD=new Uint8Array(N*N);{const cx=N/2-.5,cy=N/2-.5,mark=new Uint8Array(N*N),bx0=Math.max(0,Math.floor(cx-R)),bx1=Math.min(N-1,Math.ceil(cx+R)),by0=Math.max(0,Math.floor(cy-R)),by1=Math.min(N-1,Math.ceil(cy+R));
     for(const base of[0,90]){let best=null,bs=0;
-      for(let ag=-24;ag<=24;ag+=2){const th=(base+ag)*Math.PI/180,nx=-Math.sin(th),ny=Math.cos(th),cnt=new Int32Array(2*N+2),len=new Int32Array(2*N+2);
-        for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(!ins[i])continue;const q=Math.round((x-cx)*nx+(y-cy)*ny)+N;len[q]++;if(m[i])cnt[q]++}
-        const fl=new Uint8Array(2*N+2);let sc=0;for(let q=1;q<2*N+1;q++)if(len[q]>=R*.5&&cnt[q]>=len[q]*.6){fl[q]=1;sc+=cnt[q]}
+      for(let ag=-24;ag<=24;ag+=3){const th=(base+ag)*Math.PI/180,nx=-Math.sin(th),ny=Math.cos(th),cnt=new Int32Array(2*N+2),len=new Int32Array(2*N+2);
+        for(let y=by0;y<=by1;y+=2)for(let x=bx0;x<=bx1;x+=2){const i=y*N+x;if(!ins[i])continue;const q=Math.round((x-cx)*nx+(y-cy)*ny)+N;len[q]++;if(m[i])cnt[q]++}
+        const fl=new Uint8Array(2*N+2);let sc=0;for(let q=1;q<2*N+1;q++)if(len[q]>=R*.22&&cnt[q]>=len[q]*.6){fl[q]=1;sc+=cnt[q]}
         if(sc>bs){bs=sc;best={nx,ny,fl}}}
-      if(best){for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(!ins[i]||!m[i])continue;const q=Math.round((x-cx)*best.nx+(y-cy)*best.ny)+N;if(best.fl[q]||best.fl[q-1]||best.fl[q+1])mark[i]=1}}}
+      if(best){for(let y=by0;y<=by1;y++)for(let x=bx0;x<=bx1;x++){const i=y*N+x;if(!ins[i]||!m[i])continue;const q=Math.round((x-cx)*best.nx+(y-cy)*best.ny)+N;if(best.fl[q]||best.fl[q-1]||best.fl[q+1])mark[i]=1}}}
     const vs=[];for(let i=0;i<N*N;i++)if(mark[i])vs.push(st[i]);
     if(vs.length>30){vs.sort((p,q)=>p-q);const lv=vs[vs.length>>1];
       for(let i=0;i<N*N;i++)if(mark[i]&&st[i]>=lv*.55){m[i]=0;nl++}}
@@ -3295,35 +3327,57 @@ function digitCrop(src,c,f,tm){tm=tm||1;const N=192,s=c.r*f*2.4,rho=N/2.4/1,R=rh
 // biến thể để thử lại khi chưa chắc: xoay nhẹ ±10°, phóng to 1,4 lần (nền trắng giữ nguyên)
 function digitVariants(k){const out=[];[[-10,1],[10,1],[0,1.4]].forEach(([deg,z])=>{const c=document.createElement('canvas'),W=Math.round(k.width*z),H=Math.round(k.height*z);c.width=Math.max(W,k.width+40);c.height=Math.max(H,k.height+40);
     const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.translate(c.width/2,c.height/2);g.rotate(deg*Math.PI/180);g.scale(z,z);g.drawImage(k,-k.width/2,-k.height/2);out.push(c)});return out}
-// Đọc số của từng nút. on(i,{t,flag,c,src}) được gọi ngay khi đọc xong từng nút. Không dùng cấu trúc cây để đoán/đổi số.
-async function readNodeValues(src,C,f,on,alive){const n=C.length,tess={},crops={},alts={};
-  for(let i=0;i<n;i++){crops[i]=digitCrop(src,C[i],f,1);if(!crops[i]){on(i,{t:'',flag:1,c:0,src:'none'});continue}
-    alts[i]=[.82,.62].map(m=>digitCrop(src,C[i],f,m)).filter(Boolean)}        // cắt ô số trước, KHÔNG phụ thuộc Tesseract (mất mạng vẫn còn bộ đọc viết tay trong trình duyệt)
-  try{const w=await getOcr();
-    for(let i=0;i<n;i++){if(alive&&!alive())return;const k=crops[i];if(!k)continue;
-      let best=null;const tryK=async(cv,m)=>{await w.setParameters({tessedit_pageseg_mode:m});const {data}=await w.recognize(cv),t=data.text.replace(/\D/g,'');
-        if(t&&t.length<=3&&(!best||data.confidence>best.c))best={t,c:data.confidence};return t&&t.length<=3?{t,c:data.confidence}:null};
-      for(const m of['7','10']){await tryK(k,m);if(best&&best.c>85)break}
-      const alt=new Set(best?[best.t]:[]);
-      if(!best||best.c<=VOCR.th){for(const v of [...alts[i],...digitVariants(k)]){const r=await tryK(v,'7');if(r)alt.add(r.t);if(best&&best.c>85)break}}   // thử thêm các ngưỡng tách nét khi chữ mờ
-      tess[i]=best&&best.c>30?{t:best.t,c:best.c,alt:alt.size>1}:null}
-  }catch(e){if(window.console)console.warn('Tesseract:',e)}
-  if(alive&&!alive())return;
-  // Bộ đọc chữ viết tay (chạy ngay trong trình duyệt): mỗi ô được tách nét ở 3 mức khác nhau, đọc cả 3, lấy kết quả được nhiều phiếu nhất.
-  // Chỉ 1 phiếu / các phiếu khác nhau → hạ độ tin cậy để đánh dấu "chưa chắc". KHÔNG dùng cấu trúc cây để đoán hay đổi số.
-  const idx=[],imgs=[],own=[];for(let i=0;i<n;i++)if(crops[i]){idx.push(i);[crops[i]].concat(alts[i]).forEach(cv=>{imgs.push(cv);own.push(i)})}
-  let rs=null;try{rs=await VOCR.recognize(imgs,'')}catch(e){}
-  const hd={};if(rs)rs.forEach((r,j)=>{if(r)(hd[own[j]]=hd[own[j]]||[]).push(r)});
-  idx.forEach(i=>{const a=tess[i]||null,L=hd[i]||[],G={};L.forEach(r=>{const g=G[r.t]=G[r.t]||{t:r.t,sum:0,max:0,v:0};g.sum+=r.c;g.max=Math.max(g.max,r.c);g.v++});
-    const gs=Object.values(G).sort((x,y)=>y.sum-x.sum),g0=gs[0],b=g0?{t:g0.t,c:g0.v>=2?g0.max:Math.min(g0.max,70)}:null,split=gs.length>1&&gs[1].v>=1&&g0.v<2;
-    const consistent=b&&a&&a.t!==b.t&&g0.v>=3&&((b.c>=80&&b.c+5>=a.c)||(b.c>=50&&a.c<88&&a.t.length===b.t.length));
-    const m=consistent?{t:b.t,c:b.c,src:'viet',flag:1}:VOCR.merge(a,b);if(!m){on(i,{t:a?a.t:'',flag:1,c:a?a.c:0,src:'tess'});return}
+// Đọc số của từng nút: ưu tiên bộ đọc HDR nội bộ (tức thì, không cần tải mạng), chỉ gọi Tesseract (có giới hạn thời gian) cho các ô chưa chắc chắn.
+async function readNodeValues(src,C,f,on,alive){const n=C.length,crops={},hdrRes={},needTess=[];
+  await new Promise(z=>setTimeout(z,0));
+  const readHdr=cv=>{try{const r=HDR.read(cv);return r&&r.t&&r.t.length<=3?{t:r.t,c:r.c}:null}catch(e){return null}};
+  for(let i=0;i<n;i++){
+    if(alive&&!alive())return;
+    const k=crops[i]=digitCrop(src,C[i],f,1);
+    if(!k){on(i,{t:'',flag:1,c:0,src:'none'});continue}
+    const r0=readHdr(k);
+    if(r0&&r0.c>=85){                                                  // HDR đọc rất chắc ngay lần đầu → đối chiếu nhanh thêm 1 ngưỡng rồi chốt ngay
+      const k2=digitCrop(src,C[i],f,.82),r1=k2?readHdr(k2):null;
+      if(!r1||r1.t===r0.t){on(i,{t:r0.t,flag:0,c:r1?Math.max(r0.c,r1.c):r0.c,src:'viet'});
+        if(i%2===1)await new Promise(z=>setTimeout(z,0));continue}
+    }
+    const list=[r0].filter(Boolean);
+    for(const m of[.82,.62]){const kc=digitCrop(src,C[i],f,m);if(kc){const r=readHdr(kc);if(r)list.push(r)}}
+    const G={};list.forEach(r=>{const g=G[r.t]=G[r.t]||{t:r.t,sum:0,max:0,v:0};g.sum+=r.c;g.max=Math.max(g.max,r.c);g.v++});
+    const gs=Object.values(G).sort((x,y)=>y.sum-x.sum),g0=gs[0],b=g0?{t:g0.t,c:g0.v>=2?g0.max:Math.min(g0.max,70),v:g0.v}:null;
+    const split=gs.length>1&&gs[1].v>=1&&g0.v<2;
+    if(b&&b.v>=2&&b.c>=80&&!split){on(i,{t:b.t,flag:0,c:b.c,src:'viet'});}
+    else{hdrRes[i]={b,split};needTess.push(i)}
+    if(i%2===1)await new Promise(z=>setTimeout(z,0));
+  }
+  if(!needTess.length||(alive&&!alive()))return;
+  // Chỉ những ô HDR chưa chắc mới gọi thêm Tesseract (giới hạn tối đa 5s tải + 6s tổng thời gian đọc để không bao giờ treo lâu)
+  let w=null;const tStart=Date.now();
+  try{w=await getOcr(5000)}catch(e){if(window.console)console.warn('Tesseract:',e)}
+  for(const i of needTess){
+    if(alive&&!alive())return;
+    const k=crops[i],{b,split}=hdrRes[i];let a=null;
+    if(w&&Date.now()-tStart<6000){
+      try{let best=null;const alt=new Set();
+        for(const m of['7','10']){
+          if(Date.now()-tStart>=6000)break;
+          await w.setParameters({tessedit_pageseg_mode:m});
+          const {data}=await w.recognize(k),t=data.text.replace(/\D/g,'');
+          if(t&&t.length<=3){alt.add(t);if(!best||data.confidence>best.c)best={t,c:data.confidence}}
+          if(best&&best.c>82)break;
+        }
+        a=best&&best.c>30?{t:best.t,c:best.c,alt:alt.size>1}:null;
+      }catch(e){if(window.console)console.warn('Tesseract node:',e)}
+    }
+    const consistent=b&&a&&a.t!==b.t&&b.v>=3&&((b.c>=80&&b.c+5>=a.c)||(b.c>=50&&a.c<88&&a.t.length===b.t.length));
+    const m=consistent?{t:b.t,c:b.c,src:'viet',flag:1}:VOCR.merge(a,b);
+    if(!m){const alt=HDR.retryDigits(k);on(i,alt||{t:a?a.t:'',flag:1,c:a?a.c:0,src:'tess'});continue}
     let flag=m.flag?1:0;if(a&&a.alt)flag=1;if(a&&b&&a.t!=b.t)flag=1;if(m.c<75||split)flag=1;
     const uncertain=m.c<65||(!consistent&&a&&b&&a.t!==b.t&&b.c<50&&a.c<88);
     const disagreement=a&&b&&a.t!==b.t;
-    const alternate=(uncertain||disagreement)&&crops[i]?HDR.retryDigits(crops[i]):null;
+    const alternate=(uncertain||disagreement)&&k?HDR.retryDigits(k):null;
     const retry=alternate&&(uncertain||alternate.t===a?.t||alternate.t===b?.t)?alternate:null;
-    on(i,retry||{t:uncertain?'':m.t,flag:uncertain?1:flag,c:m.c,src:m.src})})}
+    on(i,retry||{t:uncertain?'':m.t,flag:uncertain?1:flag,c:m.c,src:m.src})}}
 async function readDigits(src,C,f,map){         // đọc số trong từng nút bằng bộ đọc mới (cắt riêng ô số, bỏ vòng tròn / ô li, đọc nhiều mức tách nét, đối chiếu Tesseract)
   const my=scanId,n=C.length,v={},unsure=new Set();let got=0,nViet=0,k=0;
   try{await readNodeValues(src,C,f,(i,r)=>{if(my!=scanId)return;if(r.t!==''){if(v[i]==null)got++;v[i]=+r.t;if(r.src=='viet'||r.src=='both')nViet++}if(r.flag)unsure.add(i);const e=$('#rd');if(e)e.textContent=Math.min(++k,n)+'/'+n},()=>my==scanId)}
@@ -3336,7 +3390,7 @@ async function readDigits(src,C,f,map){         // đọc số trong từng nút
   const ex=(miss.length?' ⚠ Chưa đọc được số ở nút #'+miss.join(', #')+' — hãy nhập bổ sung bên dưới.':'')+(nViet?' ✍ Bộ đọc chữ viết tay bổ sung '+nViet+' số.':'')+(us.length?' ⚠ Số thứ '+us.join(', ')+' chưa chắc chắn, hãy kiểm tra kỹ.':'');
   cfm((dup.length?'Một số nút đọc ra cùng giá trị.':`🔤 Đã đọc ${got}/${n} số`+(ino.every((x,i)=>!i||cmp(x,ino[i-1])>0)&&n>1?' · cây này cũng là BST':'')+'.')+ex)}
 
-async function loadLibs(){try{THREE=await import('three');stt('✅ Sẵn sàng');$('#bAR').disabled=false;$('#homePhoto').disabled=false}catch(e){stt('❌ Không tải được Three.js ('+(e&&e.message||e)+'). Kiểm tra mạng rồi tải lại trang.')}}
+async function loadLibs(){try{THREE=await import('three');stt('✅ Sẵn sàng');$('#bAR').disabled=false}catch(e){stt('❌ Không tải được Three.js ('+(e&&e.message||e)+'). Kiểm tra mạng rồi tải lại trang.')}}
 loadLibs();
 const cxMk=()=>['#tools','#trav','#info','#code'].forEach(q=>{const p=$(q);if(p&&!p.querySelector(':scope>.cx')){const b=document.createElement('button');b.className='cx';b.textContent=p.classList.contains('cl')?'▸':'▾';b.title='Ẩn / hiện khung này';p.prepend(b)}});
 ['#tools','#trav','#info','#code'].forEach(q=>new MutationObserver(cxMk).observe($(q),{childList:true}));cxMk();
@@ -3368,10 +3422,6 @@ $('#bHome').onclick=()=>{
   if(root&&!document.body.classList.contains('scan'))sure('Về màn hình chính?','Cây đang hiển thị (cùng các thay đổi bạn đã làm) sẽ bị bỏ.',()=>setTimeout(goHome,0),'Về màn hình chính');
   else goHome()};
 
-document.getElementById('homePhoto').onclick=()=>{
-  const input=document.createElement('input');input.type='file';input.accept='image/*';
-  input.onchange=()=>{if(input.files[0])startAR(false,input.files[0])};input.click()
-};
 async function startAR(useCam,initialFile){
   $('#err').style.display='none';rescanBtn.hidden=false;rescanBtn.innerHTML='✎<span class="tx"> Sửa cây</span>';rescanBtn.title='Chỉnh sửa cây hoặc quét lại';let stream,vid,renderer,ovl,torchObserver,running=true;
   try{
@@ -3692,7 +3742,7 @@ async function startAR(useCam,initialFile){
         }else{
           if(stable>0&&++missS<2)return;
           stable=0;missS=0;lastSig='';bestSnap=null;bestSh=-1;previousCenters=null;fail++;
-          say(r.tr.code==='grid'?'⚠ '+r.tr.msg:r.C.length?`Bước 1/3 · 🔍 Thấy ${r.C.length} nút, ${r.ed.length} đường nối — ${r.tr.msg}`:(r.sh<1.8?'🌫 Ảnh đang mờ — giữ máy yên, lau ống kính, hoặc bấm nút chụp tròn bên dưới':'Bước 1/3 · 🔍 Đưa hình cây vào KHUNG VÀNG (kéo khung để dời, kéo chấm góc để đổi cỡ)')+(fail>25?'<br><small>Quét mãi không được? Bấm nút chụp tròn bên dưới hoặc ⌨ Nhập tay</small>':''))}
+          say(r.tr.code==='grid'?'⚠ '+r.tr.msg:r.C.length?`Bước 1/3 · 🔍 Thấy ${r.C.length} nút, ${r.ed.length} đường nối — ${r.tr.msg}`:(r.sh<1.8?'🌫 Ảnh đang mờ — giữ máy yên, lau ống kính, hoặc bấm nút chụp tròn bên dưới':'Bước 1/3 · 🔍 Đưa hình cây vào KHUNG VÀNG (kéo khung để dời, kéo chấm góc để đổi cỡ)')+(fail>25?'<br><small>Quét mãi không được? Bấm nút chụp tròn bên dưới hoặc 🌳 Cây có sẵn</small>':''))}
         return}
       if(r.tr.ok&&r.tr.sig==M.sig){const pp=[];(function z(a,b){if(!a||!b)return;pp.push([M.pts[a.i],r.C[b.i]]);z(a.l,b.l);z(a.r,b.r)})(M.tree,r.tr.root);
         if(pp.length>=2){const[nr,ni,nx,ny]=fitSim(pp),al=lost>0?.35:.8;qr+=(nr-qr)*al;qi+=(ni-qi)*al;tx+=(nx-tx)*al;ty+=(ny-ty)*al;
@@ -3729,7 +3779,6 @@ async function startAR(useCam,initialFile){
       if(!r.tr.ok){lastFail='Chưa nhận ra cây: '+r.tr.msg+(r.sh<2.2?' (ảnh mờ)':'');if(!silent){if(warnings.length)toast('⚠ '+warnings.join(' · '));else toast(lastFail);try{drawDet(r,iw,ih)}catch(e){}}return null}
       if(warnings.length)toast('⚠ '+warnings.join(' · '));
       drawDet(r,iw,ih);ask2(r,snap);return r};
-    $('#bMan').onclick=()=>{if(mode!='scan')return;root=parseStr('1(2(3,4),5)');S.orig=clone(root);S.view='tree';S.sel=null;S.grow=1;mode='track';locked=true;isLocked=true;pend=false;M=null;rig.visible=true;og.clearRect(0,0,SW,SH);document.body.classList.remove('scan');document.body.classList.add('locked');say('');clear();refresh();OP.str()};
     $('#bPre').onclick=()=>{if(mode=='scan'){root=parseStr('1(2(3,4),5)');S.orig=clone(root);S.view='tree';S.sel=null;S.grow=1;mode='track';locked=true;isLocked=true;pend=false;M=null;rig.visible=true;og.clearRect(0,0,SW,SH);document.body.classList.remove('scan');document.body.classList.add('locked');say('');clear();refresh();}OP.inp()};
     // ---- CỤM NÚT CHỤP ẢNH KHI QUÉT: chụp & quét · chụp lưu ảnh · chọn ảnh từ máy ----
     // Ảnh được giữ lại cho tới khi bấm "Chụp lại" hoặc chốt xong cây: quét hỏng / bấm "Quét lại" đều ở lại trên ảnh, không bật lại camera.
