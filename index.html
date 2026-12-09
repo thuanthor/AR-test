@@ -486,6 +486,7 @@ html[data-theme] #info.cl>.cx,html[data-theme] #code.cl>.cx{position:static;disp
 html[data-theme="light"] #info.cl>.cx{background:#dbe4ff}
 /* Hộp thoại "Tạo / chỉnh sửa cây" */
 html[data-theme] #mbd .tcg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+html[data-theme] #mbd .tcg:has(> :only-child){grid-template-columns:1fr}
 html[data-theme] #mbd .tcg3{grid-template-columns:repeat(3,1fr)}
 html[data-theme] #mbd .tcg button.bt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;text-align:center;min-height:62px;font-size:14px;padding:8px 6px}
 html[data-theme] #mbd .tcg3 button.bt{min-height:50px;font-size:13px}
@@ -496,7 +497,7 @@ html[data-theme] #mo .b #mxd.lnk:hover:not(:disabled){color:var(--u-text);backgr
 html[data-theme] #mo .b #mxd.lnk:disabled{opacity:.4;cursor:not-allowed}
 @media (max-width:760px){#top>#bHome{flex:none}}
 
-/* ===== CÂN BẰNG AVL (dùng chung khung code / thanh phát của "Duyệt cây") ===== */
+/* ===== CÂN BẰNG AVL (đã ẩn) =====
 .sy{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;color:var(--u-ort)}
 #mbd code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:var(--u-chip);border-radius:4px;padding:0 4px}
 pre.avcode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word;margin:6px 0;padding:8px 10px;border-radius:8px;background:rgba(28,126,214,.12);border:1px solid rgba(28,126,214,.45);color:var(--u-text);font-weight:500;-webkit-user-select:text;user-select:text}
@@ -509,6 +510,7 @@ html[data-theme] #mbd table.avt td.avd{color:var(--u-ort)!important;font-weight:
 #mbd .avcmp{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
 #mbd .avcmp>div{flex:1 1 280px;min-width:0;border:1px solid var(--u-bd);border-radius:12px;padding:6px 8px;overflow:auto}
 #mbd .avcmp h5{margin:0 0 4px;font-size:11.5px;letter-spacing:.8px;color:var(--u-mut)}
+*/
 </style>
 <meta name="theme-color" content="#0b1118">
 <script>
@@ -876,7 +878,8 @@ html[data-theme="dark"] body{background:#1b3554}
 html[data-theme] #sweep{background:linear-gradient(90deg,transparent,#c0e6fd,#80aad3,transparent);box-shadow:0 0 14px #80aad3}
 </style>
 <style>
-.lessonGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+/* .lessonGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px} */
+.lessonGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
 html[data-theme] #mbd .lessonGrid button.bt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:9px 6px;margin:0;line-height:1.35;min-height:54px;white-space:normal;font-weight:600}
 .lessonNumber{font-variant-numeric:tabular-nums;font-size:.94em}
 #mbd .lessonTable{width:100%;border-collapse:collapse;margin:.85em 0;font:inherit;font-size:clamp(14px,1em,17px);line-height:1.6;color:#f3f7ff;background:#24364e}
@@ -931,16 +934,16 @@ html[data-theme] #mo.reviewing>.gl{max-height:85dvh;overflow:auto}
 <g class="hm-f f6"><circle cx="304" cy="222" r="23" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".6"/><text x="304" y="229">14</text></g>
 <g class="hm-f f7"><circle cx="112" cy="298" r="20" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".5"/><text x="112" y="304" font-size="16">4</text></g>
 <g class="hm-f f8"><circle cx="184" cy="298" r="20" fill="url(#hmN)" stroke="#c1e8ff" stroke-opacity=".5"/><text x="184" y="304" font-size="16">7</text></g>
-</g></svg><span class="hm-chip c1">BST</span><span class="hm-chip c2">AVL</span><span class="hm-chip c3">3D · AR</span></div></aside>
+</g></svg><span class="hm-chip c1">BST</span><!-- <span class="hm-chip c2">AVL</span> --><span class="hm-chip c3">3D · AR</span></div></aside>
 </div>
 </div>
 <div id="top" class="gl"><button id="bHome" title="Quay lại màn hình chính">🏠<span class="tx"> Màn hình chính</span></button><span>TRẠNG THÁI AR: <b id="st"></b></span><span class="sp"></span>
 <select id="vw" title="Cách hiển thị: cây 3D hoặc mảng 1 chiều T[]"><option value="tree">Cây 3D AR</option><option value="arr">Mảng 1 chiều T[]</option></select>
 <button id="bAna" title="Xem chiều cao, số lá, số mức… của cây">📐</button><button id="bMv" title="Đổi cách kéo 1 ngón: Xoay cây ⟷ Kéo nút"></button><button id="bLock" class="or"></button><button id="bMan" title="Không quét được? nhập cây bằng tay">⌨<span class="tx"> Nhập tay</span></button><button id="bTorch" title="Bật / tắt đèn flash hỗ trợ quét nơi thiếu sáng" hidden>🔦<span class="tx"> Đèn</span></button><button id="bSnap" title="Chụp 1 ảnh nét để nhận diện">📸<span class="tx"> Chụp ảnh</span></button><button id="bPre" title="Cây có sẵn: nhập chuỗi số, sửa giá trị nút, tạo cây mẫu">🌳<span class="tx"> Cây có sẵn</span></button><button id="bImg" title="Lưu ảnh cây thành tệp PNG để đưa vào bài tập, báo cáo">💾<span class="tx"> Lưu ảnh cây</span></button><button id="bSet" title="Cài đặt và trợ giúp: giao diện, độ sáng, âm thanh, cách dùng">⚙<span class="tx"> Cài đặt</span></button><button id="bMore" title="Thêm: đo thông số, cài đặt">⋯</button></div>
-<div id="modes" class="gl" role="tablist"><button type="button" id="theoryOpen" aria-haspopup="dialog"><span>Lý thuyết</span></button><button data-mode="kham" title="Khám phá: xem thông số, thêm / xóa / sửa nút, duyệt, tìm kiếm, cân bằng AVL, sắp xếp — xem từng bước kèm mã"><span>Khám phá</span></button><button data-mode="choi" title="Trò chơi: duyệt đúng thứ tự, săn nút, trắc nghiệm"><span>Trò chơi</span></button><small id="mdesc"></small></div>
+<div id="modes" class="gl" role="tablist"><button type="button" id="theoryOpen" aria-haspopup="dialog"><span>Lý thuyết</span></button><button data-mode="kham" title="Khám phá: xem thông số, thêm / xóa / sửa nút, duyệt, tìm kiếm — xem từng bước kèm mã"><span>Khám phá</span></button><button data-mode="choi" title="Trò chơi: duyệt đúng thứ tự, săn nút, trắc nghiệm"><span>Trò chơi</span></button><small id="mdesc"></small></div>
 <div id="info" class="gl"></div><div id="code" class="gl"></div><div id="gm" class="gl"></div>
 <div id="tools" class="gl">
-<button id="tg" class="cx tgl" title="Thu gọn / mở rộng thanh công cụ"></button><div id="nsel" hidden><div id="nselT"></div><div class="nrow"><button data-n="add">＋ Thêm con</button><button data-n="upd">✎ Sửa</button><button data-n="del">－ Xóa</button></div></div><div id="tbar"><button id="bMenu">☰ Chức năng</button><button data-op="undo" title="Hoàn tác thao tác trước (Ctrl+Z)">↶</button><button data-op="redo" title="Làm lại thao tác vừa hoàn tác (Ctrl+Y)">↷</button><button data-op="lay" title="Đưa các nút và góc nhìn về vị trí ban đầu">↺</button></div><button data-op="search" title="Tìm một giá trị trên cây và xem đường đi">🔍 Tìm kiếm</button><div class="tgrp" data-g="edit"></div><button data-grp="edit" data-op="ad" title="Thêm nút mới hoặc xóa nút đang chọn (cùng một hộp)">＋/－ Thêm / Xóa</button><button data-grp="edit" data-op="upd" title="Đổi giá trị của nút đang chọn">✎ Cập nhật</button><button data-grp="edit" data-op="inp" title="Tạo cây mới, chỉnh sửa giá trị các nút, tạo cây mẫu, khôi phục cây ban đầu">⌨ Tạo / sửa cây</button><div class="tgrp" data-g="bst"></div><button data-grp="bst" data-op="avl" title="Kiểm tra cây có phải AVL không, rồi cân bằng bằng quay đơn / quay kép — xem từng bước">⚖ Cân bằng AVL</button><button data-grp="bst" data-op="avlcmp" title="So sánh cấu trúc cây trước và sau khi cân bằng AVL">↔ So sánh AVL</button><button data-grp="bst" data-op="algo" title="Sắp xếp các nút của cây bằng Insertion, Selection, Bubble, Merge — xem từng bước ngay trên cây">↕ Sắp xếp</button><div class="tgrp" data-g="view"></div><button data-op="game" title="Chơi game và làm trắc nghiệm trên chính cây này">Chọn trò chơi</button></div>
+<button id="tg" class="cx tgl" title="Thu gọn / mở rộng thanh công cụ"></button><div id="nsel" hidden><div id="nselT"></div><div class="nrow"><button data-n="add">＋ Thêm con</button><button data-n="upd">✎ Sửa</button><button data-n="del">－ Xóa</button></div></div><div id="tbar"><button id="bMenu">☰ Chức năng</button><button data-op="undo" title="Hoàn tác thao tác trước (Ctrl+Z)">↶</button><button data-op="redo" title="Làm lại thao tác vừa hoàn tác (Ctrl+Y)">↷</button><button data-op="lay" title="Đưa các nút và góc nhìn về vị trí ban đầu">↺</button></div><button data-op="search" title="Tìm một giá trị trên cây và xem đường đi">🔍 Tìm kiếm</button><div class="tgrp" data-g="edit"></div><button data-grp="edit" data-op="ad" title="Thêm nút mới hoặc xóa nút đang chọn (cùng một hộp)">＋/－ Thêm / Xóa</button><button data-grp="edit" data-op="upd" title="Đổi giá trị của nút đang chọn">✎ Cập nhật</button><button data-grp="edit" data-op="inp" title="Tạo cây mới, chỉnh sửa giá trị các nút, tạo cây mẫu, khôi phục cây ban đầu">⌨ Tạo / sửa cây</button><div class="tgrp" data-g="bst"></div><!-- <button data-grp="bst" data-op="avl" title="Kiểm tra cây có phải AVL không, rồi cân bằng bằng quay đơn / quay kép — xem từng bước">⚖ Cân bằng AVL</button><button data-grp="bst" data-op="avlcmp" title="So sánh cấu trúc cây trước và sau khi cân bằng AVL">↔ So sánh AVL</button><button data-grp="bst" data-op="algo" title="Sắp xếp các nút của cây bằng Insertion, Selection, Bubble, Merge — xem từng bước ngay trên cây">↕ Sắp xếp</button> --><div class="tgrp" data-g="view"></div><button data-op="game" title="Chơi game và làm trắc nghiệm trên chính cây này">Chọn trò chơi</button></div>
 <div id="trav" class="gl"><div class="r"><b id="tt"></b><select id="tk" title="Chọn kiểu duyệt cây"></select><span class="sp"></span>
 <span class="ctl"><button id="bPv" title="Lùi lại một bước">⏮</button><button id="bPlay" title="Phát / tạm dừng mô phỏng">▶</button><button id="bNx" title="Bước tiếp: mỗi lần bấm xem đúng một bước">⏭</button>
 <select id="spd" title="Tốc độ phát"><option value="0.25">0.25x</option><option value="0.5" selected>0.5x</option><option value="1">1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></span></div>
@@ -968,11 +971,12 @@ const rn=a=>a[Math.random()*a.length|0],sh=a=>[...a].sort(()=>Math.random()-.5);
 // ================= DỮ LIỆU CÂY (chính là cây vừa quét) =================
 let nid=1,root=null;
 const mk=(v,o)=>Object.assign({v},o,{id:nid++,l:null,r:null});
-const MODES={kham:{n:'Khám phá',ops:'ad undo redo search algo avl img lay ana'},choi:{n:'Trò chơi',ops:'game'}};
+// const MODES={kham:{n:'Khám phá',ops:'ad undo redo search algo avl img lay ana'},choi:{n:'Trò chơi',ops:'game'}};
+const MODES={kham:{n:'Khám phá',ops:'ad undo redo search img lay ana'},choi:{n:'Trò chơi',ops:'game'}};
 let TR={off:0,i:0};try{TR.off=localStorage.getItem('arbt_tour')=='1'?1:0}catch(e){}
 const S={mode:'kham',notes:true,view:'tree',sel:null,kind:'pre',steps:[],i:-1,run:0,tm:0,speed:.5,bright:1,size:1,snd:true,orig:null,yaw:0,pitch:0,zoom:1,grow:0,spin:null,px:0,py:0,roll:0,mv:'orbit',dm:'rot',showCode:true,lang:'gia',ck:null};
-const AL={on:false,vals:null,V:{},gen:0,MAX:15,K:[['ins','Insertion Sort (sắp xếp chèn)'],['sel','Selection Sort (sắp xếp chọn)'],['bub','Bubble Sort (sắp xếp nổi bọt)'],['mer','Merge Sort (sắp xếp trộn)']],
- init(){return{a:AL.vals.map((_,i)=>i),tmp:null,role:{},done:[]}},view(){const st=S.steps[S.i];return st&&st.sa?st.sa:AL.init()}};
+// const AL={on:false,vals:null,V:{},gen:0,MAX:15,K:[['ins','Insertion Sort (sắp xếp chèn)'],['sel','Selection Sort (sắp xếp chọn)'],['bub','Bubble Sort (sắp xếp nổi bọt)'],['mer','Merge Sort (sắp xếp trộn)']],
+//  init(){return{a:AL.vals.map((_,i)=>i),tmp:null,role:{},done:[]}},view(){const st=S.steps[S.i];return st&&st.sa?st.sa:AL.init()}};
 const kf=()=>'v';
 const isNum=v=>typeof v=='number';
 // Thứ tự so sánh trong BST: số nhỏ hơn chữ; số so theo giá trị; chữ / từ so theo thứ tự bảng chữ cái (không phân biệt hoa/thường vì chữ luôn được đổi thành chữ thường)
@@ -1075,11 +1079,14 @@ const NM={pre:'preorder',in:'inorder',post:'postorder',rin:'reverseorder'},OR={p
 const ORT={pre:'gốc-trái-phải',in:'trái-gốc-phải',post:'trái-phải-gốc',rin:'phải-gốc-trái'},CM={v:'# gốc',l:'# trái',r:'# phải'},HLP=['','def left(i):','    return 2*i + 1','def right(i):','    return 2*i + 2'];   // đúng như sách: có chú thích, lời gọi chính, hàm left/right
 const CODE={};for(const k in OR)CODE[k]={gia:[NM[k]+'(cây v) # '+TNm[k].charAt(0).toUpperCase()+TNm[k].slice(1)+' ('+ORT[k]+') cây v','  Nếu cây v khác rỗng',...[...OR[k]].map(c=>c=='v'?'    Duyệt nút v '+CM.v:`    ${NM[k]}(cây con ${c=='l'?'trái':'phải'} của nút v) ${CM[c]}`),'','Lời gọi chính: '+NM[k]+'(root)'],
   py:[`def ${NM[k]}(A,k):`,'    if k < len(A) and A[k] != None:',...[...OR[k]].map(c=>c=='v'?'        print(A[k], end = " ")':`        ${NM[k]}(A,${c=='l'?'left':'right'}(k))`),'',`${NM[k]}(A,0)   # lời gọi chính, bắt đầu từ gốc (k = 0)`,...HLP]};
-function drawCode(){const el=$('#code'),tv=!S.steps.length||S.steps[0].t=='trav'||S.steps[0].t=='avl'||(S.steps[0].t=='path'&&S.steps[0].l!==undefined);
+// function drawCode(){const el=$('#code'),tv=!S.steps.length||S.steps[0].t=='trav'||S.steps[0].t=='avl'||(S.steps[0].t=='path'&&S.steps[0].l!==undefined);
+function drawCode(){const el=$('#code'),tv=!S.steps.length||S.steps[0].t=='trav'||(S.steps[0].t=='path'&&S.steps[0].l!==undefined);
   if(!S.showCode||!tv||!S.steps.length){el.style.display='none';return}
   const k=S.steps.length&&S.ck?S.ck:S.kind,CK=CODE[k]||CODE.pre,lg=CK[S.lang]?S.lang:'gia',isB=typeof bad=='function'&&!!root&&bad(root)===null,L=CK[lg].map(x=>isB&&lg=='py'&&/^(pre|in|post|rin)$/.test(k)?x.replace(/\bA\b/g,'T'):x),st=S.steps[S.i],on=st&&S.ck==k?[st.l,...(st.ls||[])]:[],sc=el.scrollTop;el.style.display='';
-  el.innerHTML=`<div class="tb"><button data-lg="gia" class="${lg=='gia'?'on':''}">Mã giả</button><button data-lg="py" class="${lg=='py'?'on':''}">Python</button>${CK.cpp?`<button data-lg="cpp" class="${lg=='cpp'?'on':''}">C++</button>`:''}</div>`+L.map((t,i)=>`<div class="ln${on.includes(i)?' on':''}">${esc(t)}</div>`).join('')+(k=='avl'&&typeof avlLegend=='function'?avlLegend(st):'')+(isB&&(k=='in'||k=='rin')?'<div class="ln" style="font-style:italic;opacity:.85">Lưu ý: trên cây tìm kiếm nhị phân, các khóa được duyệt theo thứ tự '+(k=='in'?'tăng':'giảm')+' dần.</div>':'');
-  const h=k=='avl'?el.querySelector('.ln.on'):null;el.scrollTop=h?Math.max(0,h.offsetTop-el.clientHeight/2+h.offsetHeight/2):sc}
+  // el.innerHTML=`<div class="tb"><button data-lg="gia" class="${lg=='gia'?'on':''}">Mã giả</button><button data-lg="py" class="${lg=='py'?'on':''}">Python</button>${CK.cpp?`<button data-lg="cpp" class="${lg=='cpp'?'on':''}">C++</button>`:''}</div>`+L.map((t,i)=>`<div class="ln${on.includes(i)?' on':''}">${esc(t)}</div>`).join('')+(k=='avl'&&typeof avlLegend=='function'?avlLegend(st):'')+(isB&&(k=='in'||k=='rin')?'<div class="ln" style="font-style:italic;opacity:.85">Lưu ý: trên cây tìm kiếm nhị phân, các khóa được duyệt theo thứ tự '+(k=='in'?'tăng':'giảm')+' dần.</div>':'');
+  // const h=k=='avl'?el.querySelector('.ln.on'):null;el.scrollTop=h?Math.max(0,h.offsetTop-el.clientHeight/2+h.offsetHeight/2):sc}
+  el.innerHTML=`<div class="tb"><button data-lg="gia" class="${lg=='gia'?'on':''}">Mã giả</button><button data-lg="py" class="${lg=='py'?'on':''}">Python</button>${CK.cpp?`<button data-lg="cpp" class="${lg=='cpp'?'on':''}">C++</button>`:''}</div>`+L.map((t,i)=>`<div class="ln${on.includes(i)?' on':''}">${esc(t)}</div>`).join('')+(isB&&(k=='in'||k=='rin')?'<div class="ln" style="font-style:italic;opacity:.85">Lưu ý: trên cây tìm kiếm nhị phân, các khóa được duyệt theo thứ tự '+(k=='in'?'tăng':'giảm')+' dần.</div>':'');
+  el.scrollTop=sc}
 $('#code').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b){S.lang=b.dataset.lg;drawCode()}});
 
 // ================= BƯỚC MÔ PHỎNG =================
@@ -1094,7 +1101,8 @@ function remove(t){bstRemove(t)}   // dùng chung quy tắc xóa 3 trường h�
 // ---- điều khiển phát ----
 function stopT(){clearInterval(S.tm);S.run=0}
 function clear(){stopT();S.steps=[];S.i=-1}
-function go(i){S.i=Math.max(-1,Math.min(S.steps.length-1,i));const st=S.steps[S.i];typeof avlApply=='function'&&avlApply();
+// function go(i){S.i=Math.max(-1,Math.min(S.steps.length-1,i));const st=S.steps[S.i];typeof avlApply=='function'&&avlApply();
+function go(i){S.i=Math.max(-1,Math.min(S.steps.length-1,i));const st=S.steps[S.i];
   if(st){beep(380+S.i*35);if(st.fin){const f=st.fin;delete st.fin;f()}}
   if(S.run&&S.i>=S.steps.length-1)stopT();refresh()}
 function startT(){stopT();S.run=1;S.tm=setInterval(()=>go(S.i+1),950/S.speed);go(S.i+1)}
@@ -1148,7 +1156,7 @@ const overLim=t=>{const n=lsz(t),h=ht(t);return n>NMAX?'Cây có '+n+' nút, vư
 //  • BST: trái < nút < phải (đúng với cả tổ tiên), không có nhánh nào dành cho khóa bằng nút đang xét; bstInsert / insB gặp khóa đã có thì giữ nguyên cây.
 const dupCount=t=>{const c={};inord(t).forEach(n=>c[n.v]=(c[n.v]||0)+1);return Object.values(c).reduce((s,k)=>s+(k>1?k-1:0),0)};
 const dupNote=v=>{const k=inord().filter(z=>z.v==v).length;if(k>1)toast('❌ Có '+k+' nút cùng khóa '+v+' — BST không cho phép khóa trùng')};
-const BALX='<p class="tm"><b>Cây cân bằng</b> (cân bằng chiều cao): với <b>mọi nút</b>, chiều cao của cây con trái và cây con phải <b>chênh nhau không quá 1</b>. Hệ số cân bằng của một nút = h(trái) − h(phải), chỉ được là −1, 0 hoặc 1.</p><p class="tm"><b>Độ phức tạp:</b> cây cân bằng có chiều cao cỡ log₂n nên tìm kiếm, thêm, xóa chỉ mất <b>O(log n)</b> bước. Ngược lại, cây suy biến (mỗi nút chỉ có một con, như danh sách liên kết) có chiều cao n − 1 nên các thao tác mất <b>O(n)</b>.</p>';
+// const BALX='<p class="tm"><b>Cây cân bằng</b> (cân bằng chiều cao): với <b>mọi nút</b>, chiều cao của cây con trái và cây con phải <b>chênh nhau không quá 1</b>. Hệ số cân bằng của một nút = h(trái) − h(phải), chỉ được là −1, 0 hoặc 1.</p><p class="tm"><b>Độ phức tạp:</b> cây cân bằng có chiều cao cỡ log₂n nên tìm kiếm, thêm, xóa chỉ mất <b>O(log n)</b> bước. Ngược lại, cây suy biến (mỗi nút chỉ có một con, như danh sách liên kết) có chiều cao n − 1 nên các thao tác mất <b>O(n)</b>.</p>';
 function bstFromList(txt){
   if(/[()]/.test(txt)){const t=parseStr(txt);if(!t)return null;const bad=inord(t).find(n=>n.v!='None'&&!(isInt(n.v)||(typeof n.v=='string'&&VLET.test(n.v))));if(bad)return{bad:String(bad.v)};const dp=dupList(t);if(dp.length)return{dupv:dp};const ov=overLim(t);return ov?{over:ov}:{t,dup:0,n:lsz(t)}}   // vẫn hiểu dạng cũ v(trái,phải)
   const Tk=splitVals(txt);if(!Tk.length)return null;
@@ -1195,7 +1203,8 @@ const OP={
  search(){modal('Tìm kiếm',F('f1','Giá trị cần tìm (số, chữ cái hoặc từ)','','text'),()=>{const r=parseVal($('#f1').value);if(r.err){toast(r.err);return false}if(!root){toast(EM);return false}setSteps(sSteps(r.v))},'Tìm')},
  upd(){const n=byId(S.sel);if(!n)return hint('👆 Chưa chọn nút: hãy chạm vào nút cần cập nhật trên cây (các nút đang nhấp nháy), rồi bấm ✎ Sửa ở khung Đang chọn nút',1);
    modal('Cập nhật nút',fields(n),()=>{const r=recFrom(n);if(!r)return false;n.v=r.v;S.spin=n.id;clear()},'Lưu')},
- inp(){modal('Tạo / chỉnh sửa cây','<div class="tcg"><button class="bt or" data-x="i1"><span class="ti">⌨</span>Nhập chuỗi số</button><button class="bt or" data-x="i2"><span class="ti">☰</span>Sửa giá trị nút</button></div><button class="bt" data-x="scanAgain">🔍 Quét lại</button><hr><h4 class="tcs">Tạo cây mẫu</h4><div class="tcg tcg3" style="grid-template-columns:1fr 1fr"><button class="bt" data-x="rand"><span class="ti">🎲</span>Ngẫu nhiên</button><button class="bt" data-x="deg"><span class="ti">📏</span>Suy biến</button><button class="bt" data-x="bal"><span class="ti">⚖</span>Cân bằng</button><button class="bt" data-x="rndL"><span class="ti">🔤</span>Cây chữ / từ</button></div>');
+ // inp(){modal('Tạo / chỉnh sửa cây','<div class="tcg"><button class="bt or" data-x="i1"><span class="ti">⌨</span>Nhập chuỗi số</button><button class="bt or" data-x="i2"><span class="ti">☰</span>Sửa giá trị nút</button></div><button class="bt" data-x="scanAgain">🔍 Quét lại</button><hr><h4 class="tcs">Tạo cây mẫu</h4><div class="tcg tcg3" style="grid-template-columns:1fr 1fr"><button class="bt" data-x="rand"><span class="ti">🎲</span>Ngẫu nhiên</button><button class="bt" data-x="deg"><span class="ti">📏</span>Suy biến</button><button class="bt" data-x="bal"><span class="ti">⚖</span>Cân bằng</button><button class="bt" data-x="rndL"><span class="ti">🔤</span>Cây chữ / từ</button></div>');
+ inp(){modal('Tạo / chỉnh sửa cây','<div class="tcg"><button class="bt or" data-x="i1"><span class="ti">⌨</span>Nhập chuỗi số</button><button class="bt or" data-x="i2"><span class="ti">☰</span>Sửa giá trị nút</button></div><button class="bt" data-x="scanAgain">🔍 Quét lại</button><hr><h4 class="tcs">Tạo cây mẫu</h4><div class="tcg tcg3"><button class="bt" data-x="rand"><span class="ti">🎲</span>Ngẫu nhiên</button><button class="bt" data-x="deg"><span class="ti">📏</span>Suy biến</button><button class="bt" data-x="rndL"><span class="ti">🔤</span>Cây chữ / từ</button></div>');
   const r=document.createElement('button');r.id='mxd';r.className='lnk';r.textContent='↶ Khôi phục cây ban đầu';r.disabled=!S.orig;r.title=S.orig?'Đưa cây về lúc vừa quét / nhập':'Chưa có cây ban đầu để khôi phục';r.onclick=()=>X.orig();$('#mx').parentNode.insertBefore(r,$('#mx'))},
  str(){modal('Nhập cây bằng chuỗi số','<p class="tm">Nhập các <b>số nguyên</b>, <b>chữ cái</b> hoặc <b>từ</b> như táo, chuối (mỗi giá trị là 1 số, 1 chữ hoặc 1 từ tối đa 20 ký tự; tối đa '+NMAX+' giá trị, cây cao tối đa '+MAXLV+' mức), cách nhau bằng dấu cách hoặc dấu phẩy (từ có nhiều tiếng như <i>xoài cát</i> thì dùng dấu phẩy để ngăn cách các giá trị). Giá trị <b>đầu tiên là gốc</b>; các giá trị sau lần lượt được thêm vào: <b>nhỏ hơn → sang trái</b>, <b>lớn hơn → sang phải</b>. Chữ / từ so theo thứ tự bảng chữ cái, số nhỏ hơn chữ. <b>BST không cho phép hai nút cùng giá trị.</b></p><label>Dãy giá trị</label><input id="f1" type="text" placeholder="ví dụ: 8 3 10 1 6  hoặc  táo chuối cam nho" autocomplete="off">'+(root?'<small>⚠ Cây đang hiển thị sẽ bị thay bằng cây mới (có thể khôi phục cây quét ở Tạo / chỉnh sửa cây).</small>':''),()=>{
    const r=bstFromList($('#f1').value);if(!r){toast('Chưa có số hợp lệ, ví dụ: 8 3 10 1 6');return false}
@@ -1216,12 +1225,16 @@ const OP={
  ana(){if(!root)return toast(EM);const a=inord(),ks=a.map(n=>n.v).sort(cmp),n=a.length,h=hE(root),lv=a.filter(x=>!x.l&&!x.r).length,two=a.filter(x=>x.l&&x.r).length,
    full=a.every(x=>!x.l==!x.r),comp=Math.max(...wk().list.map(e=>e.k))==n-1,perf=n==2**(h+1)-1,
    kinds=perf?['hoàn hảo (cũng đầy đủ và hoàn chỉnh)']:[full&&'đầy đủ',comp&&'hoàn chỉnh'].filter(Boolean),
-    bl=a.find(x=>Math.abs(ht(x.l)-ht(x.r))>1),dupN=dupCount(root),isB=!bad(root);
-   modal('Thông số cây',`<table><tr><td>Số nút n</td><td>${n}</td></tr><tr><td>Số cạnh (n − 1)</td><td>${n-1}</td></tr><tr><td>Chiều cao cây h</td><td>${h}</td></tr><tr><td>Số mức</td><td>${h+1} (mức 0…${h})</td></tr><tr><td>Số lá</td><td>${lv}</td></tr><tr><td>Số nút nhánh</td><td>${n-lv}</td></tr><tr><td>Nút có đủ 2 con</td><td>${two}</td></tr><tr><td>Giá trị nhỏ nhất</td><td>${esc(ks[0]??'—')}</td></tr><tr><td>Giá trị lớn nhất</td><td>${esc(ks[ks.length-1]??'—')}</td></tr><tr><td>Cân bằng chiều cao</td><td>${bl?'Không — nút '+esc(bl.v)+' lệch '+Math.abs(ht(bl.l)-ht(bl.r)):'Có'}</td></tr><tr><td>Là BST</td><td>${isB?'Có':'Không'}</td></tr><tr><td>Giới hạn cây</td><td>${n}/${NMAX} nút · ${h+1}/${MAXLV} mức</td></tr></table><p>Loại: ${kinds.length?kinds.join(', '):'thường'}</p>`)}};
-X.build=k=>{const N={rand:8+(Math.random()*5|0),deg:MAXLV,bal:rn([7,11,15]),let:8+(Math.random()*5|0)}[k],
+    // bl=a.find(x=>Math.abs(ht(x.l)-ht(x.r))>1),
+    dupN=dupCount(root),isB=!bad(root);
+   // modal('Thông số cây',`<table><tr><td>Số nút n</td><td>${n}</td></tr><tr><td>Số cạnh (n − 1)</td><td>${n-1}</td></tr><tr><td>Chiều cao cây h</td><td>${h}</td></tr><tr><td>Số mức</td><td>${h+1} (mức 0…${h})</td></tr><tr><td>Số lá</td><td>${lv}</td></tr><tr><td>Số nút nhánh</td><td>${n-lv}</td></tr><tr><td>Nút có đủ 2 con</td><td>${two}</td></tr><tr><td>Giá trị nhỏ nhất</td><td>${esc(ks[0]??'—')}</td></tr><tr><td>Giá trị lớn nhất</td><td>${esc(ks[ks.length-1]??'—')}</td></tr><tr><td>Cân bằng chiều cao</td><td>${bl?'Không — nút '+esc(bl.v)+' lệch '+Math.abs(ht(bl.l)-ht(bl.r)):'Có'}</td></tr><tr><td>Là BST</td><td>${isB?'Có':'Không'}</td></tr><tr><td>Giới hạn cây</td><td>${n}/${NMAX} nút · ${h+1}/${MAXLV} mức</td></tr></table><p>Loại: ${kinds.length?kinds.join(', '):'thường'}</p>`)}};
+   modal('Thông số cây',`<table><tr><td>Số nút n</td><td>${n}</td></tr><tr><td>Số cạnh (n − 1)</td><td>${n-1}</td></tr><tr><td>Chiều cao cây h</td><td>${h}</td></tr><tr><td>Số mức</td><td>${h+1} (mức 0…${h})</td></tr><tr><td>Số lá</td><td>${lv}</td></tr><tr><td>Số nút nhánh</td><td>${n-lv}</td></tr><tr><td>Nút có đủ 2 con</td><td>${two}</td></tr><tr><td>Giá trị nhỏ nhất</td><td>${esc(ks[0]??'—')}</td></tr><tr><td>Giá trị lớn nhất</td><td>${esc(ks[ks.length-1]??'—')}</td></tr><tr><td>Là BST</td><td>${isB?'Có':'Không'}</td></tr><tr><td>Giới hạn cây</td><td>${n}/${NMAX} nút · ${h+1}/${MAXLV} mức</td></tr></table><p>Loại: ${kinds.length?kinds.join(', '):'thường'}</p>`)}};
+// X.build=k=>{const N={rand:8+(Math.random()*5|0),deg:MAXLV,bal:rn([7,11,15]),let:8+(Math.random()*5|0)}[k],
+X.build=k=>{const N={rand:8+(Math.random()*5|0),deg:MAXLV,let:8+(Math.random()*5|0)}[k],
   V=(k=='let'?sh(['táo','chuối','cam','xoài','nho','dưa hấu','ổi','mận','lê','bưởi','dừa','mít','vải','nhãn','na','khế']):sh(Array.from({length:99},(_,i)=>i+1))).slice(0,N);let t=null;                       // N số ngẫu nhiên khác nhau, KHÔNG lấy từ cây hiện tại
-  if(k=='bal'){V.sort(cmp);const b=(l,h)=>{if(l>h)return null;const m=(l+h+1)>>1,n=mk(V[m]);n.l=b(l,m-1);n.r=b(m+1,h);return n};t=b(0,V.length-1)}
-  else if(k=='deg'){V.sort(cmp);if(Math.random()<.5)V.reverse();V.forEach(v=>t=bstInsert(t,v))}   // tăng dần → lệch phải, giảm dần → lệch trái
+  // if(k=='bal'){V.sort(cmp);const b=(l,h)=>{if(l>h)return null;const m=(l+h+1)>>1,n=mk(V[m]);n.l=b(l,m-1);n.r=b(m+1,h);return n};t=b(0,V.length-1)}
+  // else if(k=='deg'){V.sort(cmp);if(Math.random()<.5)V.reverse();V.forEach(v=>t=bstInsert(t,v))}   // tăng dần → lệch phải, giảm dần → lệch trái
+  if(k=='deg'){V.sort(cmp);if(Math.random()<.5)V.reverse();V.forEach(v=>t=bstInsert(t,v))}   // tăng dần → lệch phải, giảm dần → lệch trái
   else{V.sort(cmp);                                                              // cây ngẫu nhiên ĐẸP: chọn ngẫu nhiên hình dạng gọn (cao tối đa 3 cạnh, gốc luôn đủ 2 con), rồi gán số theo thứ tự giữa → vẫn là BST hợp lệ
     const inc=new Set([0,1,2]);
     while(inc.size<N){const c=[];for(let q=3;q<15;q++)if(!inc.has(q)&&inc.has((q-1)>>1))for(let j=0;j<(q<7?3:1);j++)c.push(q);inc.add(rn(c))}   // ưu tiên lấp đầy mức 2 trước mức 3
@@ -1230,11 +1243,13 @@ X.build=k=>{const N={rand:8+(Math.random()*5|0),deg:MAXLV,bal:rn([7,11,15]),let:
   root=t;S.grow=1;S.sel=null;clear();close();refresh();toast('Cây mới '+N+' nút, gốc = '+root.v)};
 const RB=(k,nm)=>()=>{if(!root){const b=H.snap();X.build(k);H.push(b);return}
   sure('Tạo '+nm,'Cây hiện tại sẽ được thay bằng một cây mới hoàn toàn (số ngẫu nhiên, không dựa vào cây đang có). Muốn quay lại: Tạo / chỉnh sửa cây → Khôi phục cây ban đầu (hoặc ↶ Hoàn tác).',()=>X.build(k),'Tạo')};
-X.rand=RB('rand','cây ngẫu nhiên');X.rndL=RB('let','cây chữ / từ ngẫu nhiên');X.deg=RB('deg','cây suy biến');X.bal=RB('bal','cây cân bằng');X.balInfo=()=>modal('⚖ Cây cân bằng là gì?',BALX,null,null,null,'Đóng');
+// X.rand=RB('rand','cây ngẫu nhiên');X.rndL=RB('let','cây chữ / từ ngẫu nhiên');X.deg=RB('deg','cây suy biến');X.bal=RB('bal','cây cân bằng');X.balInfo=()=>modal('⚖ Cây cân bằng là gì?',BALX,null,null,null,'Đóng');
+X.rand=RB('rand','cây ngẫu nhiên');X.rndL=RB('let','cây chữ / từ ngẫu nhiên');X.deg=RB('deg','cây suy biến');
 X.orig=()=>sure('Khôi phục cây ban đầu','Mọi thay đổi (thêm / xóa / sửa nút, vị trí đã kéo) sẽ mất, cây trở về lúc vừa quét.',()=>{if(!S.orig)return;root=clone(S.orig);S.grow=1;S.sel=null;clear();close();refresh()},'Khôi phục');
 $('#bSet').onclick=()=>modal('Cài đặt',`<label>Giao diện</label><select id="sth"><option value="dark" ${TH.m=='dark'?'selected':''}>Tối (mặc định)</option><option value="light" ${TH.m=='light'?'selected':''}>Sáng</option></select><label>Độ sáng hiệu ứng</label><input id="sb" type="range" min=".4" max="2" step=".1" value="${S.bright}"><label><input id="sn" type="checkbox" style="width:auto" ${S.snd?'checked':''}> Âm thanh tương tác</label><label><input id="sg" type="checkbox" style="width:auto" ${S.notes?'checked':''}> Hiện ghi chú hướng dẫn (bong bóng gợi ý)</label><button class="bt" data-x="help" style="margin-top:12px">? Trợ giúp: cách dùng và ý nghĩa màu nút</button>`);
 $('#bImg').onclick=()=>OP.img();
-const showHelp=()=>modal('Trợ giúp',`<button class="bt or" data-x="tour">↺ Xem lại hướng dẫn 3 bước</button><p><span class="hand">👆</span> Chạm một nút để xem thông tin. Thanh trên có <b>Lý thuyết</b> (9 mục có minh họa), <b>Khám phá</b> (xem, sửa cây và xem thuật toán từng bước kèm code), <b>Trò chơi</b>. Nút trên thanh trên đổi cách kéo 1 ngón: <b>⟳ Xoay cây</b> (kéo để xoay 3D) hoặc <b>✋ Kéo nút</b> (kéo từng nút; kéo chỗ trống để dời cả cây).<br>Hai ngón: chụm để thu/phóng, vặn để xoay cây.<br>📌 Cây tự cố định ngay khi bạn xác nhận quét đúng. Muốn quét cây khác, mở ✎ Sửa cây rồi chọn 🔍 Quét lại. Giữ lâu một nút bất kỳ để xem ghi chú tác dụng.</p><p><b style="color:#fab005">●</b> Nút gốc &nbsp;<b style="color:#4dabf7">●</b> Nút trong (nhánh) &nbsp;<b style="color:#40c057">●</b> Nút lá<br><b style="color:#ff6b35">●</b> Đang duyệt &nbsp;<b style="color:#ffd43b">●</b> Đã duyệt &nbsp;<b style="color:#fa5252">●</b> Không tìm thấy</p><p class="tm"><b>Thuật ngữ:</b> <b>Gốc</b> – nút trên cùng, không có cha · <b>Cha / con</b> – nút nối ngay phía trên / ngay phía dưới · <b>Lá</b> – nút không có con · <b>Độ sâu</b> của nút = số cạnh từ gốc xuống nút (gốc = 0) · <b>Chiều cao</b> của nút = số cạnh trên đường dài nhất từ nút xuống lá (lá = 0); chiều cao cây = chiều cao của gốc · <b>Cây cân bằng</b> – với mọi nút, chiều cao hai cây con chênh nhau không quá 1 (xem 📐 Đo thông số).</p><p class="tm"><b>Giá trị nút:</b> là số nguyên, <b>chữ cái hoặc từ</b> như táo, chuối (chữ luôn được đổi thành chữ thường; số nhỏ hơn chữ, chữ / từ so theo thứ tự bảng chữ cái). <b>BST không cho phép hai nút cùng giá trị</b>: thêm, sửa, nhập chuỗi hay quét ra giá trị trùng đều bị báo lỗi.</p><p class="tm"><b>Giới hạn:</b> tối đa 5 mức, 31 nút.</p>`);
+// const showHelp=()=>modal('Trợ giúp',`<button class="bt or" data-x="tour">↺ Xem lại hướng dẫn 3 bước</button><p><span class="hand">👆</span> Chạm một nút để xem thông tin. Thanh trên có <b>Lý thuyết</b> (9 mục có minh họa), <b>Khám phá</b> (xem, sửa cây và xem thuật toán từng bước kèm code), <b>Trò chơi</b>. Nút trên thanh trên đổi cách kéo 1 ngón: <b>⟳ Xoay cây</b> (kéo để xoay 3D) hoặc <b>✋ Kéo nút</b> (kéo từng nút; kéo chỗ trống để dời cả cây).<br>Hai ngón: chụm để thu/phóng, vặn để xoay cây.<br>📌 Cây tự cố định ngay khi bạn xác nhận quét đúng. Muốn quét cây khác, mở ✎ Sửa cây rồi chọn 🔍 Quét lại. Giữ lâu một nút bất kỳ để xem ghi chú tác dụng.</p><p><b style="color:#fab005">●</b> Nút gốc &nbsp;<b style="color:#4dabf7">●</b> Nút trong (nhánh) &nbsp;<b style="color:#40c057">●</b> Nút lá<br><b style="color:#ff6b35">●</b> Đang duyệt &nbsp;<b style="color:#ffd43b">●</b> Đã duyệt &nbsp;<b style="color:#fa5252">●</b> Không tìm thấy</p><p class="tm"><b>Thuật ngữ:</b> <b>Gốc</b> – nút trên cùng, không có cha · <b>Cha / con</b> – nút nối ngay phía trên / ngay phía dưới · <b>Lá</b> – nút không có con · <b>Độ sâu</b> của nút = số cạnh từ gốc xuống nút (gốc = 0) · <b>Chiều cao</b> của nút = số cạnh trên đường dài nhất từ nút xuống lá (lá = 0); chiều cao cây = chiều cao của gốc · <b>Cây cân bằng</b> – với mọi nút, chiều cao hai cây con chênh nhau không quá 1 (xem 📐 Đo thông số).</p><p class="tm"><b>Giá trị nút:</b> là số nguyên, <b>chữ cái hoặc từ</b> như táo, chuối (chữ luôn được đổi thành chữ thường; số nhỏ hơn chữ, chữ / từ so theo thứ tự bảng chữ cái). <b>BST không cho phép hai nút cùng giá trị</b>: thêm, sửa, nhập chuỗi hay quét ra giá trị trùng đều bị báo lỗi.</p><p class="tm"><b>Giới hạn:</b> tối đa 5 mức, 31 nút.</p>`);
+const showHelp=()=>modal('Trợ giúp',`<button class="bt or" data-x="tour">↺ Xem lại hướng dẫn 3 bước</button><p><span class="hand">👆</span> Chạm một nút để xem thông tin. Thanh trên có <b>Lý thuyết</b> (8 mục có minh họa), <b>Khám phá</b> (xem, sửa cây và xem thuật toán từng bước kèm code), <b>Trò chơi</b>. Nút trên thanh trên đổi cách kéo 1 ngón: <b>⟳ Xoay cây</b> (kéo để xoay 3D) hoặc <b>✋ Kéo nút</b> (kéo từng nút; kéo chỗ trống để dời cả cây).<br>Hai ngón: chụm để thu/phóng, vặn để xoay cây.<br>📌 Cây tự cố định ngay khi bạn xác nhận quét đúng. Muốn quét cây khác, mở ✎ Sửa cây rồi chọn 🔍 Quét lại. Giữ lâu một nút bất kỳ để xem ghi chú tác dụng.</p><p><b style="color:#fab005">●</b> Nút gốc &nbsp;<b style="color:#4dabf7">●</b> Nút trong (nhánh) &nbsp;<b style="color:#40c057">●</b> Nút lá<br><b style="color:#ff6b35">●</b> Đang duyệt &nbsp;<b style="color:#ffd43b">●</b> Đã duyệt &nbsp;<b style="color:#fa5252">●</b> Không tìm thấy</p><p class="tm"><b>Thuật ngữ:</b> <b>Gốc</b> – nút trên cùng, không có cha · <b>Cha / con</b> – nút nối ngay phía trên / ngay phía dưới · <b>Lá</b> – nút không có con · <b>Độ sâu</b> của nút = số cạnh từ gốc xuống nút (gốc = 0) · <b>Chiều cao</b> của nút = số cạnh trên đường dài nhất từ nút xuống lá (lá = 0); chiều cao cây = chiều cao của gốc.</p><p class="tm"><b>Giá trị nút:</b> là số nguyên, <b>chữ cái hoặc từ</b> như táo, chuối (chữ luôn được đổi thành chữ thường; số nhỏ hơn chữ, chữ / từ so theo thứ tự bảng chữ cái). <b>BST không cho phép hai nút cùng giá trị</b>: thêm, sửa, nhập chuỗi hay quét ra giá trị trùng đều bị báo lỗi.</p><p class="tm"><b>Giới hạn:</b> tối đa 5 mức, 31 nút.</p>`);
 X.help=()=>{close();showHelp()};
 // nút ⋯ trên màn hình hẹp: gom Cài đặt / Đo thông số
 $('#bMore').onclick=()=>{const nf=q=>$(q).classList.contains('nf');modal('Thêm',(nf('#bPre')&&!$('#bPre').hidden?'<button class="bt" data-x="mPre">🌳 Cây có sẵn</button>':'')+(nf('#bImg')&&!$('#bImg').hidden?'<button class="bt" data-x="mImg">💾 Lưu ảnh cây</button>':'')+(nf('#bSet')?'<button class="bt" data-x="mSet">⚙ Cài đặt</button>':'')+(nf('#bAna')&&S.mode=='kham'&&root?'<button class="bt" data-x="mAna">📐 Đo thông số</button>':''))};
@@ -1243,7 +1258,8 @@ document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>OP[b.dataset.op]
 $('#bAna').onclick=OP.ana;
 const MVL={rot:['⟳','Xoay cây'],node:['✋','Kéo nút']},MVT={rot:'⟳ Xoay cây: kéo 1 ngón để xoay 3D · 2 ngón để thu/phóng',node:'✋ Kéo nút: kéo từng nút · kéo chỗ trống để dời cả cây'};
 $('#bMv').onclick=()=>{S.dm=S.dm=='rot'?'node':'rot';S.mv=S.dm=='rot'?'orbit':'pan';toast(S.mode=='choi'&&S.dm=='node'?'✋ Dời cây: kéo 1 ngón để dời cả cây · 2 ngón để thu/phóng':MVT[S.dm]);ui()};
-const MDESC={kham:'Xem thông số & thông tin nút · thêm / xóa / sửa nút · nhập cây · mở ☰ Chức năng để xem từng bước duyệt, tìm kiếm, cân bằng AVL, sắp xếp kèm mã',choi:'Trắc nghiệm sinh từ cây · đoán nút tiếp theo · sửa cây lỗi · duyệt · săn nút · tìm khóa'};
+// const MDESC={kham:'Xem thông số & thông tin nút · thêm / xóa / sửa nút · nhập cây · mở ☰ Chức năng để xem từng bước duyệt, tìm kiếm, cân bằng AVL, sắp xếp kèm mã',choi:'Trắc nghiệm sinh từ cây · đoán nút tiếp theo · sửa cây lỗi · duyệt · săn nút · tìm khóa'};
+const MDESC={kham:'Xem thông số & thông tin nút · thêm / xóa / sửa nút · nhập cây · mở ☰ Chức năng để xem từng bước duyệt, tìm kiếm kèm mã',choi:'Trắc nghiệm sinh từ cây · đoán nút tiếp theo · sửa cây lỗi · duyệt · săn nút · tìm khóa'};
 const setMode=m=>{if(m==S.mode&&!GM.on)return;
   if(GM.on)gAbort();   // đang chơi mà đổi chế độ → thoát game
   S.mode=m;if(m=='choi'){S.dm='rot';S.mv='orbit'}                                  // chế độ chơi chỉ chạm nút, không kéo nút
@@ -1453,37 +1469,37 @@ const theoryLessons = [
       "Chèn dãy 8, 4, 12, 2, 6, 10, 14 vào cây rỗng để tạo cây trong hình.",
       "Duyệt giữa thu được 2, 4, 6, 8, 10, 12, 14. Duyệt ngược thu được 14, 12, 10, 8, 6, 4, 2."
     ]
-  ],
-  [
-    "Cây cân bằng",
-    "Tại mọi nút, chiều cao hai cây con chênh nhau nhiều nhất 1.",
-    [
-      [
-        "Cách kiểm tra",
-        "So chiều cao nhánh trái và nhánh phải tại từng nút. Chỉ cần một nút lệch từ 2 mức trở lên thì cây mất cân bằng."
-      ],
-      [
-        "Hệ số cân bằng",
-        "Lấy chiều cao cây con trái trừ chiều cao cây con phải. Kết quả phải là −1, 0 hoặc 1 tại mọi nút."
-      ],
-      [
-        "BST cân bằng",
-        "Với n nút, chiều cao tăng theo log₂ n. Tìm kiếm, chèn và xóa trên BST được duy trì cân bằng có độ phức tạp O(log n)."
-      ],
-      [
-        "BST suy biến",
-        "Các nút nối thành một chuỗi. Với n nút, cây cao n − 1 nên tìm kiếm, chèn và xóa có thể mất O(n) trong trường hợp xấu nhất."
-      ],
-      [
-        "Quy ước đo",
-        "Gốc có độ sâu 0. Lá có chiều cao 0. Chiều cao cây bằng số cạnh trên đường dài nhất từ gốc đến lá, cũng là độ sâu lớn nhất."
-      ]
-    ],
-    [
-      "Tại gốc 8, hai cây con đều cao 1. Tại 4 và 12, các con đều là lá. Cây cân bằng ở mọi nút.",
-      "Giả sử bỏ cả hai lá 10 và 14. Hai phía của gốc lúc này lệch 1 mức nên cây vẫn cân bằng. Nếu bỏ tiếp 12, chúng lệch 2 mức và cây mất cân bằng."
-    ]
   ]
+  // ,[
+  //   "Cây cân bằng",
+  //   "Tại mọi nút, chiều cao hai cây con chênh nhau nhiều nhất 1.",
+  //   [
+  //     [
+  //       "Cách kiểm tra",
+  //       "So chiều cao nhánh trái và nhánh phải tại từng nút. Chỉ cần một nút lệch từ 2 mức trở lên thì cây mất cân bằng."
+  //     ],
+  //     [
+  //       "Hệ số cân bằng",
+  //       "Lấy chiều cao cây con trái trừ chiều cao cây con phải. Kết quả phải là −1, 0 hoặc 1 tại mọi nút."
+  //     ],
+  //     [
+  //       "BST cân bằng",
+  //       "Với n nút, chiều cao tăng theo log₂ n. Tìm kiếm, chèn và xóa trên BST được duy trì cân bằng có độ phức tạp O(log n)."
+  //     ],
+  //     [
+  //       "BST suy biến",
+  //       "Các nút nối thành một chuỗi. Với n nút, cây cao n − 1 nên tìm kiếm, chèn và xóa có thể mất O(n) trong trường hợp xấu nhất."
+  //     ],
+  //     [
+  //       "Quy ước đo",
+  //       "Gốc có độ sâu 0. Lá có chiều cao 0. Chiều cao cây bằng số cạnh trên đường dài nhất từ gốc đến lá, cũng là độ sâu lớn nhất."
+  //     ]
+  //   ],
+  //   [
+  //     "Tại gốc 8, hai cây con đều cao 1. Tại 4 và 12, các con đều là lá. Cây cân bằng ở mọi nút.",
+  //     "Giả sử bỏ cả hai lá 10 và 14. Hai phía của gốc lúc này lệch 1 mức nên cây vẫn cân bằng. Nếu bỏ tiếp 12, chúng lệch 2 mức và cây mất cân bằng."
+  //   ]
+  // ]
 ];
 function theoryDiagram() {
   const levels = [[8,160,23],[4,82,75],[12,238,75],[2,42,131],[6,122,131],[10,198,131],[14,278,131]];
@@ -1573,14 +1589,17 @@ function ui(){H.ui();qWatch();
   {const _m=S.mode=='choi'&&S.dm=='node'?['✋','Dời cây']:MVL[S.dm];$('#bMv').innerHTML=_m[0]+'<span class="tx"> '+_m[1]+'</span>'};$('#bMv').className=S.dm=='node'?'or':'gr';
   $('#vw').value=S.view;document.querySelectorAll('[data-mode]').forEach(b=>b.className=b.dataset.mode==S.mode?'or':'');
   const MO=MODES[S.mode].ops.split(' '),md=S.mode;document.querySelectorAll('[data-op]').forEach(x=>{x.hidden=!MO.includes(x.dataset.op)});$('#bAna').hidden=!MO.includes('ana');$('#bImg').hidden=!MO.includes('img');$('#bPre').hidden=md=='choi';
-  $('#trav').hidden=md=='choi'||!(S.steps.length>0||(AL.on&&AL.vals));      // thanh phát mô phỏng: chỉ hiện khi đã chọn một chức năng chạy từng bước
+  // $('#trav').hidden=md=='choi'||!(S.steps.length>0||(AL.on&&AL.vals));      // thanh phát mô phỏng: chỉ hiện khi đã chọn một chức năng chạy từng bước
+  $('#trav').hidden=md=='choi'||!(S.steps.length>0);      // thanh phát mô phỏng: chỉ hiện khi đã chọn một chức năng chạy từng bước
   $('#info').hidden=md!='kham';                                         // thông tin nút: chỉ Khám phá
   $('#vw').hidden=md=='choi';$('#bMv').hidden=false;               // đổi cách hiển thị / cách kéo: Khám phá + Duyệt cây
   $('#mdesc').textContent=MDESC[md];
   const tg=$('#tg');tg.innerHTML=$('#tools').classList.contains('cl')?'🧰 ▸':'▾ Thu gọn';tg.title=$('#tools').classList.contains('cl')?'Mở rộng thanh công cụ':'Thu gọn thanh công cụ';
-  const ks=AL.on?AL.K:KS;if(!ks.some(k=>k[0]==S.kind))S.kind=AL.on?ks[0][0]:'in';
+  // const ks=AL.on?AL.K:KS;if(!ks.some(k=>k[0]==S.kind))S.kind=AL.on?ks[0][0]:'in';
+  const ks=KS;if(!ks.some(k=>k[0]==S.kind))S.kind='in';
   const th=ks.map(k=>`<option value="${k[0]}" ${k[0]==S.kind?'selected':''}>${k[1]}</option>`).join('');if(ui.th!==th){ui.th=th;$('#tk').innerHTML=th}
-  $('#tt').textContent=st&&st.t=='path'?'ĐƯỜNG ĐI':'MÔ PHỎNG';$('#bPlay').textContent=S.run?'⏸':'▶';$('#bPlay').title=S.run?'Tạm dừng':'Tự chạy lần lượt các bước';{const av=typeof avAct=='function'&&avAct();$('#tk').style.display=av?'none':'';$('#out').style.display=av?'none':''}
+  // $('#tt').textContent=st&&st.t=='path'?'ĐƯỜNG ĐI':'MÔ PHỎNG';$('#bPlay').textContent=S.run?'⏸':'▶';$('#bPlay').title=S.run?'Tạm dừng':'Tự chạy lần lượt các bước';{const av=typeof avAct=='function'&&avAct();$('#tk').style.display=av?'none':'';$('#out').style.display=av?'none':''}
+  $('#tt').textContent=st&&st.t=='path'?'ĐƯỜNG ĐI':'MÔ PHỎNG';$('#bPlay').textContent=S.run?'⏸':'▶';$('#bPlay').title=S.run?'Tạm dừng':'Tự chạy lần lượt các bước';$('#tk').style.display='';$('#out').style.display='';
   const ids=st?st.out:[];$('#out').innerHTML=ids.map((id,j)=>`<span class="${st.cur==id&&j==ids.length-1?'cu':''}">${esc(trunc(disp(byId(id))))}</span>`).join('')||'<small style="opacity:.6;font-weight:400">Kết quả sẽ hiện ở đây</small>';
   $('#nt').textContent=st?st.note:'';
   const n=byId(S.sel);let h='<h4>THÔNG TIN NÚT</h4>';
@@ -1590,7 +1609,7 @@ function ui(){H.ui();qWatch();
     h+=`<div class="nbadge ${role[1]}"><b>${esc(n.v)}</b><span>${role[0]}</span></div>
 <div class="ngrid"><div><small>Cha</small><b>${v(p)}</b></div><div><small>Con trái</small><b>${v(n.l)}</b></div><div><small>Con phải</small><b>${v(n.r)}</b></div>
 <div><small>Độ sâu</small><b>${depth(n)}</b></div><div><small>Chiều cao</small><b>${hE(n)}</b></div><div><small>Bậc</small><b>${(n.l?1:0)+(n.r?1:0)}</b></div></div>
-<div class="npath">Đường từ gốc: ${pathTo(n).map(id=>esc(disp(byId(id)))).join(' → ')}</div>${(()=>{const sm=inord().filter(z=>z.v==n.v).length;return sm>1?'<div class="npath">⚠ Có '+sm+' nút cùng khóa '+esc(n.v)+' — BST không cho phép khóa trùng</div>':''})()}<div class="npath">⚖ Hệ số cân bằng: ${ht(n.l)-ht(n.r)} → ${Math.abs(ht(n.l)-ht(n.r))<=1?'cân bằng':'mất cân bằng'}</div>
+<div class="npath">Đường từ gốc: ${pathTo(n).map(id=>esc(disp(byId(id)))).join(' → ')}</div>${(()=>{const sm=inord().filter(z=>z.v==n.v).length;return sm>1?'<div class="npath">⚠ Có '+sm+' nút cùng khóa '+esc(n.v)+' — BST không cho phép khóa trùng</div>':''})()}
 <small class="nhelp">Độ sâu = số cạnh từ gốc xuống nút (gốc = 0). Chiều cao = số cạnh từ nút xuống lá xa nhất (lá = 0). Bậc = số con. Mảng: k=${k} → con ở ${2*k+1}, ${2*k+2}.</small>`}
   $('#info').innerHTML=h;drawCode();tour();try{a11y()}catch(e){}
   fitTop();
@@ -1731,11 +1750,11 @@ const insB=(t,v)=>{if(!t)return{v,l:null,r:null};let c=t;for(;;){const k=cmp(v,c
 const delB=(t,v)=>{if(!t)return null;if(cmp(v,t.v)<0)t.l=delB(t.l,v);else if(cmp(v,t.v)>0)t.r=delB(t.r,v);else{if(!t.l)return t.r;if(!t.r)return t.l;let m=t.r;while(m.l)m=m.l;t.v=m.v;t.r=delB(t.r,m.v)}return t};
 const dist=a=>{const o=[];for(let t=0;t<10&&o.length<5;t++){const b=[...a],i=Math.random()*(b.length-1)|0;[b[i],b[i+1]]=[b[i+1],b[i]];const s=jn(b);if(s!=jn(a)&&!o.includes(s))o.push(s)}return o};
 
-// ---- sinh cây ngẫu nhiên theo loại: nor (thường) · bst · bal (cân bằng) · left · right · khuyet ----
+// ---- sinh cây ngẫu nhiên theo loại: nor (thường) · bst · left · right · khuyet ----
 function genTree(type,n){const ns=[],D=new Map(),r=mk(0);ns.push(r);D.set(r,0);
   const add=(p,s)=>{const x=mk(0);p[s]=x;ns.push(x);D.set(x,D.get(p)+1)};
   for(let i=1;i<n;i++){
-    if(type=='bal'){add(ns[(i-1)>>1],i%2?'l':'r');continue}
+    // if(type=='bal'){add(ns[(i-1)>>1],i%2?'l':'r');continue}
     let fr=[];ns.forEach(x=>{!x.l&&fr.push([x,'l']);!x.r&&fr.push([x,'r'])});
     const last=ns[ns.length-1];let pk;
     if(type=='left'||type=='right'){const s=type=='left'?'l':'r',o=s=='l'?'r':'l';pk=!last[s]&&Math.random()<.78?[last,s]:rn(fr.filter(f=>f[1]==s&&Math.random()<.8).concat(fr))}
@@ -1745,7 +1764,8 @@ function genTree(type,n){const ns=[],D=new Map(),r=mk(0);ns.push(r);D.set(r,0);
   const vs=sh([...Array(40)].map((_,i)=>i+1)).slice(0,n);
   if(type=='nor')ns.forEach((x,i)=>x.v=vs[i]);else{vs.sort((a,b)=>a-b);let i=0;(function f(x){if(!x)return;f(x.l);x.v=vs[i++];f(x.r)})(r)}
   return r}
-const LV={1:{n:[5,7],t:['bal','bst','nor']},2:{n:[8,12],t:['nor','bst','khuyet']},3:{n:[9,13],t:['left','right','khuyet']}};
+// const LV={1:{n:[5,7],t:['bal','bst','nor']},2:{n:[8,12],t:['nor','bst','khuyet']},3:{n:[9,13],t:['left','right','khuyet']}};
+const LV={1:{n:[5,7],t:['bst','nor']},2:{n:[8,12],t:['nor','bst','khuyet']},3:{n:[9,13],t:['left','right','khuyet']}};
 function cfgTree(c){const L=LV[c.lv],t=c.type&&c.type!='auto'?c.type:rn((L||LV[2]).t),n=L?L.n[0]+(Math.random()*(L.n[1]-L.n[0]+1)|0):c.n;return genTree(t,n)}
 function setTree(t){root=t;S.sel=null;S.grow=1;clear();refresh()}
 
@@ -1791,7 +1811,7 @@ G2.push(
  ['pt',2,()=>{const ids=sq(root,'lvl').slice(0,6).map(n=>n.id),wl=wk().m;return{k:'ord',tp:'pt',lv:2,t:'Sắp xếp các nút theo <b>mức tăng dần</b> (mức 0 trước, cùng mức thì từ trái sang phải):',items:sh(ids.map(id=>({id,v:dv(id)}))),ans:ids,got:[],why:'Theo mức: '+ids.map(id=>dv(id)+' (mức '+wl[id].d+')').join(', ')+'.',hint:HT.pt,run:()=>show(ids,'Theo mức')}}]
 );
 // ---- câu hỏi bổ sung: tăng độ đa dạng, vẫn sinh từ chính cây đang hiển thị ----
-const qBv=n=>!n?null:(Math.abs(ht(n.l)-ht(n.r))>1?n:qBv(n.l)||qBv(n.r));
+// const qBv=n=>!n?null:(Math.abs(ht(n.l)-ht(n.r))>1?n:qBv(n.l)||qBv(n.r));
 G2.push(
  ['cau',1,()=>{const e=rnE(ND().filter(e=>e.p));if(!e)return null;const p=e.p.n,isL=p.l===e.n,side=Math.random()<.5?'trái':'phải',yes=(side=='trái')==isL;
    return Qb('cau',1,'Nút '+e.n.v+' có phải là con '+side+' của nút '+p.v+' không?',yes,'Nút '+e.n.v+' là con '+(isL?'trái':'phải')+' của nút '+p.v+'.',{hint:'Nhìn nhánh nối từ nút '+p.v+' xuống nút '+e.n.v+': nằm bên trái hay bên phải?',hl:[e.n.id],run:()=>show([p.id,e.n.id],'Cha → con')})}],
@@ -1803,8 +1823,8 @@ G2.push(
    return Qm('pt',1,'Cây con có gốc là nút '+e.n.v+' gồm bao nhiêu nút (tính cả nút '+e.n.v+')?',c,[c+1,c+2,c-1,ND().length,c+3],'Cây con gốc '+e.n.v+' gồm các nút: '+sb.map(n=>n.v).join(', ')+'.',{hint:'Đếm nút '+e.n.v+' và mọi nút nằm dưới nó.',hl:[e.n.id],run:()=>show(ids,'Cây con gốc '+e.n.v)})}],
  ['pt',2,()=>{const e=rnE(ND()),h=hE(e.n);
    return Qm('pt',2,'Chiều cao của nút '+e.n.v+' (đo từ nút đó xuống lá xa nhất) là bao nhiêu?',h,[h+1,h+2,h-1,hE(root),h+3],'Từ '+e.n.v+' xuống lá xa nhất qua '+h+' cạnh'+(h?'.':' (nút lá có chiều cao 0).'),{hint:HT.pt,hl:[e.n.id],run:()=>show(sq(e.n,'pre').map(n=>n.id),'Cây con gốc '+e.n.v)})}],
- ['pt',3,()=>{const b=qBv(root);
-   return Qb('pt',3,'Cây này có cân bằng về chiều cao không (mọi nút có hai cây con lệch nhau tối đa 1)?',!b,b?'Nút '+b.v+' có hai cây con chênh nhau '+Math.abs(ht(b.l)-ht(b.r))+' mức nên cây không cân bằng.':'Mọi nút đều có hai cây con lệch chiều cao không quá 1 → cây cân bằng.',{hint:'Với mỗi nút, so chiều cao cây con trái và cây con phải.',hl:b?[b.id]:null,run:()=>b&&show([b.id],'Nút mất cân bằng')})}],
+ // ['pt',3,()=>{const b=qBv(root);
+ //   return Qb('pt',3,'Cây này có cân bằng về chiều cao không (mọi nút có hai cây con lệch nhau tối đa 1)?',!b,b?'Nút '+b.v+' có hai cây con chênh nhau '+Math.abs(ht(b.l)-ht(b.r))+' mức nên cây không cân bằng.':'Mọi nút đều có hai cây con lệch chiều cao không quá 1 → cây cân bằng.',{hint:'Với mỗi nút, so chiều cao cây con trái và cây con phải.',hl:b?[b.id]:null,run:()=>b&&show([b.id],'Nút mất cân bằng')})}],
  ['dut',2,()=>{const k=kk(),a=sq(root,k);if(a.length<4)return null;const x=rnE(a),i=a.indexOf(x);
    return Qm('dut',2,'Theo '+NAM[k]+', nút '+x.v+' được thăm ở vị trí thứ mấy?',i+1,[i+2,i+3,i+4,i-1,a.length].concat(i>0?[i]:[]),NAM[k]+': '+jn(a.map(n=>n.v))+'. Nút '+x.v+' đứng thứ '+(i+1)+'.',{hint:NAM[k]+': '+RU[k]+'. Hãy đếm lần lượt các nút được thăm.',hl:[x.id],run:runK(k,a.map(n=>n.id))})}],
  ['dut',1,()=>{const k=kk(),a=sq(root,k);if(a.length<3)return null;const fst=Math.random()<.5,x=fst?a[0]:a[a.length-1];
@@ -1985,7 +2005,8 @@ function hub(){chAbort();const c=QX.cfg,op=(a,v)=>a.map(([k,t])=>'<option value=
   '<details class="gm-cfg" data-k="cfg"'+(HUBO.cfg?' open':'')+'><summary><span>Tùy chỉnh đề & nguồn cây</span></summary><div class="gm-cfg-bd">'+
     '<label>Nguồn cây</label><select id="cf_s">'+op([['cur','Cây hiện tại (đang quét / chỉnh sửa)'],['rnd','Cây ngẫu nhiên']],c.src)+'</select>'+
     '<label style="margin:8px 0 2px"><input type="checkbox" id="cf_f"'+(c.link?' checked':'')+' style="width:auto"> Bám theo nút đang chọn & phép duyệt vừa xem</label>'+
-    '<label>Loại cây ngẫu nhiên</label><select id="cf_t">'+op([['auto','Tự động theo cấp độ'],['nor','Nhị phân thường'],['bst','Cây tìm kiếm nhị phân (BST)'],['bal','Cây cân bằng'],['left','Cây lệch trái'],['right','Cây lệch phải'],['khuyet','Cây khuyết']],c.type)+'</select>'+
+    // '<label>Loại cây ngẫu nhiên</label><select id="cf_t">'+op([['auto','Tự động theo cấp độ'],['nor','Nhị phân thường'],['bst','Cây tìm kiếm nhị phân (BST)'],['bal','Cây cân bằng'],['left','Cây lệch trái'],['right','Cây lệch phải'],['khuyet','Cây khuyết']],c.type)+'</select>'+
+    '<label>Loại cây ngẫu nhiên</label><select id="cf_t">'+op([['auto','Tự động theo cấp độ'],['nor','Nhị phân thường'],['bst','Cây tìm kiếm nhị phân (BST)'],['left','Cây lệch trái'],['right','Cây lệch phải'],['khuyet','Cây khuyết']],c.type)+'</select>'+
     '<label>Cấp độ chi tiết</label><select id="cf_l">'+op([[1,'1 – Dễ (5–7 nút)'],[2,'2 – Trung bình (8–12 nút)'],[3,'3 – Khó (cây lệch / khuyết)'],[0,'Tùy chỉnh']],c.lv)+'</select>'+
     '<label>Số nút khi tùy chỉnh (3–15)</label><input id="cf_n" type="number" min="3" max="15" value="'+c.n+'">'+
     '<label>Số câu mỗi đề</label><select id="cf_c">'+op([[5,'5 câu'],[10,'10 câu'],[15,'15 câu'],[20,'20 câu']],c.cnt)+'</select>'+
@@ -2188,347 +2209,347 @@ function gEnd(msg,win){if(!GM.on)return;clearInterval(GM.tm);const d=dfi(),was=G
 $('#gm').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;if(g=='quit')gEnd('Đã thoát');else if(g=='hint')gHint();else if(GM.on)gLose('Bỏ qua')});
 </script>
 <script>
-/* ===== avl.js — LÕI: nhận biết mất cân bằng · giải thích nguyên nhân · kế hoạch quay cây (thuật ngữ & ký hiệu theo slide 06-BinaryTree) ===== */
-const AVL=(function(){
-const Hh=n=>n?1+Math.max(Hh(n.l),Hh(n.r)):0;                 // chiều cao nhánh (đếm node trên đường dài nhất; nhánh rỗng = 0)
-const BF=n=>Hh(n.l)-Hh(n.r);                                  // chiều cao nhánh trái − chiều cao nhánh phải
-const SYM=b=>b>=2?'//':b==1?'/':b==0?'-':b==-1?'\\':'\\\\';   // ký hiệu như slide: '-' cân bằng · '/' trái cao hơn · '\' phải cao hơn · '//' '\\' mất cân bằng
-const CL=n=>n&&Object.assign({},n,{l:CL(n.l),r:CL(n.r)});
-const STRIP=n=>{if(n){delete n.P0;delete n.P;STRIP(n.l);STRIP(n.r)}return n};
-const post=(n,a=[])=>{if(n){post(n.l,a);post(n.r,a);a.push(n)}return a};
-const ino=(n,a=[])=>{if(n){ino(n.l,a);a.push(n);ino(n.r,a)}return a};
-const prv=(n,a=[])=>{if(n){a.push(n);prv(n.l,a);prv(n.r,a)}return a};
-const byId=(t,id)=>ino(t).find(n=>n.id==id)||null;
-const parentOf=(t,n)=>{if(!t||t===n)return null;if(t.l===n||t.r===n)return t;return parentOf(t.l,n)||parentOf(t.r,n)};
-const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const sg=b=>b>0?'+'+b:b<0?'−'+(-b):'0';
-const b_=n=>'<b>'+E(n.v)+'</b>';
-const sy=n=>'<b class="sy">'+E(SYM(BF(n)))+'</b>';
-const code=s=>'<pre class="avcode">'+E(s)+'</pre>';
-// Tên hiển thị theo slide: LL/RR/LR/RL chỉ là viết tắt trong ngoặc
-const TN={RR:'Mất cân bằng bên phải → quay đơn trái (rotate left)',LL:'Mất cân bằng bên trái → quay đơn phải (rotate right)',
-          RL:'Mất cân bằng bên phải, right_tree lệch trái → quay kép trái (double rotation left)',LR:'Mất cân bằng bên trái, left_tree lệch phải → quay kép phải (double rotation right)'};
-const TS={RR:'quay đơn trái',LL:'quay đơn phải',RL:'quay kép trái',LR:'quay kép phải'};
-const C={bad:'#fa5252',bad2:'#ff8787',y:'#ff922b',x:'#ffd43b',top:'#94d82d',mid:'#22b8cf'};
-
-// Mã giả đúng như slide "Cân bằng cây AVL – Quay đơn / Quay kép" (bên trái là bản đối xứng)
-const CODE={
- RR:`Binary_node<Record> *right_tree = root->right;
-root->right = right_tree->left;
-right_tree->left = root;
-root = right_tree;`,
- LL:`Binary_node<Record> *left_tree = root->left;
-root->left = left_tree->right;
-left_tree->right = root;
-root = left_tree;`,
- RL:`Binary_node<Record> *right_tree = root->right;
-Binary_node<Record> *sub_tree = right_tree->left;
-root->right = sub_tree->left;
-right_tree->left = sub_tree->right;
-sub_tree->left = root;
-sub_tree->right = right_tree;
-root = sub_tree;
-
-Hoặc:
-rotate_right(right_tree);
-rotate_left(root);`,
- LR:`Binary_node<Record> *left_tree = root->left;
-Binary_node<Record> *sub_tree = left_tree->right;
-root->left = sub_tree->right;
-left_tree->right = sub_tree->left;
-sub_tree->right = root;
-sub_tree->left = left_tree;
-root = sub_tree;
-
-Hoặc:
-rotate_left(left_tree);
-rotate_right(root);`};
-
-// ---- Phân loại một node: null nếu chênh ≤ 1, ngược lại {z,y,x,b,by,type,left} ----
-function classify(z){const b=BF(z);if(Math.abs(b)<2)return null;
-  const left=b>0,y=left?z.l:z.r,by=BF(y);let type,x;
-  if(left){if(by>=0){type='LL';x=y.l}else{type='LR';x=y.r}}
-  else{if(by<=0){type='RR';x=y.r}else{type='RL';x=y.l}}
-  return{z,y,x,b,by,type,left}}
-const scan=t=>post(t).map(classify).filter(Boolean);        // hậu tự: node THẤP nhất đứng trước
-
-const RULES=`<table class="avt"><tr><td><b>Mất cân bằng</b></td><td><b>Node con nặng</b></td><td><b>Cách chữa (như slide)</b></td></tr>
-<tr><td>Bên phải <b class="sy">\\\\</b></td><td>right_tree là <b class="sy">\\</b> (hoặc <b class="sy">-</b>)</td><td><b>Quay đơn trái</b> (rotate left) tại root</td></tr>
-<tr><td>Bên phải <b class="sy">\\\\</b></td><td>right_tree là <b class="sy">/</b></td><td><b>Quay kép trái</b>: rotate_right(right_tree) rồi rotate_left(root)</td></tr>
-<tr><td>Bên trái <b class="sy">//</b></td><td>left_tree là <b class="sy">/</b> (hoặc <b class="sy">-</b>)</td><td><b>Quay đơn phải</b> (rotate right) tại root</td></tr>
-<tr><td>Bên trái <b class="sy">//</b></td><td>left_tree là <b class="sy">\\</b></td><td><b>Quay kép phải</b>: rotate_left(left_tree) rồi rotate_right(root)</td></tr></table>`;
-
-// ---- Một phép quay trên cây t (sửa trực tiếp), trả về gốc mới ----
-function rotate(t,z,dir){const p=parentOf(t,z);let y;
-  if(dir=='R'){y=z.l;z.l=y.r;y.r=z}else{y=z.r;z.r=y.l;y.l=z}
-  if(!p)return y;if(p.l===z)p.l=y;else p.r=y;return t}
-
-const info=t=>({n:ino(t).length,h:Hh(t)});
-function badList(t){return scan(t).map(c=>`node <b>${E(c.z.v)}</b> (<b class="sy">${SYM(c.b)}</b>)`).join(', ')}
-
-// ---- Mã giả / Python / C++ (đúng cách trong slide) — ba bản CÙNG số dòng để khung code sáng đúng dòng ----
-const CODE_AVL={
- gia:['CânBằngAVL(gốc)',
-  '  Lặp lại cho đến khi không còn node mất cân bằng',
-  '    z ← node mất cân bằng THẤP nhất (hai nhánh chênh > 1)',
-  '    Nếu nhánh trái của z cao hơn  (ký hiệu //)',
-  '      y ← con trái của z',
-  '      Nếu y lệch phải (ký hiệu \\):  quay y sang trái',
-  '        quay_trái(y)            ← quay kép phải',
-  '      quay_phải(z)',
-  '    Ngược lại  (nhánh phải cao hơn, ký hiệu \\\\)',
-  '      y ← con phải của z',
-  '      Nếu y lệch trái (ký hiệu /):  quay y sang phải',
-  '        quay_phải(y)            ← quay kép trái',
-  '      quay_trái(z)',
-  'quay_trái(root)   (quay đơn trái)',
-  '  right_tree ← root.phải',
-  '  root.phải ← right_tree.trái',
-  '  right_tree.trái ← root',
-  '  root ← right_tree',
-  'quay_phải(root)   (quay đơn phải)',
-  '  left_tree ← root.trái',
-  '  root.trái ← left_tree.phải',
-  '  left_tree.phải ← root',
-  '  root ← left_tree'],
- py:['def can_bang_avl(root):',
-  '    while (z := lowest_unbalanced(root)) is not None:',
-  '        # z = node mất cân bằng thấp nhất (hai nhánh chênh > 1)',
-  '        if h(z.left) > h(z.right):    # lệch trái  //',
-  '            y = z.left',
-  '            if h(y.right) > h(y.left):    # y lệch phải \\',
-  '                z.left = rotate_left(y)   # quay kép phải',
-  '            root = replace(root, z, rotate_right(z))',
-  '        else:                         # lệch phải  \\\\',
-  '            y = z.right',
-  '            if h(y.left) > h(y.right):    # y lệch trái /',
-  '                z.right = rotate_right(y) # quay kép trái',
-  '            root = replace(root, z, rotate_left(z))',
-  'def rotate_left(root):',
-  '    right_tree = root.right',
-  '    root.right = right_tree.left',
-  '    right_tree.left = root',
-  '    return right_tree',
-  'def rotate_right(root):',
-  '    left_tree = root.left',
-  '    root.left = left_tree.right',
-  '    left_tree.right = root',
-  '    return left_tree'],
- cpp:['void canBangAVL(Binary_node<Record> *&root) {',
-  '  while (true) {',
-  '    Binary_node<Record> *z = lowestUnbalanced(root); if (z == NULL) break;',
-  '    if (height(z->left) > height(z->right)) {         // lệch trái  //',
-  '      Binary_node<Record> *y = z->left;',
-  '      if (height(y->right) > height(y->left)) {       // y lệch phải \\',
-  '        rotate_left(z->left);                         // quay kép phải',
-  '      } rotate_right(z);',
-  '    } else {                                          // lệch phải  \\\\',
-  '      Binary_node<Record> *y = z->right;',
-  '      if (height(y->left) > height(y->right)) {       // y lệch trái /',
-  '        rotate_right(z->right);                       // quay kép trái',
-  '      } rotate_left(z); } } }',
-  'void rotate_left(Binary_node<Record> *&root) {',
-  '  Binary_node<Record> *right_tree = root->right;',
-  '  root->right = right_tree->left;',
-  '  right_tree->left = root;',
-  '  root = right_tree; }',
-  'void rotate_right(Binary_node<Record> *&root) {',
-  '  Binary_node<Record> *left_tree = root->left;',
-  '  root->left = left_tree->right;',
-  '  left_tree->right = root;',
-  '  root = left_tree; }']};
-const LROT={L:[13,14,15,16,17],R:[18,19,20,21,22]};     // các dòng thân hàm quay (sáng cùng dòng gọi)
-
-// ---- Kế hoạch cân bằng: dãy bước (ghi chú ngắn, dòng code, màu nhấn, ảnh chụp cây) ----
-function plan(t0){
-  let t=STRIP(CL(t0));const steps=[],snap=()=>CL(t),i0=info(t),bad0=scan(t);let rots=0,rounds=0;
-  const colBad=c=>{const m={};m[c.z.id]=C.bad;if(c.y)m[c.y.id]=C.y;return m};   // chỉ 2 màu: node lệch (đỏ) + nhánh nặng (cam)
-  const nm=n=>String(n.v);
-  steps.push({t:'avl',kind:'overview',l:0,note:bad0.length?'⚠ Cây chưa cân bằng — lệch ở '+bad0.length+' node (màu đỏ): '+bad0.slice(0,5).map(c=>nm(c.z)).join(', ')+(bad0.length>5?'…':'')+'. Bấm ▶ để chạy.':'Cây đã cân bằng — không cần quay.',
-    tr:snap(),cur:null,out:[],col:Object.fromEntries(bad0.map(c=>[c.z.id,C.bad]))});
-  if(!bad0.length)return{steps,final:snap(),rots:0,rounds:0,before:i0,after:i0,ok:true};
-  for(let guard=0;guard<400;guard++){
-    const c=scan(t)[0];if(!c)break;
-    const z=byId(t,c.z.id),cc=classify(z),dbl=cc.type=='LR'||cc.type=='RL',left=cc.left;rounds++;
-    const how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'}[cc.type],hv=Hh(left?z.l:z.r),hl=Hh(left?z.r:z.l);
-    const cname={LL:'LL (Left-Left)',RR:'RR (Right-Right)',LR:'LR (Left-Right)',RL:'RL (Right-Left)'}[cc.type],
-      why={LL:`con trái ${nm(cc.y)} nặng về bên trái`,RR:`con phải ${nm(cc.y)} nặng về bên phải`,LR:`con trái ${nm(cc.y)} lại nặng về bên phải`,RL:`con phải ${nm(cc.y)} lại nặng về bên trái`}[cc.type];
-    steps.push({t:'avl',kind:'found',l:left?(dbl?5:3):(dbl?10:8),note:`Trường hợp ${cname}: node ${nm(z)} bị lệch về bên ${left?'trái':'phải'} và ${why}. Nhánh nặng cao ${hv}, nhánh nhẹ cao ${hl}. Cách chữa: ${how}.`,tr:snap(),cur:z.id,out:[z.id,cc.y.id],col:colBad(cc)});
-    const seq=cc.type=='LL'?[[z,'R']]:cc.type=='RR'?[[z,'L']]:cc.type=='LR'?[[cc.y,'L'],[z,'R']]:[[cc.y,'R'],[z,'L']];
-    seq.forEach(([n0,dir],k)=>{
-      const nd=byId(t,n0.id),y=dir=='R'?nd.l:nd.r,mid=dir=='R'?y.r:y.l;
-      t=rotate(t,nd,dir);rots++;
-      const col={};col[y.id]=C.top;col[nd.id]=C.y;
-      // dòng gọi hàm quay trong mã giả: kép → dòng 6/11 (bước 1) rồi 7/12 (bước 2); đơn → dòng 7/12
-      const line=!dbl?(left?7:12):(k==0?(left?6:11):(left?7:12));
-      const call=`rotate_${dir=='R'?'right':'left'}(${dbl&&k==0?(left?'left_tree':'right_tree'):'root'})`;
-      steps.push({t:'avl',kind:'rot',l:line,ls:LROT[dir],cur:y.id,out:[y.id,nd.id],col,tr:snap(),
-        note:`[${cname}] ${dbl?`Bước ${k+1}/2 — `:''}Quay ${dir=='R'?'phải':'trái'} tại node ${nm(nd)}: node ${nm(y)} lên làm gốc nhánh, node ${nm(nd)} hạ xuống.`});
-    });
-  }
-  let fb=false;
-  if(scan(t).length){fb=true;const a=ino(t);a.forEach(n=>{n.l=n.r=null});const b=(l,h)=>{if(l>h)return null;const m=(l+h+1)>>1,n=a[m];n.l=b(l,m-1);n.r=b(m+1,h);return n};t=b(0,a.length-1);
-    steps.push({t:'avl',kind:'rot',l:0,note:'Dựng lại cây cân bằng từ thứ tự duyệt giữa.',tr:snap(),cur:t.id,out:[t.id],col:{[t.id]:C.top}})}
-  const i1=info(t);
-  steps.push({t:'avl',kind:'done',l:1,note:`✅ Cân bằng xong: ${rots} lần quay, chiều cao ${i0.h} → ${i1.h}.`,tr:snap(),cur:null,out:[],col:{}});
-  return{steps,final:CL(t),rots,rounds,before:i0,after:i1,ok:true,fb}}
-
-return{Hh,BF,SYM,CL,STRIP,post,ino,prv,byId,parentOf,scan,classify,plan,RULES,TN,TS,C,sg,E,info,CODE,CODE_AVL}})();
-
-/* ===== avl-ui.js — Cân bằng AVL trong "Duyệt cây": nút ⚖ cạnh Tìm kiếm · chạy bằng ⏮▶⏭ · khung mã giả / Python / C++ sáng từng dòng ===== */
-function avlCodeBack(){if(!AV.cc)return;AV.cc=0;const cd=document.getElementById('code'),cx=cd&&cd.querySelector(':scope>.cx');if(cx&&cd.classList.contains('cl'))cx.click()}
-const AV={on:0,bak:null,plan:null,sid:0,busy:0,hs:0,op:null};
-const avAct=()=>{const s=S.steps[0];return!!(s&&s.t=='avl')};
-const avSg=AVL.sg;
-CODE.avl=AVL.CODE_AVL;                                    // khung code dùng chung với phần Duyệt cây (S.ck = 'avl')
-
-// ---------- phiên cân bằng: cây hiển thị = ảnh chụp từng bước; cây gốc cất ở AV.bak ----------
-function avlApply(){                                      // go() gọi mỗi khi đổi bước
-  if(!AV.on)return;const s0=S.steps[0];if(!(s0&&s0.t=='avl'&&s0.tr))return;
-  root=AVL.CL((S.steps[S.i]||s0).tr)}
-function avlRestore(silent){
-  if(!AV.on)return;avlCodeBack();AV.busy=1;root=AVL.CL(AV.bak);AV.on=0;AV.bak=null;AV.plan=null;AV.busy=0;
-  if(!silent)toast('↶ Đã quay về cây ban đầu');try{sync()}catch(e){}}
-function avlGuard(){                                      // đổi chế độ / làm thao tác khác → thoát phiên, trả cây gốc
-  if(!AV.on||AV.busy)return;const s0=S.steps[0];
-  if(!(s0&&s0.t=='avl'&&s0.sid===AV.sid))avlRestore(false)}
-function avlFix(still){                                   // still=true: dừng ở bước đầu, không tự phát
-  if(!root)return toast(EM);if(AV.on)avlRestore(true);
-  const P=AVL.plan(root);
-  if(!P.rots){toast('✅ Cây đã là AVL, không cần quay');return}
-  clear();AV.bak=AVL.CL(root);AV.plan=P;AV.on=1;AV.hs=0;const sid=++AV.sid;P.steps.forEach(x=>x.sid=sid);
-  S.steps=P.steps;S.ck='avl';S.i=-1;S.sel=null;if(still)go(0);else if(S.mode=='kham'){refresh()}else startT()}
-
-const AVA={
-  undo(){avlRestore(true);clear();refresh();toast('↶ Đã quay về cây ban đầu')},
-  keep(){if(!AV.on)return;
-    const b={t:AVL.CL(AV.bak),g:JSON.stringify(AVL.prv(AV.bak).map(n=>[n.id,n.v,n.l?n.l.id:0,n.r?n.r.id:0]))},fin=AV.plan.final;
-    avlCodeBack();AV.on=0;AV.bak=null;AV.plan=null;root=AVL.CL(fin);H.push(b);S.sel=null;clear();refresh();
-    toast('✔ Đã áp dụng cây cân bằng — bấm ↶ Hoàn tác (Ctrl+Z) để quay lại cây cũ')}};
-
-// ---------- nút ⚖ Cân bằng AVL trong thanh công cụ (cạnh Tìm kiếm) ----------
-OP.avl=function(){
-  if(!root)return toast(EM);
-  const base=AV.on?AV.bak:root,bad=AVL.scan(base),nn=AVL.ino(base).length,btn=(x,t,c)=>`<button class="bt${c?' '+c:''}" data-x="${x}">${t}</button>`;
-  if(AV.on)return modal('⚖ Đang xem cách cân bằng',`<p class="tm">Bước ${Math.max(S.i+1,0)}/${S.steps.length}. Dùng ⏮ ▶ ⏭ ở thanh dưới để xem tiếp.</p>`+btn('avlKeep','✔ Giữ cây đã cân bằng','or')+btn('avlUndo','↶ Về cây ban đầu')+btn('avlGo','↻ Xem lại từ đầu')+btn('avlCmp','↔ So sánh trước / sau'));
-  if(bad.length){const how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'},li=bad.slice(0,4).map(c=>`<li>Node <b>${esc(trunc(c.z.v))}</b> — trường hợp <b>${{LL:'LL (Left-Left)',RR:'RR (Right-Right)',LR:'LR (Left-Right)',RL:'RL (Right-Left)'}[c.type]}</b>: ${how[c.type]}</li>`).join('')+(bad.length>4?'<li>…</li>':'');
-    return modal('⚖ Cây chưa cân bằng',`<p class="tm">Cây đang lệch ở <b>${bad.length}</b> node. Cách chữa:</p><ul style="margin:6px 0 8px 18px;padding:0;font-weight:400">${li}</ul><p class="tm"><b>Bạn muốn cân bằng không?</b><br><small>Chọn “Cân bằng” rồi bấm ▶ ở khung Mô phỏng để xem từng bước.</small></p>`,()=>{avlFix(true)},'⚖ Cân bằng',null,'Không')}   // hỏi trước; chỉ chạy khi bấm ▶ ở khung Mô phỏng
-  toast('✅ Cây đã cân bằng ('+nn+' node) — không cần quay')};
-X.avlGo=()=>{close();avlFix(true)};
-X.avlKeep=()=>{close();AVA.keep()};
-X.avlUndo=()=>{close();AVA.undo()};
-X.avlCmp=()=>avlCompare();
-OP.avlcmp=()=>avlCompare();
-X.avlTh=()=>avlTheory();
-X.avlSkip=()=>close();
-X.avlGo2=()=>{close();avlFix(true)};
-// ---- Sau khi THÊM / XÓA node (Khám phá): nếu cây hết cân bằng thì báo ngay và chỉ cách cân bằng ----
-function avlAfterEdit(kind){
-  if(S.mode!='kham'||AV.on||!root)return;   // gợi ý cân bằng AVL (có mã) hiện ở Khám phá
-  const L=AVL.scan(root);if(!L.length)return;
-  const c=L[0],how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'}[c.type];
-  bar(`<p style="margin:0 0 6px;font-size:13px">⚖ Cây vừa bị <b>lệch</b> ở node <b>${esc(trunc(c.z.v))}</b>${L.length>1?` và ${L.length-1} node khác`:''}. Trường hợp <b>${{LL:'LL (Left-Left)',RR:'RR (Right-Right)',LR:'LR (Left-Right)',RL:'RL (Right-Left)'}[c.type]}</b> — chữa bằng: <b>${how}</b>.</p><div style="display:flex;gap:6px"><button class="or" data-x="avlGo2" style="flex:2">⚖ Xem cách cân bằng</button><button data-x="avlSkip" style="flex:1">Bỏ qua</button></div>`)}
-(function(){
-  const a=OP.add,d=OP.del;OP.add=function(){AV.op='add';return a.apply(this,arguments)};OP.del=function(){AV.op='del';return d.apply(this,arguments)};
-  const p=H.push;H.push=function(b){const k=AV.op;AV.op=null;const r=p.apply(H,arguments);
-    if(k&&!AV.on&&!AV.busy)setTimeout(()=>avlAfterEdit(k),80);return r}})();
-// thao tác khác trong thanh công cụ khi đang chạy bước AVL → trả cây gốc trước (tránh mất chỉnh sửa)
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-op]');if(!b)return;const op=b.dataset.op;
-  if(op!='add'&&op!='ad'&&op!='del')AV.op=null;
-  if(AV.on&&op!='avl'&&op!='img'){avlRestore(true);clear();refresh()}},true);
-// ---------- LÝ THUYẾT AVL (theo slide 06-BinaryTree: slide 42–52) ----------
-function avBars(hl,hr,sym){                         // minh hoạ như slide "Các trạng thái khi thêm vào": hai cột = chiều cao hai nhánh
-  const u=13,w=20,g=10,m=8,W=m*2+w*2+g,top=28,Hm=Math.max(hl,hr)*u,Hh=top+Hm+6,cx=W/2,xl=m+w/2,xr=m+w+g+w/2;
-  return`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" style="max-width:100%" role="img" aria-label="Ký hiệu ${esc(sym)}: nhánh trái cao ${hl}, nhánh phải cao ${hr}">`+
-   `<line x1="${cx}" y1="12" x2="${xl}" y2="${top}" stroke="currentColor" stroke-opacity=".5"/><line x1="${cx}" y1="12" x2="${xr}" y2="${top}" stroke="currentColor" stroke-opacity=".5"/>`+
-   `<rect x="${m}" y="${top}" width="${w}" height="${hl*u}" fill="#1c7ed6" stroke="currentColor" stroke-opacity=".6"/><rect x="${m+w+g}" y="${top}" width="${w}" height="${hr*u}" fill="#1c7ed6" stroke="currentColor" stroke-opacity=".6"/>`+
-   `<circle cx="${cx}" cy="12" r="10" fill="var(--u-panel,#fff)" stroke="${Math.abs(hl-hr)>1?'#fa5252':'currentColor'}" stroke-width="1.6"/><text x="${cx}" y="13" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="800" fill="currentColor">${esc(sym)}</text></svg>`}
-function avlTheory(){
-  const mk=(v,l,r)=>({v,l:l||null,r:r||null,id:v});
-  const ex1=mk('k',mk('e'),mk('t',null,mk('v'))),ex2=mk('m',mk('k'),mk('t',null,mk('u',null,mk('v'))));
-  const S1='\\',S2='\\\\',row=(b,a,t)=>`<tr><td style="text-align:center!important">${b}</td><td style="text-align:center!important">${a}</td><td>${t}</td></tr>`;
-  modal('📖 Lý thuyết cây AVL',
-   `<h4 class="avh4">1. Cây cân bằng chiều cao – AVL</h4><ul class="tm">`+
-   `<li><b>Cây cân bằng hoàn toàn:</b> số node của nhánh trái và nhánh phải chênh nhau không quá 1.</li>`+
-   `<li><b>Cây AVL:</b> là <b>BST</b>, và tại node bất kỳ, <b>chiều cao</b> nhánh trái và nhánh phải chênh nhau không quá 1.</li>`+
-   `<li><b>Ký hiệu cho mỗi node:</b> <b class="sy">-</b> node cân bằng · <b class="sy">/</b> nhánh trái cao hơn · <b class="sy">${S1}</b> nhánh phải cao hơn. Chênh 2 thì mất cân bằng: <b class="sy">//</b> (bên trái) hoặc <b class="sy">${S2}</b> (bên phải).</li></ul>`+
-   `<div class="avcmp"><div><h5>CÂY AVL</h5>${avSvg(ex1,{})}</div><div><h5>KHÔNG PHẢI CÂY AVL (gốc ${S2})</h5>${avSvg(ex2,{})}</div></div>`+
-   `<h4 class="avh4">2. Các trạng thái khi thêm vào (thêm vào bên phải và làm bên phải cao lên)</h4>`+
-   `<table class="avt"><tr><td><b>Trước</b></td><td><b>Sau</b></td><td><b>Kết quả</b></td></tr>`+
-   row(avBars(1,1,'-'),avBars(1,2,S1),`<b class="sy">-</b> → <b class="sy">${S1}</b>: <b>chiều cao cây tăng</b>`)+
-   row(avBars(2,1,'/'),avBars(2,2,'-'),`<b class="sy">/</b> → <b class="sy">-</b>: <b>chiều cao cây không đổi</b>`)+
-   row(avBars(1,2,S1),avBars(1,3,S2),`<b class="sy">${S1}</b> → <b class="sy">${S2}</b>: <b>mất cân bằng bên phải</b> → phải quay`)+`</table><small>Thêm vào bên trái thì đối xứng (<b class="sy">/</b> → <b class="sy">//</b> là mất cân bằng bên trái).</small>`+
-   `<h4 class="avh4">3. Cân bằng cây AVL – quay đơn</h4>`+
-   `<p class="tm">Mất cân bằng bên phải (root là <b class="sy">${S2}</b>) mà <b>right_tree là <span class="sy">${S1}</span></b>: <b>quay đơn trái</b> (rotate left). T1, T2 cao h, T3 cao h+1; sau khi quay right_tree thành gốc và cả hai node đều là <b class="sy">-</b>. Bên trái đối xứng: <b>quay đơn phải</b> (rotate right).</p>`+
-   `<pre class="avcode">${esc(AVL.CODE.RR)}</pre><small>Bản đối xứng (rotate right):</small><pre class="avcode">${esc(AVL.CODE.LL)}</pre>`+
-   `<h4 class="avh4">4. Cân bằng cây AVL – quay kép</h4>`+
-   `<p class="tm">Mất cân bằng bên phải (root là <b class="sy">${S2}</b>) nhưng <b>right_tree là <span class="sy">/</span></b> (lệch ngược phía): <b>quay kép trái</b> (double rotation left). Sau khi quay, sub_tree thành gốc và là <b class="sy">-</b>; ký hiệu của root và right_tree phụ thuộc sub_tree cũ: <b class="sy">/</b> → root <b class="sy">-</b>, right_tree <b class="sy">${S1}</b>; <b class="sy">${S1}</b> → root <b class="sy">/</b>, right_tree <b class="sy">-</b>; <b class="sy">-</b> → cả hai <b class="sy">-</b>. Bên trái đối xứng: <b>quay kép phải</b>.</p>`+
-   `<pre class="avcode">${esc(AVL.CODE.RL)}</pre><small>Bản đối xứng (double rotation right):</small><pre class="avcode">${esc(AVL.CODE.LR)}</pre>`+
-   AVL.RULES+
-   `<h4 class="avh4">5. Các trạng thái khi xóa node (xóa ở nhánh trái của p; bên phải đối xứng)</h4>`+
-   `<table class="avt"><tr><td><b>Trường hợp</b></td><td><b>Trước khi xóa</b></td><td><b>Xử lý & kết quả</b></td></tr>`+
-   `<tr><td>Case 1</td><td>p là <b class="sy">-</b></td><td>p thành <b class="sy">${S1}</b>; chiều cao cây <b>không đổi</b>.</td></tr>`+
-   `<tr><td>Case 2</td><td>p là <b class="sy">/</b></td><td>p thành <b class="sy">-</b>; chiều cao cây <b>giảm</b>.</td></tr>`+
-   `<tr><td>Case 3</td><td>p là <b class="sy">${S1}</b> → p mất cân bằng bên phải (<b class="sy">${S2}</b>); q là con phải của p</td><td>Xem 3a, 3b, 3c.</td></tr>`+
-   `<tr><td>Case 3a</td><td>q là <b class="sy">-</b></td><td><b>Quay đơn trái</b>: q thành <b class="sy">/</b>, p thành <b class="sy">${S1}</b>; chiều cao <b>không đổi</b>.</td></tr>`+
-   `<tr><td>Case 3b</td><td>q là <b class="sy">${S1}</b></td><td><b>Quay đơn trái</b>: p và q đều thành <b class="sy">-</b>; chiều cao <b>giảm</b>.</td></tr>`+
-   `<tr><td>Case 3c</td><td>q là <b class="sy">/</b>, r là con trái của q</td><td><b>Quay kép trái</b>: r thành gốc và là <b class="sy">-</b>, p và q tuỳ r; chiều cao <b>giảm</b>.</td></tr></table>`+
-   `<small>Trong ứng dụng: thêm/xóa node ở các chế độ khác rồi mở <b>☰ Chức năng → ⚖ Cân bằng AVL</b> để xem đúng các phép quay này, từng bước.</small>`);
-  const g=document.querySelector('#mo>.gl');if(g)g.style.maxWidth='min(96vw,820px)'}
-// ---------- so sánh cấu trúc trước / sau ----------
-function avSvg(t,mk){
-  const P=new Map();let ix=0,md=0;(function f(n,d){if(!n)return;f(n.l,d+1);P.set(n,{x:ix++,d});md=Math.max(md,d);f(n.r,d+1)})(t,0);
-  const CW=42,RH=64,R=17,pad=22,W=pad*2+Math.max(ix-1,0)*CW+R*2,Hh=pad*2+md*RH+R*2+14,X_=n=>pad+R+P.get(n).x*CW,Y_=n=>pad+R+P.get(n).d*RH;let e='',nd='';
-  P.forEach((_,n)=>[n.l,n.r].forEach(c=>{if(c)e+=`<line x1="${X_(n)}" y1="${Y_(n)}" x2="${X_(c)}" y2="${Y_(c)}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>`}));
-  P.forEach((_,n)=>{const b=AVL.BF(n),bad=Math.abs(b)>1,s=trunc(n.v),col=mk[n.id]||(n===t?'#fab005':!n.l&&!n.r?'#40c057':'#4dabf7'),fs=s.length<=2?14:s.length==3?12:s.length<=5?9.5:7.5;
-    nd+=`<circle cx="${X_(n)}" cy="${Y_(n)}" r="${R}" fill="${col}" stroke="${bad?'#e03131':'rgba(127,127,127,.6)'}" stroke-width="${bad?3:1.5}"/><text x="${X_(n)}" y="${Y_(n)+1}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="#10202f">${esc(s)}</text>`+
-      (bad?`<text x="${X_(n)}" y="${Y_(n)+R+11}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fa5252">${esc(AVL.SYM(b))}</text>`:'')});
-  return`<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto;max-height:46vh;display:block" role="img" aria-label="Sơ đồ cây">${e}${nd}</svg>`}
-function avlCompare(){
-  if(!root)return toast(EM);
-  const A0=AV.on&&AV.bak?AV.bak:root,P=AV.on&&AV.plan?AV.plan:AVL.plan(A0);
-  if(!P.rots)return toast('✅ Cây đã là AVL nên cây trước và sau giống nhau');
-  const bf=AVL.STRIP(AVL.CL(A0)),af=P.final;
-  const key=t=>{const m={};(function f(n,p,s){if(!n)return;m[n.id]=p+s;f(n.l,n.id,'L');f(n.r,n.id,'R')})(t,0,'');return m},kb=key(bf),ka=key(af);
-  const moved=new Set(Object.keys(ka).filter(k=>ka[k]!==kb[k])),bad=new Set(AVL.scan(bf).map(c=>String(c.z.id)));
-  const m1={},m2={};moved.forEach(k=>{m1[k]='#ffa94d';m2[k]='#ffa94d'});bad.forEach(k=>m1[k]='#ff8787');
-  const st=t=>{const a=AVL.ino(t),L=a.filter(n=>!n.l&&!n.r).length,mb=Math.max(...a.map(n=>Math.abs(AVL.BF(n))));return{n:a.length,v:t.v,h:AVL.Hh(t),L,bad:AVL.scan(t).length,mb}};
-  const s1=st(bf),s2=st(af),row=(k,a,b,hi)=>`<tr><td>${k}</td><td>${a}</td><td${hi&&String(a)!==String(b)?' class="avd"':''}>${b}</td></tr>`;
-  const seq=a=>{const v=a.map(n=>esc(n.v));return v.slice(0,32).join(' ')+(v.length>32?' …':'')},i1=AVL.ino(bf).map(n=>n.id).join(),i2=AVL.ino(af).map(n=>n.id).join();
-  modal('↔ So sánh cây trước / sau khi cân bằng',
-   `<div class="avcmp"><div><h5>TRƯỚC (ký hiệu dưới mỗi node)</h5>${avSvg(bf,m1)}</div><div><h5>SAU khi cân bằng</h5>${avSvg(af,m2)}</div></div>`+
-   `<div class="avlg"><span><u style="background:#ff8787"></u>node mất cân bằng</span><span><u style="background:#ffa94d"></u>node đổi vị trí (đổi cha hoặc đổi phía)</span><span><u style="background:#4dabf7"></u>giữ nguyên</span></div>`+
-   `<table class="avt"><tr><td><b>Tiêu chí</b></td><td><b>Trước</b></td><td><b>Sau</b></td></tr>`+
-   row('Số node',s1.n,s2.n)+row('Node gốc',esc(s1.v),esc(s2.v),1)+row('Chiều cao cây',s1.h,s2.h,1)+row('Số lá',s1.L,s2.L,1)+
-   row('Node mất cân bằng',s1.bad,s2.bad,1)+row('Chênh lệch chiều cao lớn nhất (hai nhánh)',s1.mb,s2.mb,1)+row('Node đổi vị trí','—',moved.size)+row('Số phép quay','—',P.rots)+`</table>`+
-   `<p class="tm"><b>Duyệt giữa trước:</b> ${seq(AVL.ino(bf))}<br><b>Duyệt giữa sau:</b> ${seq(AVL.ino(af))} ${i1===i2?'<b>(giống nhau ✔ — quay không làm đổi thứ tự khoá)</b>':''}<br><b>Duyệt trước trước:</b> ${seq(AVL.prv(bf))}<br><b>Duyệt trước sau:</b> ${seq(AVL.prv(af))} <i>(khác nhau vì cấu trúc đã đổi)</i></p>`+
-   `<button class="bt" data-x="avlPre">🌳 Xem cây TRƯỚC trên 3D</button><button class="bt or" data-x="avlPost">🌳 Xem cây SAU trên 3D</button>`);
-  const g=document.querySelector('#mo>.gl');if(g)g.style.maxWidth='min(96vw,880px)'}
-X.avlPre=()=>{close();if(!AV.on)avlFix(true);if(AV.on){stopT();go(0)}};
-X.avlPost=()=>{close();if(!AV.on)avlFix(true);if(AV.on){stopT();go(S.steps.length-1)}};
-(function(){const m=modal;modal=function(){const g=document.querySelector('#mo>.gl');if(g)g.style.maxWidth='';return m.apply(this,arguments)}})();
-
-
-// ---------- nối vào bộ phát bước (⏮ ▶ ⏭) khi đang chạy bước AVL ----------
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#bPv,#bPlay,#bNx');if(!b||!avAct())return;
-  e.stopPropagation();e.preventDefault();
-  if(b.id=='bPv'){stopT();go(S.i-1)}
-  else if(b.id=='bNx'){stopT();go(S.i+1)}
-  else{if(S.run){stopT();return ui()}if(S.i>=S.steps.length-1)S.i=-1;startT()}},true);
-
-// ---------- chú giải màu dưới khung code ----------
-function avlLegend(st){
-  if(!st||!st.col||!Object.keys(st.col).length)return'';const C=AVL.C,it=(c,t)=>`<span><u style="background:${c}"></u>${t}</span>`;
-  return'<div class="avlg">'+(st.kind=='rot'?it(C.top,'lên làm gốc nhánh')+it(C.y,'hạ xuống'):it(C.bad,'node lệch')+(st.kind=='found'?it(C.y,'nhánh nặng'):''))+'</div>'}
-
-// ---------- nối vào ui() / Hoàn tác / mô tả chế độ ----------
-(function(){const u=ui;ui=function(){avlGuard();u();
-  const bt=document.querySelector('[data-op="avl"]');if(bt)bt.classList.toggle('or',!!AV.on);{const inf=document.getElementById('info');if(inf)inf.hidden=inf.hidden||avAct()}
-  if(avAct()){const t=$('#tt');if(t)t.textContent='CÂN BẰNG AVL';
-    const st=S.steps[S.i];if(AV.on&&st&&st.kind=='done'&&AV.hs!==AV.sid){AV.hs=AV.sid;const P=AV.plan;
-      bar(`<p style="margin:0 0 6px;font-size:13px">✅ Cân bằng xong: ${P.rots} lần quay, chiều cao ${P.before.h} → ${P.after.h}. Giữ cây đã cân bằng?</p><div style="display:flex;gap:6px"><button class="or" data-x="avlKeep" style="flex:3">✔ Giữ cây này</button><button data-x="avlUndo" style="flex:2">↶ Về cây cũ</button><button data-x="avlSkip" style="flex:0 0 44px" title="Đóng thanh này">✕</button></div>`)}}
-  const ab=document.querySelector('[data-op="avl"]');if(ab&&AV.on)ab.hidden=false};     // đang chạy bước: nút ⚖ luôn hiện (kể cả ở Khám phá) để Giữ / Hủy
-  const l=H.load;H.load=function(b){if(AV.on){AV.on=0;AV.bak=null;AV.plan=null}return l.call(H,b)}})();
+// /* ===== avl.js — LÕI: nhận biết mất cân bằng · giải thích nguyên nhân · kế hoạch quay cây (thuật ngữ & ký hiệu theo slide 06-BinaryTree) ===== */
+// const AVL=(function(){
+// const Hh=n=>n?1+Math.max(Hh(n.l),Hh(n.r)):0;                 // chiều cao nhánh (đếm node trên đường dài nhất; nhánh rỗng = 0)
+// const BF=n=>Hh(n.l)-Hh(n.r);                                  // chiều cao nhánh trái − chiều cao nhánh phải
+// const SYM=b=>b>=2?'//':b==1?'/':b==0?'-':b==-1?'\\':'\\\\';   // ký hiệu như slide: '-' cân bằng · '/' trái cao hơn · '\' phải cao hơn · '//' '\\' mất cân bằng
+// const CL=n=>n&&Object.assign({},n,{l:CL(n.l),r:CL(n.r)});
+// const STRIP=n=>{if(n){delete n.P0;delete n.P;STRIP(n.l);STRIP(n.r)}return n};
+// const post=(n,a=[])=>{if(n){post(n.l,a);post(n.r,a);a.push(n)}return a};
+// const ino=(n,a=[])=>{if(n){ino(n.l,a);a.push(n);ino(n.r,a)}return a};
+// const prv=(n,a=[])=>{if(n){a.push(n);prv(n.l,a);prv(n.r,a)}return a};
+// const byId=(t,id)=>ino(t).find(n=>n.id==id)||null;
+// const parentOf=(t,n)=>{if(!t||t===n)return null;if(t.l===n||t.r===n)return t;return parentOf(t.l,n)||parentOf(t.r,n)};
+// const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// const sg=b=>b>0?'+'+b:b<0?'−'+(-b):'0';
+// const b_=n=>'<b>'+E(n.v)+'</b>';
+// const sy=n=>'<b class="sy">'+E(SYM(BF(n)))+'</b>';
+// const code=s=>'<pre class="avcode">'+E(s)+'</pre>';
+// // Tên hiển thị theo slide: LL/RR/LR/RL chỉ là viết tắt trong ngoặc
+// const TN={RR:'Mất cân bằng bên phải → quay đơn trái (rotate left)',LL:'Mất cân bằng bên trái → quay đơn phải (rotate right)',
+//           RL:'Mất cân bằng bên phải, right_tree lệch trái → quay kép trái (double rotation left)',LR:'Mất cân bằng bên trái, left_tree lệch phải → quay kép phải (double rotation right)'};
+// const TS={RR:'quay đơn trái',LL:'quay đơn phải',RL:'quay kép trái',LR:'quay kép phải'};
+// const C={bad:'#fa5252',bad2:'#ff8787',y:'#ff922b',x:'#ffd43b',top:'#94d82d',mid:'#22b8cf'};
+// 
+// // Mã giả đúng như slide "Cân bằng cây AVL – Quay đơn / Quay kép" (bên trái là bản đối xứng)
+// const CODE={
+//  RR:`Binary_node<Record> *right_tree = root->right;
+// root->right = right_tree->left;
+// right_tree->left = root;
+// root = right_tree;`,
+//  LL:`Binary_node<Record> *left_tree = root->left;
+// root->left = left_tree->right;
+// left_tree->right = root;
+// root = left_tree;`,
+//  RL:`Binary_node<Record> *right_tree = root->right;
+// Binary_node<Record> *sub_tree = right_tree->left;
+// root->right = sub_tree->left;
+// right_tree->left = sub_tree->right;
+// sub_tree->left = root;
+// sub_tree->right = right_tree;
+// root = sub_tree;
+// 
+// Hoặc:
+// rotate_right(right_tree);
+// rotate_left(root);`,
+//  LR:`Binary_node<Record> *left_tree = root->left;
+// Binary_node<Record> *sub_tree = left_tree->right;
+// root->left = sub_tree->right;
+// left_tree->right = sub_tree->left;
+// sub_tree->right = root;
+// sub_tree->left = left_tree;
+// root = sub_tree;
+// 
+// Hoặc:
+// rotate_left(left_tree);
+// rotate_right(root);`};
+// 
+// // ---- Phân loại một node: null nếu chênh ≤ 1, ngược lại {z,y,x,b,by,type,left} ----
+// function classify(z){const b=BF(z);if(Math.abs(b)<2)return null;
+//   const left=b>0,y=left?z.l:z.r,by=BF(y);let type,x;
+//   if(left){if(by>=0){type='LL';x=y.l}else{type='LR';x=y.r}}
+//   else{if(by<=0){type='RR';x=y.r}else{type='RL';x=y.l}}
+//   return{z,y,x,b,by,type,left}}
+// const scan=t=>post(t).map(classify).filter(Boolean);        // hậu tự: node THẤP nhất đứng trước
+// 
+// const RULES=`<table class="avt"><tr><td><b>Mất cân bằng</b></td><td><b>Node con nặng</b></td><td><b>Cách chữa (như slide)</b></td></tr>
+// <tr><td>Bên phải <b class="sy">\\\\</b></td><td>right_tree là <b class="sy">\\</b> (hoặc <b class="sy">-</b>)</td><td><b>Quay đơn trái</b> (rotate left) tại root</td></tr>
+// <tr><td>Bên phải <b class="sy">\\\\</b></td><td>right_tree là <b class="sy">/</b></td><td><b>Quay kép trái</b>: rotate_right(right_tree) rồi rotate_left(root)</td></tr>
+// <tr><td>Bên trái <b class="sy">//</b></td><td>left_tree là <b class="sy">/</b> (hoặc <b class="sy">-</b>)</td><td><b>Quay đơn phải</b> (rotate right) tại root</td></tr>
+// <tr><td>Bên trái <b class="sy">//</b></td><td>left_tree là <b class="sy">\\</b></td><td><b>Quay kép phải</b>: rotate_left(left_tree) rồi rotate_right(root)</td></tr></table>`;
+// 
+// // ---- Một phép quay trên cây t (sửa trực tiếp), trả về gốc mới ----
+// function rotate(t,z,dir){const p=parentOf(t,z);let y;
+//   if(dir=='R'){y=z.l;z.l=y.r;y.r=z}else{y=z.r;z.r=y.l;y.l=z}
+//   if(!p)return y;if(p.l===z)p.l=y;else p.r=y;return t}
+// 
+// const info=t=>({n:ino(t).length,h:Hh(t)});
+// function badList(t){return scan(t).map(c=>`node <b>${E(c.z.v)}</b> (<b class="sy">${SYM(c.b)}</b>)`).join(', ')}
+// 
+// // ---- Mã giả / Python / C++ (đúng cách trong slide) — ba bản CÙNG số dòng để khung code sáng đúng dòng ----
+// const CODE_AVL={
+//  gia:['CânBằngAVL(gốc)',
+//   '  Lặp lại cho đến khi không còn node mất cân bằng',
+//   '    z ← node mất cân bằng THẤP nhất (hai nhánh chênh > 1)',
+//   '    Nếu nhánh trái của z cao hơn  (ký hiệu //)',
+//   '      y ← con trái của z',
+//   '      Nếu y lệch phải (ký hiệu \\):  quay y sang trái',
+//   '        quay_trái(y)            ← quay kép phải',
+//   '      quay_phải(z)',
+//   '    Ngược lại  (nhánh phải cao hơn, ký hiệu \\\\)',
+//   '      y ← con phải của z',
+//   '      Nếu y lệch trái (ký hiệu /):  quay y sang phải',
+//   '        quay_phải(y)            ← quay kép trái',
+//   '      quay_trái(z)',
+//   'quay_trái(root)   (quay đơn trái)',
+//   '  right_tree ← root.phải',
+//   '  root.phải ← right_tree.trái',
+//   '  right_tree.trái ← root',
+//   '  root ← right_tree',
+//   'quay_phải(root)   (quay đơn phải)',
+//   '  left_tree ← root.trái',
+//   '  root.trái ← left_tree.phải',
+//   '  left_tree.phải ← root',
+//   '  root ← left_tree'],
+//  py:['def can_bang_avl(root):',
+//   '    while (z := lowest_unbalanced(root)) is not None:',
+//   '        # z = node mất cân bằng thấp nhất (hai nhánh chênh > 1)',
+//   '        if h(z.left) > h(z.right):    # lệch trái  //',
+//   '            y = z.left',
+//   '            if h(y.right) > h(y.left):    # y lệch phải \\',
+//   '                z.left = rotate_left(y)   # quay kép phải',
+//   '            root = replace(root, z, rotate_right(z))',
+//   '        else:                         # lệch phải  \\\\',
+//   '            y = z.right',
+//   '            if h(y.left) > h(y.right):    # y lệch trái /',
+//   '                z.right = rotate_right(y) # quay kép trái',
+//   '            root = replace(root, z, rotate_left(z))',
+//   'def rotate_left(root):',
+//   '    right_tree = root.right',
+//   '    root.right = right_tree.left',
+//   '    right_tree.left = root',
+//   '    return right_tree',
+//   'def rotate_right(root):',
+//   '    left_tree = root.left',
+//   '    root.left = left_tree.right',
+//   '    left_tree.right = root',
+//   '    return left_tree'],
+//  cpp:['void canBangAVL(Binary_node<Record> *&root) {',
+//   '  while (true) {',
+//   '    Binary_node<Record> *z = lowestUnbalanced(root); if (z == NULL) break;',
+//   '    if (height(z->left) > height(z->right)) {         // lệch trái  //',
+//   '      Binary_node<Record> *y = z->left;',
+//   '      if (height(y->right) > height(y->left)) {       // y lệch phải \\',
+//   '        rotate_left(z->left);                         // quay kép phải',
+//   '      } rotate_right(z);',
+//   '    } else {                                          // lệch phải  \\\\',
+//   '      Binary_node<Record> *y = z->right;',
+//   '      if (height(y->left) > height(y->right)) {       // y lệch trái /',
+//   '        rotate_right(z->right);                       // quay kép trái',
+//   '      } rotate_left(z); } } }',
+//   'void rotate_left(Binary_node<Record> *&root) {',
+//   '  Binary_node<Record> *right_tree = root->right;',
+//   '  root->right = right_tree->left;',
+//   '  right_tree->left = root;',
+//   '  root = right_tree; }',
+//   'void rotate_right(Binary_node<Record> *&root) {',
+//   '  Binary_node<Record> *left_tree = root->left;',
+//   '  root->left = left_tree->right;',
+//   '  left_tree->right = root;',
+//   '  root = left_tree; }']};
+// const LROT={L:[13,14,15,16,17],R:[18,19,20,21,22]};     // các dòng thân hàm quay (sáng cùng dòng gọi)
+// 
+// // ---- Kế hoạch cân bằng: dãy bước (ghi chú ngắn, dòng code, màu nhấn, ảnh chụp cây) ----
+// function plan(t0){
+//   let t=STRIP(CL(t0));const steps=[],snap=()=>CL(t),i0=info(t),bad0=scan(t);let rots=0,rounds=0;
+//   const colBad=c=>{const m={};m[c.z.id]=C.bad;if(c.y)m[c.y.id]=C.y;return m};   // chỉ 2 màu: node lệch (đỏ) + nhánh nặng (cam)
+//   const nm=n=>String(n.v);
+//   steps.push({t:'avl',kind:'overview',l:0,note:bad0.length?'⚠ Cây chưa cân bằng — lệch ở '+bad0.length+' node (màu đỏ): '+bad0.slice(0,5).map(c=>nm(c.z)).join(', ')+(bad0.length>5?'…':'')+'. Bấm ▶ để chạy.':'Cây đã cân bằng — không cần quay.',
+//     tr:snap(),cur:null,out:[],col:Object.fromEntries(bad0.map(c=>[c.z.id,C.bad]))});
+//   if(!bad0.length)return{steps,final:snap(),rots:0,rounds:0,before:i0,after:i0,ok:true};
+//   for(let guard=0;guard<400;guard++){
+//     const c=scan(t)[0];if(!c)break;
+//     const z=byId(t,c.z.id),cc=classify(z),dbl=cc.type=='LR'||cc.type=='RL',left=cc.left;rounds++;
+//     const how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'}[cc.type],hv=Hh(left?z.l:z.r),hl=Hh(left?z.r:z.l);
+//     const cname={LL:'LL (Left-Left)',RR:'RR (Right-Right)',LR:'LR (Left-Right)',RL:'RL (Right-Left)'}[cc.type],
+//       why={LL:`con trái ${nm(cc.y)} nặng về bên trái`,RR:`con phải ${nm(cc.y)} nặng về bên phải`,LR:`con trái ${nm(cc.y)} lại nặng về bên phải`,RL:`con phải ${nm(cc.y)} lại nặng về bên trái`}[cc.type];
+//     steps.push({t:'avl',kind:'found',l:left?(dbl?5:3):(dbl?10:8),note:`Trường hợp ${cname}: node ${nm(z)} bị lệch về bên ${left?'trái':'phải'} và ${why}. Nhánh nặng cao ${hv}, nhánh nhẹ cao ${hl}. Cách chữa: ${how}.`,tr:snap(),cur:z.id,out:[z.id,cc.y.id],col:colBad(cc)});
+//     const seq=cc.type=='LL'?[[z,'R']]:cc.type=='RR'?[[z,'L']]:cc.type=='LR'?[[cc.y,'L'],[z,'R']]:[[cc.y,'R'],[z,'L']];
+//     seq.forEach(([n0,dir],k)=>{
+//       const nd=byId(t,n0.id),y=dir=='R'?nd.l:nd.r,mid=dir=='R'?y.r:y.l;
+//       t=rotate(t,nd,dir);rots++;
+//       const col={};col[y.id]=C.top;col[nd.id]=C.y;
+//       // dòng gọi hàm quay trong mã giả: kép → dòng 6/11 (bước 1) rồi 7/12 (bước 2); đơn → dòng 7/12
+//       const line=!dbl?(left?7:12):(k==0?(left?6:11):(left?7:12));
+//       const call=`rotate_${dir=='R'?'right':'left'}(${dbl&&k==0?(left?'left_tree':'right_tree'):'root'})`;
+//       steps.push({t:'avl',kind:'rot',l:line,ls:LROT[dir],cur:y.id,out:[y.id,nd.id],col,tr:snap(),
+//         note:`[${cname}] ${dbl?`Bước ${k+1}/2 — `:''}Quay ${dir=='R'?'phải':'trái'} tại node ${nm(nd)}: node ${nm(y)} lên làm gốc nhánh, node ${nm(nd)} hạ xuống.`});
+//     });
+//   }
+//   let fb=false;
+//   if(scan(t).length){fb=true;const a=ino(t);a.forEach(n=>{n.l=n.r=null});const b=(l,h)=>{if(l>h)return null;const m=(l+h+1)>>1,n=a[m];n.l=b(l,m-1);n.r=b(m+1,h);return n};t=b(0,a.length-1);
+//     steps.push({t:'avl',kind:'rot',l:0,note:'Dựng lại cây cân bằng từ thứ tự duyệt giữa.',tr:snap(),cur:t.id,out:[t.id],col:{[t.id]:C.top}})}
+//   const i1=info(t);
+//   steps.push({t:'avl',kind:'done',l:1,note:`✅ Cân bằng xong: ${rots} lần quay, chiều cao ${i0.h} → ${i1.h}.`,tr:snap(),cur:null,out:[],col:{}});
+//   return{steps,final:CL(t),rots,rounds,before:i0,after:i1,ok:true,fb}}
+// 
+// return{Hh,BF,SYM,CL,STRIP,post,ino,prv,byId,parentOf,scan,classify,plan,RULES,TN,TS,C,sg,E,info,CODE,CODE_AVL}})();
+// 
+// /* ===== avl-ui.js — Cân bằng AVL trong "Duyệt cây": nút ⚖ cạnh Tìm kiếm · chạy bằng ⏮▶⏭ · khung mã giả / Python / C++ sáng từng dòng ===== */
+// function avlCodeBack(){if(!AV.cc)return;AV.cc=0;const cd=document.getElementById('code'),cx=cd&&cd.querySelector(':scope>.cx');if(cx&&cd.classList.contains('cl'))cx.click()}
+// const AV={on:0,bak:null,plan:null,sid:0,busy:0,hs:0,op:null};
+// const avAct=()=>{const s=S.steps[0];return!!(s&&s.t=='avl')};
+// const avSg=AVL.sg;
+// CODE.avl=AVL.CODE_AVL;                                    // khung code dùng chung với phần Duyệt cây (S.ck = 'avl')
+// 
+// // ---------- phiên cân bằng: cây hiển thị = ảnh chụp từng bước; cây gốc cất ở AV.bak ----------
+// function avlApply(){                                      // go() gọi mỗi khi đổi bước
+//   if(!AV.on)return;const s0=S.steps[0];if(!(s0&&s0.t=='avl'&&s0.tr))return;
+//   root=AVL.CL((S.steps[S.i]||s0).tr)}
+// function avlRestore(silent){
+//   if(!AV.on)return;avlCodeBack();AV.busy=1;root=AVL.CL(AV.bak);AV.on=0;AV.bak=null;AV.plan=null;AV.busy=0;
+//   if(!silent)toast('↶ Đã quay về cây ban đầu');try{sync()}catch(e){}}
+// function avlGuard(){                                      // đổi chế độ / làm thao tác khác → thoát phiên, trả cây gốc
+//   if(!AV.on||AV.busy)return;const s0=S.steps[0];
+//   if(!(s0&&s0.t=='avl'&&s0.sid===AV.sid))avlRestore(false)}
+// function avlFix(still){                                   // still=true: dừng ở bước đầu, không tự phát
+//   if(!root)return toast(EM);if(AV.on)avlRestore(true);
+//   const P=AVL.plan(root);
+//   if(!P.rots){toast('✅ Cây đã là AVL, không cần quay');return}
+//   clear();AV.bak=AVL.CL(root);AV.plan=P;AV.on=1;AV.hs=0;const sid=++AV.sid;P.steps.forEach(x=>x.sid=sid);
+//   S.steps=P.steps;S.ck='avl';S.i=-1;S.sel=null;if(still)go(0);else if(S.mode=='kham'){refresh()}else startT()}
+// 
+// const AVA={
+//   undo(){avlRestore(true);clear();refresh();toast('↶ Đã quay về cây ban đầu')},
+//   keep(){if(!AV.on)return;
+//     const b={t:AVL.CL(AV.bak),g:JSON.stringify(AVL.prv(AV.bak).map(n=>[n.id,n.v,n.l?n.l.id:0,n.r?n.r.id:0]))},fin=AV.plan.final;
+//     avlCodeBack();AV.on=0;AV.bak=null;AV.plan=null;root=AVL.CL(fin);H.push(b);S.sel=null;clear();refresh();
+//     toast('✔ Đã áp dụng cây cân bằng — bấm ↶ Hoàn tác (Ctrl+Z) để quay lại cây cũ')}};
+// 
+// // ---------- nút ⚖ Cân bằng AVL trong thanh công cụ (cạnh Tìm kiếm) ----------
+// OP.avl=function(){
+//   if(!root)return toast(EM);
+//   const base=AV.on?AV.bak:root,bad=AVL.scan(base),nn=AVL.ino(base).length,btn=(x,t,c)=>`<button class="bt${c?' '+c:''}" data-x="${x}">${t}</button>`;
+//   if(AV.on)return modal('⚖ Đang xem cách cân bằng',`<p class="tm">Bước ${Math.max(S.i+1,0)}/${S.steps.length}. Dùng ⏮ ▶ ⏭ ở thanh dưới để xem tiếp.</p>`+btn('avlKeep','✔ Giữ cây đã cân bằng','or')+btn('avlUndo','↶ Về cây ban đầu')+btn('avlGo','↻ Xem lại từ đầu')+btn('avlCmp','↔ So sánh trước / sau'));
+//   if(bad.length){const how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'},li=bad.slice(0,4).map(c=>`<li>Node <b>${esc(trunc(c.z.v))}</b> — trường hợp <b>${{LL:'LL (Left-Left)',RR:'RR (Right-Right)',LR:'LR (Left-Right)',RL:'RL (Right-Left)'}[c.type]}</b>: ${how[c.type]}</li>`).join('')+(bad.length>4?'<li>…</li>':'');
+//     return modal('⚖ Cây chưa cân bằng',`<p class="tm">Cây đang lệch ở <b>${bad.length}</b> node. Cách chữa:</p><ul style="margin:6px 0 8px 18px;padding:0;font-weight:400">${li}</ul><p class="tm"><b>Bạn muốn cân bằng không?</b><br><small>Chọn “Cân bằng” rồi bấm ▶ ở khung Mô phỏng để xem từng bước.</small></p>`,()=>{avlFix(true)},'⚖ Cân bằng',null,'Không')}   // hỏi trước; chỉ chạy khi bấm ▶ ở khung Mô phỏng
+//   toast('✅ Cây đã cân bằng ('+nn+' node) — không cần quay')};
+// X.avlGo=()=>{close();avlFix(true)};
+// X.avlKeep=()=>{close();AVA.keep()};
+// X.avlUndo=()=>{close();AVA.undo()};
+// X.avlCmp=()=>avlCompare();
+// OP.avlcmp=()=>avlCompare();
+// X.avlTh=()=>avlTheory();
+// X.avlSkip=()=>close();
+// X.avlGo2=()=>{close();avlFix(true)};
+// // ---- Sau khi THÊM / XÓA node (Khám phá): nếu cây hết cân bằng thì báo ngay và chỉ cách cân bằng ----
+// function avlAfterEdit(kind){
+//   if(S.mode!='kham'||AV.on||!root)return;   // gợi ý cân bằng AVL (có mã) hiện ở Khám phá
+//   const L=AVL.scan(root);if(!L.length)return;
+//   const c=L[0],how={LL:'quay phải',RR:'quay trái',LR:'quay kép (trái rồi phải)',RL:'quay kép (phải rồi trái)'}[c.type];
+//   bar(`<p style="margin:0 0 6px;font-size:13px">⚖ Cây vừa bị <b>lệch</b> ở node <b>${esc(trunc(c.z.v))}</b>${L.length>1?` và ${L.length-1} node khác`:''}. Trường hợp <b>${{LL:'LL (Left-Left)',RR:'RR (Right-Right)',LR:'LR (Left-Right)',RL:'RL (Right-Left)'}[c.type]}</b> — chữa bằng: <b>${how}</b>.</p><div style="display:flex;gap:6px"><button class="or" data-x="avlGo2" style="flex:2">⚖ Xem cách cân bằng</button><button data-x="avlSkip" style="flex:1">Bỏ qua</button></div>`)}
+// (function(){
+//   const a=OP.add,d=OP.del;OP.add=function(){AV.op='add';return a.apply(this,arguments)};OP.del=function(){AV.op='del';return d.apply(this,arguments)};
+//   const p=H.push;H.push=function(b){const k=AV.op;AV.op=null;const r=p.apply(H,arguments);
+//     if(k&&!AV.on&&!AV.busy)setTimeout(()=>avlAfterEdit(k),80);return r}})();
+// // thao tác khác trong thanh công cụ khi đang chạy bước AVL → trả cây gốc trước (tránh mất chỉnh sửa)
+// document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-op]');if(!b)return;const op=b.dataset.op;
+//   if(op!='add'&&op!='ad'&&op!='del')AV.op=null;
+//   if(AV.on&&op!='avl'&&op!='img'){avlRestore(true);clear();refresh()}},true);
+// // ---------- LÝ THUYẾT AVL (theo slide 06-BinaryTree: slide 42–52) ----------
+// function avBars(hl,hr,sym){                         // minh hoạ như slide "Các trạng thái khi thêm vào": hai cột = chiều cao hai nhánh
+//   const u=13,w=20,g=10,m=8,W=m*2+w*2+g,top=28,Hm=Math.max(hl,hr)*u,Hh=top+Hm+6,cx=W/2,xl=m+w/2,xr=m+w+g+w/2;
+//   return`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" style="max-width:100%" role="img" aria-label="Ký hiệu ${esc(sym)}: nhánh trái cao ${hl}, nhánh phải cao ${hr}">`+
+//    `<line x1="${cx}" y1="12" x2="${xl}" y2="${top}" stroke="currentColor" stroke-opacity=".5"/><line x1="${cx}" y1="12" x2="${xr}" y2="${top}" stroke="currentColor" stroke-opacity=".5"/>`+
+//    `<rect x="${m}" y="${top}" width="${w}" height="${hl*u}" fill="#1c7ed6" stroke="currentColor" stroke-opacity=".6"/><rect x="${m+w+g}" y="${top}" width="${w}" height="${hr*u}" fill="#1c7ed6" stroke="currentColor" stroke-opacity=".6"/>`+
+//    `<circle cx="${cx}" cy="12" r="10" fill="var(--u-panel,#fff)" stroke="${Math.abs(hl-hr)>1?'#fa5252':'currentColor'}" stroke-width="1.6"/><text x="${cx}" y="13" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="800" fill="currentColor">${esc(sym)}</text></svg>`}
+// function avlTheory(){
+//   const mk=(v,l,r)=>({v,l:l||null,r:r||null,id:v});
+//   const ex1=mk('k',mk('e'),mk('t',null,mk('v'))),ex2=mk('m',mk('k'),mk('t',null,mk('u',null,mk('v'))));
+//   const S1='\\',S2='\\\\',row=(b,a,t)=>`<tr><td style="text-align:center!important">${b}</td><td style="text-align:center!important">${a}</td><td>${t}</td></tr>`;
+//   modal('📖 Lý thuyết cây AVL',
+//    `<h4 class="avh4">1. Cây cân bằng chiều cao – AVL</h4><ul class="tm">`+
+//    `<li><b>Cây cân bằng hoàn toàn:</b> số node của nhánh trái và nhánh phải chênh nhau không quá 1.</li>`+
+//    `<li><b>Cây AVL:</b> là <b>BST</b>, và tại node bất kỳ, <b>chiều cao</b> nhánh trái và nhánh phải chênh nhau không quá 1.</li>`+
+//    `<li><b>Ký hiệu cho mỗi node:</b> <b class="sy">-</b> node cân bằng · <b class="sy">/</b> nhánh trái cao hơn · <b class="sy">${S1}</b> nhánh phải cao hơn. Chênh 2 thì mất cân bằng: <b class="sy">//</b> (bên trái) hoặc <b class="sy">${S2}</b> (bên phải).</li></ul>`+
+//    `<div class="avcmp"><div><h5>CÂY AVL</h5>${avSvg(ex1,{})}</div><div><h5>KHÔNG PHẢI CÂY AVL (gốc ${S2})</h5>${avSvg(ex2,{})}</div></div>`+
+//    `<h4 class="avh4">2. Các trạng thái khi thêm vào (thêm vào bên phải và làm bên phải cao lên)</h4>`+
+//    `<table class="avt"><tr><td><b>Trước</b></td><td><b>Sau</b></td><td><b>Kết quả</b></td></tr>`+
+//    row(avBars(1,1,'-'),avBars(1,2,S1),`<b class="sy">-</b> → <b class="sy">${S1}</b>: <b>chiều cao cây tăng</b>`)+
+//    row(avBars(2,1,'/'),avBars(2,2,'-'),`<b class="sy">/</b> → <b class="sy">-</b>: <b>chiều cao cây không đổi</b>`)+
+//    row(avBars(1,2,S1),avBars(1,3,S2),`<b class="sy">${S1}</b> → <b class="sy">${S2}</b>: <b>mất cân bằng bên phải</b> → phải quay`)+`</table><small>Thêm vào bên trái thì đối xứng (<b class="sy">/</b> → <b class="sy">//</b> là mất cân bằng bên trái).</small>`+
+//    `<h4 class="avh4">3. Cân bằng cây AVL – quay đơn</h4>`+
+//    `<p class="tm">Mất cân bằng bên phải (root là <b class="sy">${S2}</b>) mà <b>right_tree là <span class="sy">${S1}</span></b>: <b>quay đơn trái</b> (rotate left). T1, T2 cao h, T3 cao h+1; sau khi quay right_tree thành gốc và cả hai node đều là <b class="sy">-</b>. Bên trái đối xứng: <b>quay đơn phải</b> (rotate right).</p>`+
+//    `<pre class="avcode">${esc(AVL.CODE.RR)}</pre><small>Bản đối xứng (rotate right):</small><pre class="avcode">${esc(AVL.CODE.LL)}</pre>`+
+//    `<h4 class="avh4">4. Cân bằng cây AVL – quay kép</h4>`+
+//    `<p class="tm">Mất cân bằng bên phải (root là <b class="sy">${S2}</b>) nhưng <b>right_tree là <span class="sy">/</span></b> (lệch ngược phía): <b>quay kép trái</b> (double rotation left). Sau khi quay, sub_tree thành gốc và là <b class="sy">-</b>; ký hiệu của root và right_tree phụ thuộc sub_tree cũ: <b class="sy">/</b> → root <b class="sy">-</b>, right_tree <b class="sy">${S1}</b>; <b class="sy">${S1}</b> → root <b class="sy">/</b>, right_tree <b class="sy">-</b>; <b class="sy">-</b> → cả hai <b class="sy">-</b>. Bên trái đối xứng: <b>quay kép phải</b>.</p>`+
+//    `<pre class="avcode">${esc(AVL.CODE.RL)}</pre><small>Bản đối xứng (double rotation right):</small><pre class="avcode">${esc(AVL.CODE.LR)}</pre>`+
+//    AVL.RULES+
+//    `<h4 class="avh4">5. Các trạng thái khi xóa node (xóa ở nhánh trái của p; bên phải đối xứng)</h4>`+
+//    `<table class="avt"><tr><td><b>Trường hợp</b></td><td><b>Trước khi xóa</b></td><td><b>Xử lý & kết quả</b></td></tr>`+
+//    `<tr><td>Case 1</td><td>p là <b class="sy">-</b></td><td>p thành <b class="sy">${S1}</b>; chiều cao cây <b>không đổi</b>.</td></tr>`+
+//    `<tr><td>Case 2</td><td>p là <b class="sy">/</b></td><td>p thành <b class="sy">-</b>; chiều cao cây <b>giảm</b>.</td></tr>`+
+//    `<tr><td>Case 3</td><td>p là <b class="sy">${S1}</b> → p mất cân bằng bên phải (<b class="sy">${S2}</b>); q là con phải của p</td><td>Xem 3a, 3b, 3c.</td></tr>`+
+//    `<tr><td>Case 3a</td><td>q là <b class="sy">-</b></td><td><b>Quay đơn trái</b>: q thành <b class="sy">/</b>, p thành <b class="sy">${S1}</b>; chiều cao <b>không đổi</b>.</td></tr>`+
+//    `<tr><td>Case 3b</td><td>q là <b class="sy">${S1}</b></td><td><b>Quay đơn trái</b>: p và q đều thành <b class="sy">-</b>; chiều cao <b>giảm</b>.</td></tr>`+
+//    `<tr><td>Case 3c</td><td>q là <b class="sy">/</b>, r là con trái của q</td><td><b>Quay kép trái</b>: r thành gốc và là <b class="sy">-</b>, p và q tuỳ r; chiều cao <b>giảm</b>.</td></tr></table>`+
+//    `<small>Trong ứng dụng: thêm/xóa node ở các chế độ khác rồi mở <b>☰ Chức năng → ⚖ Cân bằng AVL</b> để xem đúng các phép quay này, từng bước.</small>`);
+//   const g=document.querySelector('#mo>.gl');if(g)g.style.maxWidth='min(96vw,820px)'}
+// // ---------- so sánh cấu trúc trước / sau ----------
+// function avSvg(t,mk){
+//   const P=new Map();let ix=0,md=0;(function f(n,d){if(!n)return;f(n.l,d+1);P.set(n,{x:ix++,d});md=Math.max(md,d);f(n.r,d+1)})(t,0);
+//   const CW=42,RH=64,R=17,pad=22,W=pad*2+Math.max(ix-1,0)*CW+R*2,Hh=pad*2+md*RH+R*2+14,X_=n=>pad+R+P.get(n).x*CW,Y_=n=>pad+R+P.get(n).d*RH;let e='',nd='';
+//   P.forEach((_,n)=>[n.l,n.r].forEach(c=>{if(c)e+=`<line x1="${X_(n)}" y1="${Y_(n)}" x2="${X_(c)}" y2="${Y_(c)}" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>`}));
+//   P.forEach((_,n)=>{const b=AVL.BF(n),bad=Math.abs(b)>1,s=trunc(n.v),col=mk[n.id]||(n===t?'#fab005':!n.l&&!n.r?'#40c057':'#4dabf7'),fs=s.length<=2?14:s.length==3?12:s.length<=5?9.5:7.5;
+//     nd+=`<circle cx="${X_(n)}" cy="${Y_(n)}" r="${R}" fill="${col}" stroke="${bad?'#e03131':'rgba(127,127,127,.6)'}" stroke-width="${bad?3:1.5}"/><text x="${X_(n)}" y="${Y_(n)+1}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="#10202f">${esc(s)}</text>`+
+//       (bad?`<text x="${X_(n)}" y="${Y_(n)+R+11}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fa5252">${esc(AVL.SYM(b))}</text>`:'')});
+//   return`<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto;max-height:46vh;display:block" role="img" aria-label="Sơ đồ cây">${e}${nd}</svg>`}
+// function avlCompare(){
+//   if(!root)return toast(EM);
+//   const A0=AV.on&&AV.bak?AV.bak:root,P=AV.on&&AV.plan?AV.plan:AVL.plan(A0);
+//   if(!P.rots)return toast('✅ Cây đã là AVL nên cây trước và sau giống nhau');
+//   const bf=AVL.STRIP(AVL.CL(A0)),af=P.final;
+//   const key=t=>{const m={};(function f(n,p,s){if(!n)return;m[n.id]=p+s;f(n.l,n.id,'L');f(n.r,n.id,'R')})(t,0,'');return m},kb=key(bf),ka=key(af);
+//   const moved=new Set(Object.keys(ka).filter(k=>ka[k]!==kb[k])),bad=new Set(AVL.scan(bf).map(c=>String(c.z.id)));
+//   const m1={},m2={};moved.forEach(k=>{m1[k]='#ffa94d';m2[k]='#ffa94d'});bad.forEach(k=>m1[k]='#ff8787');
+//   const st=t=>{const a=AVL.ino(t),L=a.filter(n=>!n.l&&!n.r).length,mb=Math.max(...a.map(n=>Math.abs(AVL.BF(n))));return{n:a.length,v:t.v,h:AVL.Hh(t),L,bad:AVL.scan(t).length,mb}};
+//   const s1=st(bf),s2=st(af),row=(k,a,b,hi)=>`<tr><td>${k}</td><td>${a}</td><td${hi&&String(a)!==String(b)?' class="avd"':''}>${b}</td></tr>`;
+//   const seq=a=>{const v=a.map(n=>esc(n.v));return v.slice(0,32).join(' ')+(v.length>32?' …':'')},i1=AVL.ino(bf).map(n=>n.id).join(),i2=AVL.ino(af).map(n=>n.id).join();
+//   modal('↔ So sánh cây trước / sau khi cân bằng',
+//    `<div class="avcmp"><div><h5>TRƯỚC (ký hiệu dưới mỗi node)</h5>${avSvg(bf,m1)}</div><div><h5>SAU khi cân bằng</h5>${avSvg(af,m2)}</div></div>`+
+//    `<div class="avlg"><span><u style="background:#ff8787"></u>node mất cân bằng</span><span><u style="background:#ffa94d"></u>node đổi vị trí (đổi cha hoặc đổi phía)</span><span><u style="background:#4dabf7"></u>giữ nguyên</span></div>`+
+//    `<table class="avt"><tr><td><b>Tiêu chí</b></td><td><b>Trước</b></td><td><b>Sau</b></td></tr>`+
+//    row('Số node',s1.n,s2.n)+row('Node gốc',esc(s1.v),esc(s2.v),1)+row('Chiều cao cây',s1.h,s2.h,1)+row('Số lá',s1.L,s2.L,1)+
+//    row('Node mất cân bằng',s1.bad,s2.bad,1)+row('Chênh lệch chiều cao lớn nhất (hai nhánh)',s1.mb,s2.mb,1)+row('Node đổi vị trí','—',moved.size)+row('Số phép quay','—',P.rots)+`</table>`+
+//    `<p class="tm"><b>Duyệt giữa trước:</b> ${seq(AVL.ino(bf))}<br><b>Duyệt giữa sau:</b> ${seq(AVL.ino(af))} ${i1===i2?'<b>(giống nhau ✔ — quay không làm đổi thứ tự khoá)</b>':''}<br><b>Duyệt trước trước:</b> ${seq(AVL.prv(bf))}<br><b>Duyệt trước sau:</b> ${seq(AVL.prv(af))} <i>(khác nhau vì cấu trúc đã đổi)</i></p>`+
+//    `<button class="bt" data-x="avlPre">🌳 Xem cây TRƯỚC trên 3D</button><button class="bt or" data-x="avlPost">🌳 Xem cây SAU trên 3D</button>`);
+//   const g=document.querySelector('#mo>.gl');if(g)g.style.maxWidth='min(96vw,880px)'}
+// X.avlPre=()=>{close();if(!AV.on)avlFix(true);if(AV.on){stopT();go(0)}};
+// X.avlPost=()=>{close();if(!AV.on)avlFix(true);if(AV.on){stopT();go(S.steps.length-1)}};
+// (function(){const m=modal;modal=function(){const g=document.querySelector('#mo>.gl');if(g)g.style.maxWidth='';return m.apply(this,arguments)}})();
+// 
+// 
+// // ---------- nối vào bộ phát bước (⏮ ▶ ⏭) khi đang chạy bước AVL ----------
+// document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#bPv,#bPlay,#bNx');if(!b||!avAct())return;
+//   e.stopPropagation();e.preventDefault();
+//   if(b.id=='bPv'){stopT();go(S.i-1)}
+//   else if(b.id=='bNx'){stopT();go(S.i+1)}
+//   else{if(S.run){stopT();return ui()}if(S.i>=S.steps.length-1)S.i=-1;startT()}},true);
+// 
+// // ---------- chú giải màu dưới khung code ----------
+// function avlLegend(st){
+//   if(!st||!st.col||!Object.keys(st.col).length)return'';const C=AVL.C,it=(c,t)=>`<span><u style="background:${c}"></u>${t}</span>`;
+//   return'<div class="avlg">'+(st.kind=='rot'?it(C.top,'lên làm gốc nhánh')+it(C.y,'hạ xuống'):it(C.bad,'node lệch')+(st.kind=='found'?it(C.y,'nhánh nặng'):''))+'</div>'}
+// 
+// // ---------- nối vào ui() / Hoàn tác / mô tả chế độ ----------
+// (function(){const u=ui;ui=function(){avlGuard();u();
+//   const bt=document.querySelector('[data-op="avl"]');if(bt)bt.classList.toggle('or',!!AV.on);{const inf=document.getElementById('info');if(inf)inf.hidden=inf.hidden||avAct()}
+//   if(avAct()){const t=$('#tt');if(t)t.textContent='CÂN BẰNG AVL';
+//     const st=S.steps[S.i];if(AV.on&&st&&st.kind=='done'&&AV.hs!==AV.sid){AV.hs=AV.sid;const P=AV.plan;
+//       bar(`<p style="margin:0 0 6px;font-size:13px">✅ Cân bằng xong: ${P.rots} lần quay, chiều cao ${P.before.h} → ${P.after.h}. Giữ cây đã cân bằng?</p><div style="display:flex;gap:6px"><button class="or" data-x="avlKeep" style="flex:3">✔ Giữ cây này</button><button data-x="avlUndo" style="flex:2">↶ Về cây cũ</button><button data-x="avlSkip" style="flex:0 0 44px" title="Đóng thanh này">✕</button></div>`)}}
+//   const ab=document.querySelector('[data-op="avl"]');if(ab&&AV.on)ab.hidden=false};     // đang chạy bước: nút ⚖ luôn hiện (kể cả ở Khám phá) để Giữ / Hủy
+//   const l=H.load;H.load=function(b){if(AV.on){AV.on=0;AV.bak=null;AV.plan=null}return l.call(H,b)}})();
 </script>
 <script>
 /* ===== chu-so-viet-tay.js ===== */
@@ -3401,20 +3422,20 @@ async function startAR(useCam,initialFile){
       g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=12;g.strokeStyle='#07202c';g.strokeText(t,128,68);g.fillStyle=col;g.fillText(t,128,68);const x=new THREE.CanvasTexture(c);x.colorSpace=THREE.SRGBColorSpace;return tc[k]=x};
     const rc=document.createElement('canvas');rc.width=rc.height=128;const rg=rc.getContext('2d');rg.strokeStyle='#ffe066';rg.lineWidth=9;rg.shadowColor='#ffd43b';rg.shadowBlur=18;rg.beginPath();rg.arc(64,64,52,0,7);rg.stroke();const ringTex=new THREE.CanvasTexture(rc);
     const O={},E={},dying=[];let hits=[];
-    const sortG=new THREE.Group(),SC={};let sGen=-1;spin.add(sortG);sortG.visible=false;
-    const SCOL={cmp:'#ff6b35',sw:'#e64980',key:'#be4bdb',min:'#fab005',rng:'#7c8cf8'};
-    const IX=[];
-    const sortDraw=a=>{const A=AL.view(),N=A.a.length,o0=a[0]&&O[a[0].id];if(a.length!=N||!o0)return;const rad=o0.rad||.05,P=i=>O[a[i].id].t;
-      if(sGen!=AL.gen){sGen=AL.gen;while(sortG.children.length){const c=sortG.children[0];sortG.remove(c)}for(const k in SC)delete SC[k];IX.length=0;
-        A.a.forEach((id,i)=>{const g=new THREE.Group(),m=new THREE.Mesh(geoS,new THREE.MeshStandardMaterial({roughness:.25,metalness:.2})),gm=new THREE.MeshBasicMaterial({transparent:true,opacity:.3,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}),gl=new THREE.Mesh(geoS,gm),lb=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex(trunc(String(AL.V[id]))),transparent:true,depthTest:false}));
-          gl.scale.setScalar(1.3);m.add(gl);lb.renderOrder=5;g.add(m,lb);g.position.copy(P(i));sortG.add(g);SC[id]={g,m,gm,lb,t:new THREE.Vector3()};
-          const ix=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex('['+i+']','#9fe8ff'),transparent:true,depthTest:false}));sortG.add(ix);IX.push(ix)})}
-      let minY=1e9;a.forEach(x=>{minY=Math.min(minY,O[x.id].t.y)});minY-=rad*3;const tw=Math.min(rad*2.4,.9/N),dn=new Set(A.done);
-      IX.forEach((ix,i)=>{ix.scale.set(rad*1.5,rad*.75,1);ix.position.set(P(i).x,P(i).y-rad*1.45,0)});
-      A.a.forEach((id,i)=>{const c=SC[id];if(!c)return;const ti=A.tmp?A.tmp.ids.indexOf(id):-1,r=A.role[id],q=P(i);
-        if(ti>=0)c.t.set((A.tmp.o+ti-(N-1)/2)*tw,minY,0);else c.t.set(q.x,q.y+(r=='key'?rad*1.2:r=='cmp'||r=='sw'||r=='min'?rad*.5:0),q.z+(r?rad*.6:rad*.3));
-        c.m.scale.setScalar(rad*.95);c.lb.scale.set(rad*2.6,rad*1.3,1);c.lb.position.z=rad*1.05;
-        const col=SCOL[r]||(dn.has(id)?'#40c057':'#4dabf7');c.m.material.color.set(col);c.m.material.emissive.set(col);c.m.material.emissiveIntensity=(r?1:.55)*S.bright;c.gm.color.set(col)})};
+    // const sortG=new THREE.Group(),SC={};let sGen=-1;spin.add(sortG);sortG.visible=false;
+    // const SCOL={cmp:'#ff6b35',sw:'#e64980',key:'#be4bdb',min:'#fab005',rng:'#7c8cf8'};
+    // const IX=[];
+    // const sortDraw=a=>{const A=AL.view(),N=A.a.length,o0=a[0]&&O[a[0].id];if(a.length!=N||!o0)return;const rad=o0.rad||.05,P=i=>O[a[i].id].t;
+    //   if(sGen!=AL.gen){sGen=AL.gen;while(sortG.children.length){const c=sortG.children[0];sortG.remove(c)}for(const k in SC)delete SC[k];IX.length=0;
+    //     A.a.forEach((id,i)=>{const g=new THREE.Group(),m=new THREE.Mesh(geoS,new THREE.MeshStandardMaterial({roughness:.25,metalness:.2})),gm=new THREE.MeshBasicMaterial({transparent:true,opacity:.3,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}),gl=new THREE.Mesh(geoS,gm),lb=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex(trunc(String(AL.V[id]))),transparent:true,depthTest:false}));
+    //       gl.scale.setScalar(1.3);m.add(gl);lb.renderOrder=5;g.add(m,lb);g.position.copy(P(i));sortG.add(g);SC[id]={g,m,gm,lb,t:new THREE.Vector3()};
+    //       const ix=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex('['+i+']','#9fe8ff'),transparent:true,depthTest:false}));sortG.add(ix);IX.push(ix)})}
+    //   let minY=1e9;a.forEach(x=>{minY=Math.min(minY,O[x.id].t.y)});minY-=rad*3;const tw=Math.min(rad*2.4,.9/N),dn=new Set(A.done);
+    //   IX.forEach((ix,i)=>{ix.scale.set(rad*1.5,rad*.75,1);ix.position.set(P(i).x,P(i).y-rad*1.45,0)});
+    //   A.a.forEach((id,i)=>{const c=SC[id];if(!c)return;const ti=A.tmp?A.tmp.ids.indexOf(id):-1,r=A.role[id],q=P(i);
+    //     if(ti>=0)c.t.set((A.tmp.o+ti-(N-1)/2)*tw,minY,0);else c.t.set(q.x,q.y+(r=='key'?rad*1.2:r=='cmp'||r=='sw'||r=='min'?rad*.5:0),q.z+(r?rad*.6:rad*.3));
+    //     c.m.scale.setScalar(rad*.95);c.lb.scale.set(rad*2.6,rad*1.3,1);c.lb.position.z=rad*1.05;
+    //     const col=SCOL[r]||(dn.has(id)?'#40c057':'#4dabf7');c.m.material.color.set(col);c.m.material.emissive.set(col);c.m.material.emissiveIntensity=(r?1:.55)*S.bright;c.gm.color.set(col)})};
     const newO=()=>{const g=new THREE.Group(),m1=new THREE.MeshStandardMaterial({roughness:.25,metalness:.2}),sph=new THREE.Mesh(geoS,m1),
       m2=new THREE.MeshBasicMaterial({transparent:true,opacity:.3,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}),glow=new THREE.Mesh(geoS,m2);glow.scale.setScalar(1.3);sph.add(glow);
       const sp=()=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false}));s.renderOrder=5;return s};
@@ -3454,7 +3475,7 @@ async function startAR(useCam,initialFile){
       while(slots.children.length){const c=slots.children[0];slots.remove(c);if(c.isSprite)c.material.dispose()}
       if(v=='arr')for(let i=0;i<N;i++){const x=(i%cols-(cols-1)/2)*cs,y=((rows-1)/2-(i/cols|0))*cs*1.25,b=new THREE.Mesh(geoB,mSlot);b.scale.set(cs*.92,cs*.92,cs*.2);b.position.set(x,y,-.03);
         const t=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex('['+i+']','#9fe8ff'),transparent:true,depthTest:false}));t.scale.set(cs*.8,cs*.4,1);t.position.set(x,y-cs*.58,0);slots.add(b,t)}
-      if(AL.on&&AL.vals){a.forEach(x=>{const o=O[x.id];if(!o)return;o.b.lab=0;o.b.rec=0;o.b.sph=o.rad*.8;o.m1.color.set('#243553');o.m1.emissive.set('#243553');o.m1.emissiveIntensity=.25;o.m2.opacity=.05});sortG.visible=true;sortDraw(a)}else sortG.visible=false;
+      // if(AL.on&&AL.vals){a.forEach(x=>{const o=O[x.id];if(!o)return;o.b.lab=0;o.b.rec=0;o.b.sph=o.rad*.8;o.m1.color.set('#243553');o.m1.emissive.set('#243553');o.m1.emissiveIntensity=.25;o.m2.opacity=.05});sortG.visible=true;sortDraw(a)}else sortG.visible=false;
       S.grow=0;S.spin=null;
     };
     const stepO=o=>{o.g.position.lerp(o.t,.15);for(const k in o.b)o.a[k]+=(o.b[k]-o.a[k])*.17;
@@ -3505,7 +3526,7 @@ async function startAR(useCam,initialFile){
         A.copy(p.g.position);B.copy(c.g.position);if(ptr){A.x+=(e.left?-1:1)*p.a.rec;A.y-=p.a.rec*.6;B.y+=c.a.rec*.6}
         B.sub(A);const L=B.length();if(L<1e-4){e.g.visible=false;continue}e.g.visible=true;e.g.position.copy(A);e.g.quaternion.setFromUnitVectors(Y,B.normalize());
         e.cyl.scale.set(.006,L,.006)}
-      if(sortG.visible)for(const id in SC){const c=SC[id];c.g.position.lerp(c.t,.2)}
+      // if(sortG.visible)for(const id in SC){const c=SC[id];c.g.position.lerp(c.t,.2)}
       displayedCam=playCamera();renderer.render(scene,displayedCam)};
     sync();
     let pend=false,fail=0,mode='scan',locked=false,stable=0,missS=0,bestSnap=null,bestSh=-1,lastSig='',M=null,qr=1,qi=0,tx=0,ty=0,arPitch=0,arYaw=0,touchUntil=0,touchCnt=0,lost=0,busy=false,G={a:1,ox:0,oy:0};
@@ -3936,20 +3957,26 @@ OP.bins=function(){                                              // chèn THEO G
 
 /* nút trên thanh công cụ + hiện ở hai chế độ Khám phá / Duyệt cây */
 MODES.kham.ops+=' bst';
-const tl=document.getElementById('tools'),ref=tl&&tl.querySelector('[data-op="avl"]');
+// const tl=document.getElementById('tools'),ref=tl&&tl.querySelector('[data-op="avl"]');
+const tl=document.getElementById('tools'),ref=tl&&tl.querySelector('.tgrp[data-g="view"]');
 if(tl){const b=document.createElement('button');b.dataset.op='bst';b.dataset.grp='bst';b.title='Chèn một giá trị vào BST: web tự đi từ gốc, nhỏ hơn sang trái, lớn hơn sang phải';b.innerHTML='🌳 Chèn giá trị';b.onclick=()=>OP.bins();tl.insertBefore(b,ref||null)}
-/* Cây thường: ẩn nhóm BST/AVL (chỉ hiện khi cây rỗng hoặc đúng là BST); nút BST ghi rõ trạng thái */
+/* Cây thường: ẩn nhóm BST (chỉ hiện khi cây rỗng hoặc đúng là BST); nút BST ghi rõ trạng thái */
 const _ui=ui;ui=function(){_ui();
-  const okB=isBst(),run=typeof AV!='undefined'&&AV.on;
-  ['bst','avl','avlcmp'].forEach(o=>{const x=document.querySelector('[data-op="'+o+'"]');if(x)x.classList.toggle('dim',!okB&&!run)});   // cây thường: nút BST vẫn hiện nhưng mờ, bấm vào sẽ báo lý do
+  // const okB=isBst(),run=typeof AV!='undefined'&&AV.on;
+  // ['bst','avl','avlcmp'].forEach(o=>{const x=document.querySelector('[data-op="'+o+'"]');if(x)x.classList.toggle('dim',!okB&&!run)});   // cây thường: nút BST vẫn hiện nhưng mờ, bấm vào sẽ báo lý do
+  const okB=isBst();
+  ['bst'].forEach(o=>{const x=document.querySelector('[data-op="'+o+'"]');if(x)x.classList.toggle('dim',!okB)});   // cây thường: nút BST vẫn hiện nhưng mờ, bấm vào sẽ báo lý do
   document.querySelectorAll('#tools .tgrp').forEach(l=>{let n=l.nextElementSibling,any=false;while(n&&!n.classList.contains('tgrp')){if((n.matches('[data-op]')&&!n.hidden)||n.querySelector('[data-op]:not([hidden])'))any=true;n=n.nextElementSibling}l.hidden=!any});
   {const t0=S.steps.length?S.steps[0].t:'';
    {const o=$('#tk').selectedOptions[0],kn=o?o.textContent.split(' (')[0]:'';   // tiêu đề = MÔ PHỎNG + việc đang chạy; ô chọn kiểu duyệt đã chuyển vào ☰ Chức năng
-    $('#tt').textContent=(t0=='trav'&&S.mode=='kham'&&!AL.on)?'THUẬT TOÁN':'MÔ PHỎNG'+(t0=='avl'?' · Cân bằng AVL':t0=='path'?' · Đường đi':t0=='trav'&&kn?' · '+kn:'')}
-   if(S.mode=='kham'&&(S.steps.length||(AL.on&&AL.vals))&&!S.run){const p=$('#bPlay'),first=S.i<0,end=S.i>=S.steps.length-1;
+    // $('#tt').textContent=(t0=='trav'&&S.mode=='kham'&&!AL.on)?'THUẬT TOÁN':'MÔ PHỎNG'+(t0=='avl'?' · Cân bằng AVL':t0=='path'?' · Đường đi':t0=='trav'&&kn?' · '+kn:'')}
+    $('#tt').textContent=(t0=='trav'&&S.mode=='kham')?'THUẬT TOÁN':'MÔ PHỎNG'+(t0=='path'?' · Đường đi':t0=='trav'&&kn?' · '+kn:'')}
+   // if(S.mode=='kham'&&(S.steps.length||(AL.on&&AL.vals))&&!S.run){const p=$('#bPlay'),first=S.i<0,end=S.i>=S.steps.length-1;
+   if(S.mode=='kham'&&S.steps.length&&!S.run){const p=$('#bPlay'),first=S.i<0,end=S.i>=S.steps.length-1;
     p.textContent=first?'▶ Bắt đầu':end?'↻ Chạy lại':'▶';
     if(first&&!$('#nt').textContent)$('#nt').textContent='Bấm ▶ Bắt đầu để tự chạy, hoặc Bước tiếp ⏭ để xem từng bước'}
-   if(!AL.on&&!(t0=='trav'&&S.mode=='kham'))$('#tk').style.display='none'}   // ô chọn chỉ hiện khi đang Duyệt cây (4 kiểu duyệt) hoặc đang sắp xếp (4 thuật toán)
+   // if(!AL.on&&!(t0=='trav'&&S.mode=='kham'))$('#tk').style.display='none'}   // ô chọn chỉ hiện khi đang Duyệt cây (4 kiểu duyệt) hoặc đang sắp xếp (4 thuật toán)
+   if(!(t0=='trav'&&S.mode=='kham'))$('#tk').style.display='none'}   // ô chọn chỉ hiện khi đang Duyệt cây (4 kiểu duyệt)
   const bt=document.querySelector('[data-op="bst"]');
   if(bt){bt.innerHTML='🌳 Chèn giá trị';bt.title='Chèn một giá trị vào BST: nhỏ hơn đi trái, lớn hơn đi phải, đến chỗ trống thì chèn'}};
 /* nhóm nút gập / mở + khung "nút đang chọn" (thay cho Thêm / Cập nhật / Xóa phải nhớ chọn nút trước) */
@@ -3967,26 +3994,33 @@ const _ui=ui;ui=function(){_ui();
 (()=>{const tl=document.getElementById('tools'),ns=document.getElementById('nsel');if(!tl||!ns)return;
  const mb=document.getElementById('bMenu');
  mb.onclick=()=>{
-  const bs=[...tl.querySelectorAll('button[data-op]')].filter(b=>!b.hidden&&!b.closest('#tbar')),G={'':'',bst:'Cây tìm kiếm nhị phân',arr:'Mảng'},done=[];let h='';
-   const runTrav=k=>{if(!root)return toast('Cây đang rỗng, hãy tạo cây trước');if(AL.on){AL.on=false;AL.vals=null;if(AL.pv)S.view=AL.pv}clear();S.kind=k;setSteps(tSteps(k),k)};
+  const bs=[...tl.querySelectorAll('button[data-op]')].filter(b=>!b.hidden&&!b.closest('#tbar')),done=[];let h='';
+   // const runTrav=k=>{if(!root)return toast('Cây đang rỗng, hãy tạo cây trước');if(AL.on){AL.on=false;AL.vals=null;if(AL.pv)S.view=AL.pv}clear();S.kind=k;setSteps(tSteps(k),k)};
+   const runTrav=k=>{if(!root)return toast('Cây đang rỗng, hãy tạo cây trước');clear();S.kind=k;setSteps(tSteps(k),k)};
    const bt=b=>{done.push(b);return '<button class="bt" data-t="'+(done.length-1)+'">'+esc(b.textContent.trim())+'</button>'};
-   const isAl=b=>b.dataset.op=='algo';
-   // phần "Tương tác": tìm kiếm, thêm / xóa, chèn, cân bằng AVL…
-   ['','bst','arr'].forEach(g=>{const l=bs.filter(b=>{const gp=(b.closest('[data-grp]')||{dataset:{}}).dataset.grp;return(gp=='bst'||gp=='arr'?gp:'')==g&&!isAl(b)});
-    if(!l.length)return;
-    h+=(g?'<h3 class="mgrp">'+G[g]+'</h3>':'')+'<div class="tcg">'+l.map(bt).join('')+'</div>'});
-   // phần "Thuật toán": duyệt cây, sắp xếp
-   const tr=S.mode=='kham'?[{click:()=>{runTrav('pre');toast('🌲 Chọn kiểu duyệt ở ô bên trên, bấm ▶ để xem từng bước trên cây')},textContent:'🌲 Duyệt cây'}]:[],al=bs.filter(isAl);
-   if(tr.length||al.length)h+='<h3 class="mgrp mgrp-algo">Thuật toán</h3><div class="tcg">'+tr.concat(al).map(bt).join('')+'</div>';
+   // const isAl=b=>b.dataset.op=='algo';
+   // // phần "Tương tác": tìm kiếm, thêm / xóa, chèn, cân bằng AVL…
+   // ['','bst','arr'].forEach(g=>{const l=bs.filter(b=>{const gp=(b.closest('[data-grp]')||{dataset:{}}).dataset.grp;return(gp=='bst'||gp=='arr'?gp:'')==g&&!isAl(b)});
+   //  if(!l.length)return;
+   //  h+=(g?'<h3 class="mgrp">'+G[g]+'</h3>':'')+'<div class="tcg">'+l.map(bt).join('')+'</div>'});
+   // // phần "Thuật toán": duyệt cây, sắp xếp
+   // const tr=S.mode=='kham'?[{click:()=>{runTrav('pre');toast('🌲 Chọn kiểu duyệt ở ô bên trên, bấm ▶ để xem từng bước trên cây')},textContent:'🌲 Duyệt cây'}]:[],al=bs.filter(isAl);
+   // if(tr.length||al.length)h+='<h3 class="mgrp mgrp-algo">Thuật toán</h3><div class="tcg">'+tr.concat(al).map(bt).join('')+'</div>';
+   // Gom các nút còn lại vào chung 1 lưới 2 cột (lấp đầy vị trí trống sau khi ẩn Cân bằng AVL và Sắp xếp)
+   const tr=S.mode=='kham'?[{click:()=>{runTrav('pre');toast('🌲 Chọn kiểu duyệt ở ô bên trên, bấm ▶ để xem từng bước trên cây')},textContent:'🌲 Duyệt cây'}]:[];
+   const allBtns=bs.concat(tr);
+   if(allBtns.length)h='<div class="tcg">'+allBtns.map(bt).join('')+'</div>';
    modal('Tương tác',h);
   $('#mbd').onclick=e=>{const x=e.target.closest('[data-t]');if(!x)return;close();done[+x.dataset.t].click()}};
 })();
 /* Duyệt cây: đổi kiểu duyệt ở ô chọn thì nạp lại ngay các bước của kiểu mới */
 {const tk=document.getElementById('tk');let was=false;
- tk.addEventListener('change',()=>{was=!AL.on&&S.mode=='kham'&&S.steps.length>0&&S.steps[0].t=='trav'},true);   // chụp trạng thái TRƯỚC khi bộ xử lý gốc xóa các bước
+ // tk.addEventListener('change',()=>{was=!AL.on&&S.mode=='kham'&&S.steps.length>0&&S.steps[0].t=='trav'},true);   // chụp trạng thái TRƯỚC khi bộ xử lý gốc xóa các bước
+ tk.addEventListener('change',()=>{was=S.mode=='kham'&&S.steps.length>0&&S.steps[0].t=='trav'},true);   // chụp trạng thái TRƯỚC khi bộ xử lý gốc xóa các bước
  tk.addEventListener('change',()=>{if(was&&root){was=false;setSteps(tSteps(tk.value),tk.value)}})}
-/* cây thường bấm nút BST / AVL: báo không phải cây BST, không chạy */
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-op="bst"],[data-op="avl"],[data-op="avlcmp"]');if(!b||isBst()||(typeof AV!='undefined'&&AV.on))return;
+/* cây thường bấm nút BST: báo không phải cây BST, không chạy */
+// document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-op="bst"],[data-op="avl"],[data-op="avlcmp"]');if(!b||isBst()||(typeof AV!='undefined'&&AV.on))return;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-op="bst"]');if(!b||isBst())return;
   e.stopImmediatePropagation();e.preventDefault();
   const v=bad(root);toast('⚠ Cây này không phải cây BST'+(v&&v.v!==undefined?' (nút '+v.v+' không đúng luật trái nhỏ hơn, phải lớn hơn)':'')+', nên chưa dùng được chức năng này.')},true);
 /* Khám phá chỉ để xem nhẹ: thao tác nào có chạy từng bước thì nhắc qua Duyệt cây để hiểu rõ hơn */
@@ -4007,91 +4041,91 @@ try{ui()}catch(e){}
 })();
 </script>
 <script>
-/* ===== thuat-toan.js — 4 thuật toán sắp xếp mô phỏng từng bước trên mảng AR (so sánh · đổi chỗ · dịch chuyển) ===== */
-(function(){
-const vl=id=>AL.V[id],nm=id=>String(vl(id)),gt=(x,y)=>cmp(vl(x),vl(y))>0;
-CODE.ins={gia:['insertion_sort(A, n)','  Với i từ 1 đến n-1','    key ← A[i]','    j ← i - 1','    Khi j ≥ 0 và A[j] > key','      A[j+1] ← A[j]; j ← j - 1','      (hết vòng lặp)','    A[j+1] ← key'],
- py:['def insertion_sort(A):','    for i in range(1, len(A)):','        key = A[i]','        j = i - 1','        while j >= 0 and A[j] > key:','            A[j+1] = A[j]; j -= 1','            # hết vòng lặp','        A[j+1] = key']};
-CODE.sel={gia:['selection_sort(A, n)','  Với i từ 0 đến n-2','    m ← i   (vị trí nhỏ nhất)','    Với j từ i+1 đến n-1','      Nếu A[j] < A[m] thì m ← j','    Nếu m ≠ i','      Đổi chỗ A[i] và A[m]'],
- py:['def selection_sort(A):','    for i in range(len(A) - 1):','        m = i','        for j in range(i + 1, len(A)):','            if A[j] < A[m]: m = j','        if m != i:','            A[i], A[m] = A[m], A[i]']};
-CODE.bub={gia:['bubble_sort(A, n)','  Với i từ 0 đến n-2','    swapped ← false','    Với j từ 0 đến n-i-2','      Nếu A[j] > A[j+1]','        Đổi chỗ A[j], A[j+1]; swapped ← true','    Nếu swapped = false thì dừng'],
- py:['def bubble_sort(A):','    for i in range(len(A) - 1):','        swapped = False','        for j in range(len(A) - i - 1):','            if A[j] > A[j+1]:','                A[j], A[j+1] = A[j+1], A[j]; swapped = True','        if not swapped: break']};
-CODE.mer={gia:['merge_sort(A, l, r)','  Nếu l ≥ r: dừng','  m ← (l + r) / 2','  merge_sort(A, l, m)   // nửa trái','  merge_sort(A, m+1, r) // nửa phải','  Trộn A[l..m] và A[m+1..r]:','    So sánh hai phần tử đầu, lấy nhỏ hơn đặt vào mảng phụ T','    Chép phần còn lại của nửa chưa hết vào T','    Chép T về A[l..r]'],
- py:['def merge_sort(A, l, r):','    if l >= r: return','    m = (l + r) // 2','    merge_sort(A, l, m)','    merge_sort(A, m + 1, r)','    L, R, T = A[l:m+1], A[m+1:r+1], []','    while L and R: T.append((L if L[0] <= R[0] else R).pop(0))','    T += L + R','    A[l:r+1] = T']};
-
-CODE.ins.cpp=["void insertionSort(vector<int>& A) {", "  for (int i = 1; i < A.size(); i++) {", "    int key = A[i];", "    int j = i - 1;", "    while (j >= 0 && A[j] > key) {", "      A[j+1] = A[j]; j--;", "    }", "    A[j+1] = key;", "  }", "}"];
-CODE.sel.cpp=["void selectionSort(vector<int>& A) {", "  for (int i = 0; i < (int)A.size()-1; i++) {", "    int m = i;", "    for (int j = i+1; j < A.size(); j++)", "      if (A[j] < A[m]) m = j;", "    if (m != i)", "      swap(A[i], A[m]);", "  }", "}"];
-CODE.bub.cpp=["void bubbleSort(vector<int>& A) {", "  for (int i = 0; i < (int)A.size()-1; i++) {", "    bool swapped = false;", "    for (int j = 0; j < A.size()-i-1; j++)", "      if (A[j] > A[j+1]) {", "        swap(A[j], A[j+1]); swapped = true; }", "    if (!swapped) break;", "  }", "}"];
-CODE.mer.cpp=["void mergeSort(vector<int>& A, int l, int r) {", "  if (l >= r) return;", "  int m = (l + r) / 2;", "  mergeSort(A, l, m);", "  mergeSort(A, m+1, r);", "  vector<int> T; int i = l, j = m+1;", "  while (i<=m && j<=r) T.push_back(A[i]<=A[j] ? A[i++] : A[j++]);", "  while (i<=m || j<=r) T.push_back(i<=m ? A[i++] : A[j++]);", "  copy(T.begin(), T.end(), A.begin()+l);", "}"];
-function build(k){
- const n=AL.vals.length,a=AL.vals.map((_,i)=>i),s=[],done=new Set();let tmp=null;
- const P=(note,l,role,ls)=>s.push({t:'trav',cur:null,out:[],note,l,ls,sa:{a:[...a],tmp:tmp&&{o:tmp.o,ids:[...tmp.ids]},role:role||{},done:[...done]}});
- const dn=m=>{done.clear();for(let t=0;t<=m;t++)done.add(a[t])};
- P('Các nút của cây đọc theo mức (A[0..'+(n-1)+']): '+a.map(nm).join(', ')+' — bấm ▶ hoặc "Bước tiếp" để bắt đầu',0,{});
- if(k=='ins'){dn(0);P('A[0] = '+nm(a[0])+' coi như đã sắp xếp (phần màu xanh)',1);
-  for(let i=1;i<n;i++){const key=a[i];let j=i-1;
-   P('Lượt i = '+i+': nhấc key = '+nm(key)+' lên khỏi dãy',2,{[key]:'key'},[3]);
-   while(j>=0){const c=a[j],big=gt(c,key);
-    P('So sánh A['+j+'] = '+nm(c)+' với key = '+nm(key)+(big?' → '+nm(c)+' > '+nm(key)+', phải dịch '+nm(c)+' sang phải':' → '+nm(c)+' ≤ '+nm(key)+', dừng'),4,{[c]:'cmp',[key]:'key'});
-    if(!big)break;
-    a[j+1]=c;a[j]=key;P('Dịch '+nm(c)+' sang phải: A['+(j+1)+'] ← A['+j+']',5,{[c]:'sw',[key]:'key'});j--}
-   P('Đặt key = '+nm(key)+' vào A['+(j+1)+']',7,{[key]:'sw'});dn(i)}}
- else if(k=='sel'){
-  for(let i=0;i<n-1;i++){let m=i;
-   P('Lượt i = '+i+': tạm coi A['+i+'] = '+nm(a[i])+' là nhỏ nhất',2,{[a[i]]:'min'});
-   for(let j=i+1;j<n;j++){const less=cmp(vl(a[j]),vl(a[m]))<0;
-    P('So sánh A['+j+'] = '+nm(a[j])+' với min = '+nm(a[m])+(less?' → nhỏ hơn, cập nhật min':' → giữ nguyên min'),4,{[a[m]]:'min',[a[j]]:'cmp'});if(less)m=j}
-   if(m!=i){const x=a[i],y=a[m];a[i]=y;a[m]=x;P('Min = '+nm(y)+' ≠ A['+i+'] → đổi chỗ '+nm(x)+' và '+nm(y),5,{[x]:'sw',[y]:'sw'},[6])}
-   else P('A['+i+'] = '+nm(a[i])+' đã là nhỏ nhất → không cần đổi chỗ',5,{[a[i]]:'min'});
-   dn(i)}}
- else if(k=='bub'){
-  for(let i=0;i<n-1;i++){let sw=false;
-   P('Lượt '+(i+1)+': đẩy phần tử lớn nhất của A[0..'+(n-i-1)+'] về cuối',1,{},[2]);
-   for(let j=0;j<n-i-1;j++){const x=a[j],y=a[j+1],big=gt(x,y);
-    P('So sánh A['+j+'] = '+nm(x)+' với A['+(j+1)+'] = '+nm(y)+(big?' → '+nm(x)+' > '+nm(y)+', đổi chỗ':' → đúng thứ tự, giữ nguyên'),4,{[x]:'cmp',[y]:'cmp'},[3]);
-    if(big){a[j]=y;a[j+1]=x;sw=true;P('Đổi chỗ '+nm(x)+' và '+nm(y),5,{[x]:'sw',[y]:'sw'})}}
-   done.add(a[n-i-1]);
-   if(!sw){P('Lượt này không có lần đổi chỗ nào → mảng đã sắp xếp, dừng',6);break}}}
- else{
-  const rg=(l,r)=>{const o={};for(let t=l;t<=r;t++)o[a[t]]='rng';return o};
-  const ms=(l,r)=>{if(l>=r)return;const m=(l+r)>>1;
-   P('Chia A['+l+'..'+r+'] thành A['+l+'..'+m+'] và A['+(m+1)+'..'+r+']',2,rg(l,r),[3,4]);
-   ms(l,m);ms(m+1,r);
-   const L=a.slice(l,m+1),R=a.slice(m+1,r+1),T=[];let i=0,j=0;tmp={o:l,ids:T};
-   P('Trộn hai nửa đã sắp xếp A['+l+'..'+m+'] và A['+(m+1)+'..'+r+'] vào mảng phụ T',5,rg(l,r));
-   while(i<L.length&&j<R.length){const x=L[i],y=R[j],tl=cmp(vl(x),vl(y))<=0,w=tl?x:y;T.push(w);tl?i++:j++;
-    const ro=rg(l,r);ro[x]='cmp';ro[y]='cmp';ro[w]='sw';
-    P('So sánh '+nm(x)+' (nửa trái) và '+nm(y)+' (nửa phải) → lấy '+nm(w)+' đưa xuống T',6,ro)}
-   const rest=[...L.slice(i),...R.slice(j)];
-   if(rest.length){rest.forEach(x=>T.push(x));const ro=rg(l,r);rest.forEach(x=>ro[x]='sw');P('Một nửa đã hết → chép phần còn lại ('+rest.map(nm).join(', ')+') xuống T',7,ro)}
-   for(let t=0;t<T.length;t++)a[l+t]=T[t];tmp=null;
-   P('Chép T về A['+l+'..'+r+'] → đoạn này đã sắp xếp',8,rg(l,r))};
-  ms(0,n-1)}
- a.forEach(id=>done.add(id));P('Hoàn tất: '+a.map(nm).join(' ≤ '),0);
- return s}
-const _t=window.tSteps;
-window.tSteps=function(k){return AL.on&&AL.vals&&AL.K.some(x=>x[0]==k)?build(k):_t.apply(this,arguments)};
-
-OP.algo=function(){
- if(AL.on&&AL.vals){S.kind=AL.K.some(x=>x[0]==S.kind)?S.kind:'ins';return setSteps(tSteps(S.kind),S.kind)}   // đang ở Thuật toán: chạy lại
- const t=root?lvl().map(n=>n.v):[];
- if(t.length<2){toast('Cây cần ít nhất 2 nút để sắp xếp');return}
- AL.pv=S.view;S.view='tree';AL.on=true;AL.vals=t;AL.V={};t.forEach((v,i)=>AL.V[i]=v);AL.gen++;S.kind='ins';clear();setSteps(tSteps('ins'),'ins');
- toast('↕ Chọn thuật toán ở ô bên trên, bấm ▶ để xem từng bước trên cây')};
-
-/* thoát chế độ Thuật toán khi dùng chức năng / chế độ khác */
-const off=()=>{if(!AL.on)return;AL.on=false;AL.vals=null;if(AL.pv)S.view=AL.pv;clear();refresh()};
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-op],[data-mode]');if(!b||!AL.on)return;if(b.dataset.op=='algo')return;if(b.dataset.op=='undo'||b.dataset.op=='redo'||b.dataset.op=='lay')return;off()},true);
-
-/* thanh phát: nhãn, mảng hiện tại + chú thích màu */
-const _u=ui;ui=function(){_u();if(!AL.on||!AL.vals)return;
- const st=S.steps[S.i],A=st&&st.sa?st.sa:AL.init(),col={cmp:'#ff6b35',sw:'#e64980',key:'#be4bdb',min:'#fab005'};
- $('#tt').textContent='THUẬT TOÁN';$('#vw').hidden=true;
- $('#out').innerHTML=A.a.map(id=>{const r=A.role[id],c=r&&col[r]?col[r]:A.done.includes(id)?'#40c057':'';return '<span'+(c?' style="border-color:'+c+';color:'+c+'"':'')+'>'+esc(trunc(vl(id)))+'</span>'}).join('')
-  +(A.tmp&&A.tmp.ids.length?'<small style="flex-basis:100%;opacity:.8">Mảng phụ T: '+A.tmp.ids.map(nm).join(', ')+'</small>':'');
- $('#nt').innerHTML=esc(st?st.note:'Chọn thuật toán rồi bấm ▶')+'<br><small style="opacity:.75"><b style="color:#ff6b35">●</b> so sánh · <b style="color:#e64980">●</b> đổi chỗ / dịch chuyển · <b style="color:#be4bdb">●</b> key · <b style="color:#fab005">●</b> min · <b style="color:#40c057">●</b> đã xếp xong</small>'};
-try{ui()}catch(e){}
-})();
+// /* ===== thuat-toan.js — 4 thuật toán sắp xếp mô phỏng từng bước trên mảng AR (so sánh · đổi chỗ · dịch chuyển) ===== */
+// (function(){
+// const vl=id=>AL.V[id],nm=id=>String(vl(id)),gt=(x,y)=>cmp(vl(x),vl(y))>0;
+// CODE.ins={gia:['insertion_sort(A, n)','  Với i từ 1 đến n-1','    key ← A[i]','    j ← i - 1','    Khi j ≥ 0 và A[j] > key','      A[j+1] ← A[j]; j ← j - 1','      (hết vòng lặp)','    A[j+1] ← key'],
+//  py:['def insertion_sort(A):','    for i in range(1, len(A)):','        key = A[i]','        j = i - 1','        while j >= 0 and A[j] > key:','            A[j+1] = A[j]; j -= 1','            # hết vòng lặp','        A[j+1] = key']};
+// CODE.sel={gia:['selection_sort(A, n)','  Với i từ 0 đến n-2','    m ← i   (vị trí nhỏ nhất)','    Với j từ i+1 đến n-1','      Nếu A[j] < A[m] thì m ← j','    Nếu m ≠ i','      Đổi chỗ A[i] và A[m]'],
+//  py:['def selection_sort(A):','    for i in range(len(A) - 1):','        m = i','        for j in range(i + 1, len(A)):','            if A[j] < A[m]: m = j','        if m != i:','            A[i], A[m] = A[m], A[i]']};
+// CODE.bub={gia:['bubble_sort(A, n)','  Với i từ 0 đến n-2','    swapped ← false','    Với j từ 0 đến n-i-2','      Nếu A[j] > A[j+1]','        Đổi chỗ A[j], A[j+1]; swapped ← true','    Nếu swapped = false thì dừng'],
+//  py:['def bubble_sort(A):','    for i in range(len(A) - 1):','        swapped = False','        for j in range(len(A) - i - 1):','            if A[j] > A[j+1]:','                A[j], A[j+1] = A[j+1], A[j]; swapped = True','        if not swapped: break']};
+// CODE.mer={gia:['merge_sort(A, l, r)','  Nếu l ≥ r: dừng','  m ← (l + r) / 2','  merge_sort(A, l, m)   // nửa trái','  merge_sort(A, m+1, r) // nửa phải','  Trộn A[l..m] và A[m+1..r]:','    So sánh hai phần tử đầu, lấy nhỏ hơn đặt vào mảng phụ T','    Chép phần còn lại của nửa chưa hết vào T','    Chép T về A[l..r]'],
+//  py:['def merge_sort(A, l, r):','    if l >= r: return','    m = (l + r) // 2','    merge_sort(A, l, m)','    merge_sort(A, m + 1, r)','    L, R, T = A[l:m+1], A[m+1:r+1], []','    while L and R: T.append((L if L[0] <= R[0] else R).pop(0))','    T += L + R','    A[l:r+1] = T']};
+// 
+// CODE.ins.cpp=["void insertionSort(vector<int>& A) {", "  for (int i = 1; i < A.size(); i++) {", "    int key = A[i];", "    int j = i - 1;", "    while (j >= 0 && A[j] > key) {", "      A[j+1] = A[j]; j--;", "    }", "    A[j+1] = key;", "  }", "}"];
+// CODE.sel.cpp=["void selectionSort(vector<int>& A) {", "  for (int i = 0; i < (int)A.size()-1; i++) {", "    int m = i;", "    for (int j = i+1; j < A.size(); j++)", "      if (A[j] < A[m]) m = j;", "    if (m != i)", "      swap(A[i], A[m]);", "  }", "}"];
+// CODE.bub.cpp=["void bubbleSort(vector<int>& A) {", "  for (int i = 0; i < (int)A.size()-1; i++) {", "    bool swapped = false;", "    for (int j = 0; j < A.size()-i-1; j++)", "      if (A[j] > A[j+1]) {", "        swap(A[j], A[j+1]); swapped = true; }", "    if (!swapped) break;", "  }", "}"];
+// CODE.mer.cpp=["void mergeSort(vector<int>& A, int l, int r) {", "  if (l >= r) return;", "  int m = (l + r) / 2;", "  mergeSort(A, l, m);", "  mergeSort(A, m+1, r);", "  vector<int> T; int i = l, j = m+1;", "  while (i<=m && j<=r) T.push_back(A[i]<=A[j] ? A[i++] : A[j++]);", "  while (i<=m || j<=r) T.push_back(i<=m ? A[i++] : A[j++]);", "  copy(T.begin(), T.end(), A.begin()+l);", "}"];
+// function build(k){
+//  const n=AL.vals.length,a=AL.vals.map((_,i)=>i),s=[],done=new Set();let tmp=null;
+//  const P=(note,l,role,ls)=>s.push({t:'trav',cur:null,out:[],note,l,ls,sa:{a:[...a],tmp:tmp&&{o:tmp.o,ids:[...tmp.ids]},role:role||{},done:[...done]}});
+//  const dn=m=>{done.clear();for(let t=0;t<=m;t++)done.add(a[t])};
+//  P('Các nút của cây đọc theo mức (A[0..'+(n-1)+']): '+a.map(nm).join(', ')+' — bấm ▶ hoặc "Bước tiếp" để bắt đầu',0,{});
+//  if(k=='ins'){dn(0);P('A[0] = '+nm(a[0])+' coi như đã sắp xếp (phần màu xanh)',1);
+//   for(let i=1;i<n;i++){const key=a[i];let j=i-1;
+//    P('Lượt i = '+i+': nhấc key = '+nm(key)+' lên khỏi dãy',2,{[key]:'key'},[3]);
+//    while(j>=0){const c=a[j],big=gt(c,key);
+//     P('So sánh A['+j+'] = '+nm(c)+' với key = '+nm(key)+(big?' → '+nm(c)+' > '+nm(key)+', phải dịch '+nm(c)+' sang phải':' → '+nm(c)+' ≤ '+nm(key)+', dừng'),4,{[c]:'cmp',[key]:'key'});
+//     if(!big)break;
+//     a[j+1]=c;a[j]=key;P('Dịch '+nm(c)+' sang phải: A['+(j+1)+'] ← A['+j+']',5,{[c]:'sw',[key]:'key'});j--}
+//    P('Đặt key = '+nm(key)+' vào A['+(j+1)+']',7,{[key]:'sw'});dn(i)}}
+//  else if(k=='sel'){
+//   for(let i=0;i<n-1;i++){let m=i;
+//    P('Lượt i = '+i+': tạm coi A['+i+'] = '+nm(a[i])+' là nhỏ nhất',2,{[a[i]]:'min'});
+//    for(let j=i+1;j<n;j++){const less=cmp(vl(a[j]),vl(a[m]))<0;
+//     P('So sánh A['+j+'] = '+nm(a[j])+' với min = '+nm(a[m])+(less?' → nhỏ hơn, cập nhật min':' → giữ nguyên min'),4,{[a[m]]:'min',[a[j]]:'cmp'});if(less)m=j}
+//    if(m!=i){const x=a[i],y=a[m];a[i]=y;a[m]=x;P('Min = '+nm(y)+' ≠ A['+i+'] → đổi chỗ '+nm(x)+' và '+nm(y),5,{[x]:'sw',[y]:'sw'},[6])}
+//    else P('A['+i+'] = '+nm(a[i])+' đã là nhỏ nhất → không cần đổi chỗ',5,{[a[i]]:'min'});
+//    dn(i)}}
+//  else if(k=='bub'){
+//   for(let i=0;i<n-1;i++){let sw=false;
+//    P('Lượt '+(i+1)+': đẩy phần tử lớn nhất của A[0..'+(n-i-1)+'] về cuối',1,{},[2]);
+//    for(let j=0;j<n-i-1;j++){const x=a[j],y=a[j+1],big=gt(x,y);
+//     P('So sánh A['+j+'] = '+nm(x)+' với A['+(j+1)+'] = '+nm(y)+(big?' → '+nm(x)+' > '+nm(y)+', đổi chỗ':' → đúng thứ tự, giữ nguyên'),4,{[x]:'cmp',[y]:'cmp'},[3]);
+//     if(big){a[j]=y;a[j+1]=x;sw=true;P('Đổi chỗ '+nm(x)+' và '+nm(y),5,{[x]:'sw',[y]:'sw'})}}
+//    done.add(a[n-i-1]);
+//    if(!sw){P('Lượt này không có lần đổi chỗ nào → mảng đã sắp xếp, dừng',6);break}}}
+//  else{
+//   const rg=(l,r)=>{const o={};for(let t=l;t<=r;t++)o[a[t]]='rng';return o};
+//   const ms=(l,r)=>{if(l>=r)return;const m=(l+r)>>1;
+//    P('Chia A['+l+'..'+r+'] thành A['+l+'..'+m+'] và A['+(m+1)+'..'+r+']',2,rg(l,r),[3,4]);
+//    ms(l,m);ms(m+1,r);
+//    const L=a.slice(l,m+1),R=a.slice(m+1,r+1),T=[];let i=0,j=0;tmp={o:l,ids:T};
+//    P('Trộn hai nửa đã sắp xếp A['+l+'..'+m+'] và A['+(m+1)+'..'+r+'] vào mảng phụ T',5,rg(l,r));
+//    while(i<L.length&&j<R.length){const x=L[i],y=R[j],tl=cmp(vl(x),vl(y))<=0,w=tl?x:y;T.push(w);tl?i++:j++;
+//     const ro=rg(l,r);ro[x]='cmp';ro[y]='cmp';ro[w]='sw';
+//     P('So sánh '+nm(x)+' (nửa trái) và '+nm(y)+' (nửa phải) → lấy '+nm(w)+' đưa xuống T',6,ro)}
+//    const rest=[...L.slice(i),...R.slice(j)];
+//    if(rest.length){rest.forEach(x=>T.push(x));const ro=rg(l,r);rest.forEach(x=>ro[x]='sw');P('Một nửa đã hết → chép phần còn lại ('+rest.map(nm).join(', ')+') xuống T',7,ro)}
+//    for(let t=0;t<T.length;t++)a[l+t]=T[t];tmp=null;
+//    P('Chép T về A['+l+'..'+r+'] → đoạn này đã sắp xếp',8,rg(l,r))};
+//   ms(0,n-1)}
+//  a.forEach(id=>done.add(id));P('Hoàn tất: '+a.map(nm).join(' ≤ '),0);
+//  return s}
+// const _t=window.tSteps;
+// window.tSteps=function(k){return AL.on&&AL.vals&&AL.K.some(x=>x[0]==k)?build(k):_t.apply(this,arguments)};
+// 
+// OP.algo=function(){
+//  if(AL.on&&AL.vals){S.kind=AL.K.some(x=>x[0]==S.kind)?S.kind:'ins';return setSteps(tSteps(S.kind),S.kind)}   // đang ở Thuật toán: chạy lại
+//  const t=root?lvl().map(n=>n.v):[];
+//  if(t.length<2){toast('Cây cần ít nhất 2 nút để sắp xếp');return}
+//  AL.pv=S.view;S.view='tree';AL.on=true;AL.vals=t;AL.V={};t.forEach((v,i)=>AL.V[i]=v);AL.gen++;S.kind='ins';clear();setSteps(tSteps('ins'),'ins');
+//  toast('↕ Chọn thuật toán ở ô bên trên, bấm ▶ để xem từng bước trên cây')};
+// 
+// /* thoát chế độ Thuật toán khi dùng chức năng / chế độ khác */
+// const off=()=>{if(!AL.on)return;AL.on=false;AL.vals=null;if(AL.pv)S.view=AL.pv;clear();refresh()};
+// document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-op],[data-mode]');if(!b||!AL.on)return;if(b.dataset.op=='algo')return;if(b.dataset.op=='undo'||b.dataset.op=='redo'||b.dataset.op=='lay')return;off()},true);
+// 
+// /* thanh phát: nhãn, mảng hiện tại + chú thích màu */
+// const _u=ui;ui=function(){_u();if(!AL.on||!AL.vals)return;
+//  const st=S.steps[S.i],A=st&&st.sa?st.sa:AL.init(),col={cmp:'#ff6b35',sw:'#e64980',key:'#be4bdb',min:'#fab005'};
+//  $('#tt').textContent='THUẬT TOÁN';$('#vw').hidden=true;
+//  $('#out').innerHTML=A.a.map(id=>{const r=A.role[id],c=r&&col[r]?col[r]:A.done.includes(id)?'#40c057':'';return '<span'+(c?' style="border-color:'+c+';color:'+c+'"':'')+'>'+esc(trunc(vl(id)))+'</span>'}).join('')
+//   +(A.tmp&&A.tmp.ids.length?'<small style="flex-basis:100%;opacity:.8">Mảng phụ T: '+A.tmp.ids.map(nm).join(', ')+'</small>':'');
+//  $('#nt').innerHTML=esc(st?st.note:'Chọn thuật toán rồi bấm ▶')+'<br><small style="opacity:.75"><b style="color:#ff6b35">●</b> so sánh · <b style="color:#e64980">●</b> đổi chỗ / dịch chuyển · <b style="color:#be4bdb">●</b> key · <b style="color:#fab005">●</b> min · <b style="color:#40c057">●</b> đã xếp xong</small>'};
+// try{ui()}catch(e){}
+// })();
 </script>
 
 <script>
